@@ -50,6 +50,155 @@ static void _e_border_menu_cb_iconpref_user(void *data, E_Menu *m, E_Menu_Item *
 static void _e_border_menu_cb_default_icon(void *data, E_Menu *m, E_Menu_Item *mi);
 static void _e_border_menu_cb_netwm_icon(void *data, E_Menu *m, E_Menu_Item *mi);
 
+/* ---- live RAM / CPU line in the window menu ----
+ * Only one border menu can be open at a time, so one static state is enough.
+ * The timer exists only while that menu is open. */
+#define E_BORDER_MENU_STATS_INTERVAL 1.0
+
+static struct
+{
+   Ecore_Timer *timer;
+   E_Border *bd;
+   E_Menu_Item *mi;
+   unsigned long ticks;
+   double wall;
+   Eina_Bool have_sample;
+} _stats = { NULL, NULL, NULL, 0, 0.0, EINA_FALSE };
+
+/* private resident memory (resident - shared) of the client's main process */
+static Eina_Bool
+_e_border_menu_ram_text_get(pid_t pid, char *buf, size_t size)
+{
+   static long page_kb = 0;
+   char path[64];
+   unsigned long vsz = 0, rss = 0, shr = 0;
+   FILE *f;
+   int n;
+
+   if (pid <= 1) return EINA_FALSE;
+   if (!page_kb)
+     {
+        long ps = sysconf(_SC_PAGESIZE);
+        page_kb = (ps > 0) ? (ps / 1024) : 4;
+     }
+   snprintf(path, sizeof(path), "/proc/%d/statm", (int)pid);
+   f = fopen(path, "r");
+   if (!f) return EINA_FALSE;
+   n = fscanf(f, "%lu %lu %lu", &vsz, &rss, &shr);
+   fclose(f);
+   if (n != 3) return EINA_FALSE;
+
+   rss = (rss > shr) ? (rss - shr) : 0;
+   rss *= page_kb; /* now in kB */
+   if (rss >= 1024UL * 1024UL)
+     snprintf(buf, size, "%.2f GB", rss / (1024.0 * 1024.0));
+   else if (rss >= 1024UL)
+     snprintf(buf, size, "%.1f MB", rss / 1024.0);
+   else
+     snprintf(buf, size, "%lu kB", rss);
+   return EINA_TRUE;
+}
+
+/* total cpu time (user + system) of the whole process, in clock ticks */
+static Eina_Bool
+_e_border_menu_cpu_ticks_get(pid_t pid, unsigned long *ticks)
+{
+   char path[64], data[1024], *p;
+   unsigned long ut = 0, st = 0;
+   FILE *f;
+   size_t n;
+
+   if (pid <= 1) return EINA_FALSE;
+   snprintf(path, sizeof(path), "/proc/%d/stat", (int)pid);
+   f = fopen(path, "r");
+   if (!f) return EINA_FALSE;
+   n = fread(data, 1, sizeof(data) - 1, f);
+   fclose(f);
+   if (n == 0) return EINA_FALSE;
+   data[n] = 0;
+   /* the command name is in parentheses and may contain spaces */
+   p = strrchr(data, ')');
+   if (!p) return EINA_FALSE;
+   if (sscanf(p + 1, " %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %lu %lu",
+              &ut, &st) != 2)
+     return EINA_FALSE;
+   *ticks = ut + st;
+   return EINA_TRUE;
+}
+
+static double
+_e_border_menu_now_get(void)
+{
+   struct timespec ts;
+
+   clock_gettime(CLOCK_MONOTONIC, &ts);
+   return ts.tv_sec + (ts.tv_nsec / 1000000000.0);
+}
+
+static void
+_e_border_menu_live_stop(void)
+{
+   if (_stats.timer) ecore_timer_del(_stats.timer);
+   _stats.timer = NULL;
+   _stats.bd = NULL;
+   _stats.mi = NULL;
+   _stats.have_sample = EINA_FALSE;
+}
+
+/* refresh the label; cpu < 0 means "no value yet" */
+static Eina_Bool
+_e_border_menu_live_label_update(double cpu)
+{
+   char ram[32], buf[128];
+
+   if (!_e_border_menu_ram_text_get(_stats.bd->client.netwm.pid, ram, sizeof(ram)))
+     return EINA_FALSE;
+   if (cpu < 0.0)
+     snprintf(buf, sizeof(buf), _("RAM: %s, CPU: --"), ram);
+   else
+     snprintf(buf, sizeof(buf), _("RAM: %s, CPU: %.1f %%"), ram, cpu);
+   /* keep mi->label current (used if the menu gets realized later) ... */
+   e_menu_item_label_set(_stats.mi, buf);
+   /* ... and redraw an already realized item: e_menu only builds the label
+    * object once, in _e_menu_item_realize(), and never re-reads mi->label */
+   if ((_stats.mi->menu) && (_stats.mi->menu->realized) &&
+       (_stats.mi->label_object) &&
+       (!strcmp(evas_object_type_get(_stats.mi->label_object), "edje")))
+     edje_object_part_text_set(_stats.mi->label_object, "e.text.label", buf);
+   return EINA_TRUE;
+}
+
+static Eina_Bool
+_e_border_menu_cb_live_timer(void *data __UNUSED__)
+{
+   unsigned long ticks;
+   double now, cpu = -1.0, hz;
+   long clk;
+
+   if ((!_stats.bd) || (!_stats.mi)) return ECORE_CALLBACK_CANCEL;
+
+   now = _e_border_menu_now_get();
+   if (_e_border_menu_cpu_ticks_get(_stats.bd->client.netwm.pid, &ticks))
+     {
+        clk = sysconf(_SC_CLK_TCK);
+        hz = (clk > 0) ? (double)clk : 100.0;
+        if ((_stats.have_sample) && (now > _stats.wall) && (ticks >= _stats.ticks))
+          cpu = ((ticks - _stats.ticks) / hz) / (now - _stats.wall) * 100.0;
+        _stats.ticks = ticks;
+        _stats.wall = now;
+        _stats.have_sample = EINA_TRUE;
+     }
+
+   if (!_e_border_menu_live_label_update(cpu))
+     {
+        /* process is gone, nothing more to show */
+        _stats.timer = NULL;
+        _e_border_menu_live_stop();
+        return ECORE_CALLBACK_CANCEL;
+     }
+   return ECORE_CALLBACK_RENEW;
+}
+
 static Eina_List *menu_hooks = NULL;
 
 EAPI E_Border_Menu_Hook *
@@ -117,6 +266,7 @@ e_int_border_menu_create(E_Border *bd)
    Eina_List *l;
    E_Border_Menu_Hook *h;
    char buf[128];
+   char ram[32];
    Eina_Bool borderless;
 
    if (bd->border_menu) return;
@@ -220,6 +370,31 @@ e_int_border_menu_create(E_Border *bd)
                                   "e/widgets/border/default/borderless");
      }
 
+   _e_border_menu_live_stop();
+   if (_e_border_menu_ram_text_get(bd->client.netwm.pid, ram, sizeof(ram)))
+     {
+        mi = e_menu_item_new(m);
+        e_menu_item_separator_set(mi, 1);
+
+        /* The menu width is computed once from this initial text, so pad it:
+         * the final "RAM: 123.4 MB, CPU: 100.0 %" must fit without clipping. */
+        snprintf(buf, sizeof(buf), _("RAM: %s, CPU: --            "), ram);
+        mi = e_menu_item_new(m);
+        e_menu_item_label_set(mi, buf);
+
+        /* first sample now, the timer fills in CPU from the second one on */
+        _stats.bd = bd;
+        _stats.mi = mi;
+        _stats.have_sample = EINA_FALSE;
+        if (_e_border_menu_cpu_ticks_get(bd->client.netwm.pid, &_stats.ticks))
+          {
+             _stats.wall = _e_border_menu_now_get();
+             _stats.have_sample = EINA_TRUE;
+          }
+        _stats.timer = ecore_timer_add(E_BORDER_MENU_STATS_INTERVAL,
+                                       _e_border_menu_cb_live_timer, NULL);
+     }
+
    if (!bd->lock_close)
      {
         mi = e_menu_item_new(m);
@@ -252,6 +427,7 @@ e_int_border_menu_show(E_Border *bd, Evas_Coord x, Evas_Coord y, int key, Ecore_
 EAPI void
 e_int_border_menu_del(E_Border *bd)
 {
+   if (_stats.bd == bd) _e_border_menu_live_stop();
    if (bd->border_menu)
      {
         e_object_del(E_OBJECT(bd->border_menu));
@@ -264,6 +440,7 @@ _e_border_cb_border_menu_end(void *data __UNUSED__, E_Menu *m)
 {
    E_Border *bd;
 
+   _e_border_menu_live_stop();
    bd = e_object_data_get(E_OBJECT(m));
    if (bd)
      {

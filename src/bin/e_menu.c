@@ -3113,6 +3113,38 @@ _e_menu_cb_mouse_up(void *data __UNUSED__, int type __UNUSED__, void *event)
         return ECORE_CALLBACK_PASS_ON;
      }
 
+   /* A click outside every open menu must close them. Without this, a menu
+    * opened from the keyboard (e.g. Ctrl+Alt+W) has a keyboard-highlighted
+    * item; the click is then taken as a click on that item, and if the item
+    * has no callback (a submenu entry) nothing closes the menu. */
+   {
+      Eina_List *l;
+      E_Menu *am;
+      Eina_Bool inside = EINA_FALSE;
+
+      EINA_LIST_FOREACH(_e_active_menus, l, am)
+        {
+           int px, py;
+
+           if ((!am->cur.visible) || (!am->zone)) continue;
+           px = ev->x + am->zone->x;
+           py = ev->y + am->zone->y;
+           if ((px >= am->cur.x) && (px < (am->cur.x + am->cur.w)) &&
+               (py >= am->cur.y) && (py < (am->cur.y + am->cur.h)))
+             {
+                inside = EINA_TRUE;
+                break;
+             }
+        }
+      if ((!inside) && (_e_active_menus))
+        {
+           _e_menu_activate_maybe_drag = 0;
+           _e_menu_activate_dragging = 0;
+           _e_menu_deactivate_all();
+           return ECORE_CALLBACK_PASS_ON;
+        }
+   }
+
    if (_e_menu_activate_dragging)
      {
         /* FIXME: This is a drop, which is not allowed for now.
