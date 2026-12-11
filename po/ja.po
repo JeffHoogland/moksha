@@ -1,4 +1,4 @@
-# Japanese translation for Moksha.  
+# Japanese translation for Moksha.
 #
 # This file is put in the public domain.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -70,8 +70,8 @@ msgid ""
 "window<br>which has not yet been saved will be lost!<br><br>Are you sure you "
 "want to kill this window?"
 msgstr ""
-"%s を強制終了しようとしています.<br><br>\n"
-"このウィンドウにある未保存のデータはすべて消失します.<br><br>\n"
+"%s を強制終了しようとしています。<br><br>\n"
+"このウィンドウにある未保存のデータはすべて消失します。<br><br>\n"
 "このウィンドウを強制終了しますか？"
 
 #: src/bin/e_actions.c:442
@@ -126,7 +126,7 @@ msgstr "電源断"
 
 #: src/bin/e_actions.c:2434
 msgid "Are you sure you want to power off your computer?"
-msgstr "本当にログアウトしますか？"
+msgstr "本当に電源を切りますか？"
 
 #: src/bin/e_actions.c:2493 src/bin/e_actions.c:3598
 msgid "Reboot"
@@ -142,7 +142,7 @@ msgstr "サスペンド"
 
 #: src/bin/e_actions.c:2559
 msgid "Are you sure you want to suspend your computer?"
-msgstr "本当にログアウトしますか？"
+msgstr "本当にサスペンドしますか？"
 
 #: src/bin/e_actions.c:2623 src/bin/e_actions.c:3610
 #: src/modules/conf_keybindings/e_int_config_acpibindings.c:379
@@ -686,7 +686,7 @@ msgstr "次の画面へ"
 
 #: src/bin/e_actions.c:3517
 msgid "To Previous Screen"
-msgstr "前のデスクトップへ"
+msgstr "前の画面へ"
 
 #: src/bin/e_actions.c:3522
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:201
@@ -903,13 +903,13 @@ msgid ""
 "The file is not writable. Perhaps the disk is read-only<ps/>or you lost "
 "permissions to your files."
 msgstr ""
-"このファイルには書き込めません.<br>ディスクが読み出し専用になっているか書き込"
+"このファイルには書き込めません。<br>ディスクが読み出し専用になっているか書き込"
 "み権限がありません"
 
 #: src/bin/e_config.c:187
 #, fuzzy
 msgid "Memory ran out while preparing the write.<ps/>Please free up memory."
-msgstr "書き出し準備中のメモリ不足になりました. メモリ解放してください."
+msgstr "書き出し準備中のメモリ不足になりました。 メモリ解放してください。"
 
 #: src/bin/e_config.c:190
 msgid "This is a generic error."
@@ -921,12 +921,12 @@ msgid ""
 "The settings file is too large.<ps/>It should be very small (a few hundred "
 "KB at most)."
 msgstr ""
-"設定ファイルが大きすぎます.<br>ずっと小さいはずです (せいぜい数百KB程度)"
+"設定ファイルが大きすぎます。<br>ずっと小さいはずです (せいぜい数百KB程度)"
 
 #: src/bin/e_config.c:196
 #, fuzzy
 msgid "You have I/O errors on the disk.<ps/>Maybe it needs replacing?"
-msgstr "ディスクの入出力エラーです. 交換した方がいいかも."
+msgstr "ディスクの入出力エラーです。 交換した方がいいかも。"
 
 #: src/bin/e_config.c:199
 msgid "You ran out of space while writing the file."
@@ -987,12 +987,12 @@ msgid ""
 "adding it in. You can re-configure things now to your<br>liking. Sorry for "
 "the hiccup in your settings.<br>"
 msgstr ""
-"設定情報の更新が必要です. それまでの古い設定情報は消去され, 新しいデフォルト"
-"の<br>設定で初期化されました. これは開発中は定期的に行なわれるものですから, "
-"バグ報告<br>は不要です. つまり, Moksha で使われる新しい諸機能にデフォルトで必"
-"要<br>になる新しい設定が, それまでの古い設定に無いだけです. この新しいデフォ"
-"ルト設定<br>を追加すれば更新されます. これで好きなように設定できます.ちょっと"
-"面倒ですが, <br>よろしくお願いします.<br>"
+"設定情報の更新が必要です。 それまでの古い設定情報は消去され、 新しいデフォルト"
+"の<br>設定で初期化されました。 これは開発中は定期的に行なわれるものですから、 "
+"バグ報告<br>は不要です。 つまり、 Moksha で使われる新しい諸機能にデフォルトで必"
+"要<br>になる新しい設定が、 それまでの古い設定に無いだけです。 この新しいデフォ"
+"ルト設定<br>を追加すれば更新されます。 これで好きなように設定できます。ちょっと"
+"面倒ですが、 <br>よろしくお願いします。<br>"
 
 #: src/bin/e_config.c:1241
 msgid ""
@@ -1002,10 +1002,10 @@ msgid ""
 "a precaution your settings have been now restored to<br>defaults. Sorry for "
 "the inconvenience.<br>"
 msgstr ""
-"設定が Moksha よりも新しくなっています. これは極めて不自然です.<br>Moksha を"
-"ダウングレードするとか, 新しいバージョンの Moksha<br>が動いていたところから設"
-"定をコピーしない限りあり得ません.<br>これではまずいので, 念のためデフォルトの"
-"設定に置き換えました.<br>ご不便をおかけしますが, よろしくお願いします.<br>"
+"設定が Moksha よりも新しくなっています。 これは極めて不自然です。<br>Moksha を"
+"ダウングレードするとか、 新しいバージョンの Moksha<br>が動いていたところから設"
+"定をコピーしない限りあり得ません。<br>これではまずいので、 念のためデフォルトの"
+"設定に置き換えました。<br>ご不便をおかけしますが、 よろしくお願いします。<br>"
 
 #: src/bin/e_config.c:2301
 msgid "Settings Upgraded"
@@ -1076,19 +1076,19 @@ msgstr "エラー - PAMがサポートされていません"
 
 #: src/bin/e_desklock.c:239
 msgid "No PAM support was built into Moksha, so<br>desk locking is disabled."
-msgstr "MokshaにPAMサポートが組み込まれていないため, デスクロックは無効です."
+msgstr "MokshaにPAMサポートが組み込まれていないため、 デスクロックは無効です。"
 
 #: src/bin/e_desklock.c:303
 msgid "Lock Failed"
-msgstr "ロックに失敗しました."
+msgstr "ロックに失敗しました。"
 
 #: src/bin/e_desklock.c:304
 msgid ""
 "Locking the desktop failed because some application<br>has grabbed either "
 "the keyboard or the mouse or both<br>and their grab is unable to be broken."
 msgstr ""
-"キーボードかマウス, またはその両方を掴んで離さないアプリケーションがあるため,"
-"<br>デスクトップをロックできませんでした."
+"キーボードかマウス, またはその両方を掴んで離さないアプリケーションがあるため、"
+"<br>デスクトップをロックできませんでした。"
 
 #: src/bin/e_desklock.c:543
 msgid "Please enter your unlock password"
@@ -1113,9 +1113,9 @@ msgid ""
 "The error code was <hilight>%i</hilight>.<br>This is bad and should not be "
 "happening. Please report this bug."
 msgstr ""
-"認証セッションを確立する際に PAM を使った認証でエラーが起きました.<br>エラー"
-"コードは <hilight>%i</hilight> です.<br>これはまずいですね. 起きてはいけない"
-"ことです. ぜひバグ報告して下さい."
+"認証セッションを確立する際に PAM を使った認証でエラーが起きました。<br>エラー"
+"コードは <hilight>%i</hilight> です。<br>これはまずいですね。 起きてはいけない"
+"ことです。 ぜひバグ報告して下さい。"
 
 #: src/bin/e_desklock.c:1304 src/bin/e_screensaver.c:184
 msgid "Activate Presentation Mode?"
@@ -1127,16 +1127,16 @@ msgid ""
 "<b>presentation</b> mode and temporarily disable screen saver, lock and "
 "power saving?"
 msgstr ""
-"デスクトップのロック解除が早すぎます.<br><b>プレゼンテーションモード</b>を有"
-"効にして,<br>スクリーンセーバー, ロック, 省電力機能を一時的に無効にしますか？"
+"デスクトップのロック解除が早すぎます。<br><b>プレゼンテーションモード</b>を有"
+"効にして、<br>スクリーンセーバー, ロック, 省電力機能を一時的に無効にしますか？"
 
 #: src/bin/e_desklock.c:1317 src/bin/e_screensaver.c:197
 msgid "No, but increase timeout"
-msgstr "いいえ. しかしタイムアウトは増やす"
+msgstr "いいえ。 しかしタイムアウトは増やす"
 
 #: src/bin/e_desklock.c:1319 src/bin/e_screensaver.c:199
 msgid "No, and stop asking"
-msgstr "いいえ. 以降は尋ねない"
+msgstr "いいえ。 以降は尋ねない"
 
 #: src/bin/e_eap_editor.c:181
 msgid "Incomplete Window Properties"
@@ -1315,8 +1315,8 @@ msgid ""
 "Moksha was unable to run the application:<br><br>%s<br><br>The application "
 "failed to start."
 msgstr ""
-"Moksha で以下のアプリケーションが実行できませんでした.<br><br>%s<br><br>この"
-"アプリケーションの起動に失敗しました."
+"Moksha で以下のアプリケーションが実行できませんでした。<br><br>%s<br><br>この"
+"アプリケーションの起動に失敗しました。"
 
 #: src/bin/e_exec.c:873
 msgid "Application Execution Error"
@@ -1385,7 +1385,7 @@ msgstr "%s にシグナル番号 %i の割り込みが入りました"
 #: src/bin/e_exec.c:990
 msgid ""
 "***The remaining output has been truncated. Save the output to view.***\n"
-msgstr "***残りは切り捨てられました. 出力を保存してから参照してください.***\n"
+msgstr "***残りは切り捨てられました。 出力を保存してから参照してください。***\n"
 
 #
 #: src/bin/e_exec.c:1049 src/bin/e_exec.c:1127 src/bin/e_exec.c:1134
@@ -1492,7 +1492,7 @@ msgstr "修正時刻で並べ替え"
 
 #: src/bin/e_fm.c:8996 src/modules/fileman/e_mod_config.c:377
 msgid "Sort By Size"
-msgstr "日付で並べ替え"
+msgstr "サイズで並べ替え"
 
 #: src/bin/e_fm.c:9005 src/modules/fileman/e_mod_config.c:385
 msgid "Directories First"
@@ -1725,7 +1725,7 @@ msgstr "警告"
 #: src/bin/e_fm.c:10758
 #, c-format
 msgid "File already exists, overwrite?<br><hilight>%s</hilight>"
-msgstr "ファイルが存在します. 上書きしますか？<br><hilight>%s</hilight>"
+msgstr "ファイルが存在します。 上書きしますか？<br><hilight>%s</hilight>"
 
 #: src/bin/e_fm.c:10916
 #, fuzzy
@@ -1743,7 +1743,7 @@ msgstr "すべて無視"
 #: src/bin/e_fm.c:10923
 #, c-format
 msgid "An error occurred while performing an operation.<br>%s"
-msgstr "操作中にエラーが起きました.<br>%s"
+msgstr "操作中にエラーが起きました。<br>%s"
 
 #
 #: src/bin/e_fm.c:11116
@@ -1761,7 +1761,7 @@ msgid ""
 "Are you sure you want to delete<br><hilight>all</hilight> the %d files "
 "in<br><hilight>%s</hilight>?"
 msgstr ""
-"以下にある %d 個のファイルが選択されました.<br><hilight>%s</hilight><br>これ"
+"以下にある %d 個のファイルが選択されました。<br><hilight>%s</hilight><br>これ"
 "らを本当に削除しますか？"
 
 #: src/bin/e_fm.c:11141
@@ -1773,10 +1773,10 @@ msgid_plural ""
 "Are you sure you want to delete<br>the %d selected files in<br><hilight>%s</"
 "hilight>?"
 msgstr[0] ""
-"以下にある %d 個のファイルが選択されました.<br><hilight>%s</hilight><br>これ"
+"以下にある %d 個のファイルが選択されました。<br><hilight>%s</hilight><br>これ"
 "らを本当に削除しますか？"
 msgstr[1] ""
-"以下にある %d 個のファイルが選択されました.<br><hilight>%s</hilight><br>これ"
+"以下にある %d 個のファイルが選択されました。<br><hilight>%s</hilight><br>これ"
 "らを本当に削除しますか？"
 
 #: src/bin/e_fm_device.c:60
@@ -1961,8 +1961,8 @@ msgstr "モジュール %s は %s をサポートする必要があります"
 msgid ""
 "Please press key sequence,<br><br>or <hilight>Escape</hilight> to abort."
 msgstr ""
-"キーシーケンスを押してください.<br><br>または <hilight>Escape</hilight> を押"
-"して終了して下さい."
+"キーシーケンスを押してください。<br><br>または <hilight>Escape</hilight> を押"
+"して終了して下さい。"
 
 #: src/bin/e_grab_dialog.c:5
 msgid ""
@@ -1987,8 +1987,8 @@ msgid ""
 "A previous instance of Moksha is still active\n"
 "on this screen. Aborting startup.\n"
 msgstr ""
-"このスクリーンにはMokshaの前回のインスタンスがまだ残っています.\n"
-"起動を中止します.\n"
+"このスクリーンにはMokshaの前回のインスタンスがまだ残っています。\n"
+"起動を中止します。\n"
 
 #: src/bin/e_import_dialog.c:74 src/bin/e_import_dialog.c:84
 #: src/bin/e_import_config_dialog.c:352 src/bin/e_import_config_dialog.c:362
@@ -1997,14 +1997,14 @@ msgstr "インポートのエラー"
 
 #: src/bin/e_import_dialog.c:75 src/bin/e_import_config_dialog.c:353
 msgid "Moksha was unable to import the image<br>due to a copy error."
-msgstr "コピーでエラーが発生したので、<br>テーマをインポートできませんでした。"
+msgstr "コピーでエラーが発生したので、<br>画像をインポートできませんでした。"
 
 #: src/bin/e_import_dialog.c:85 src/bin/e_import_config_dialog.c:363
 msgid ""
 "Moksha was unable to import the image.<br><br>Are you sure this is a valid "
 "image?"
 msgstr ""
-"Moksha はテーマをインポートできませんでした。<br><br>これは有効なテーマです"
+"Moksha は画像をインポートできませんでした。<br><br>これは有効な画像です"
 "か？"
 
 #: src/bin/e_import_dialog.c:163
@@ -2013,7 +2013,7 @@ msgstr "画像の選択..."
 
 #: src/bin/e_import_dialog.c:195
 msgid "Use"
-msgstr "ユーザ"
+msgstr "使う"
 
 #: src/bin/e_import_config_dialog.c:295
 #: src/modules/conf_theme/e_int_config_wallpaper.c:1148
@@ -2023,7 +2023,7 @@ msgstr "画像のインポートエラー"
 #: src/bin/e_import_config_dialog.c:296
 #: src/modules/conf_theme/e_int_config_wallpaper.c:1149
 msgid "Moksha was unable to import the picture<br>due to conversion errors."
-msgstr "画像の変換でエラーが発生したため画像が取り込めませんでした."
+msgstr "画像の変換でエラーが発生したため画像が取り込めませんでした。"
 
 #: src/bin/e_import_config_dialog.c:459
 msgid "Import Settings..."
@@ -2383,42 +2383,42 @@ msgstr ""
 #: src/bin/e_int_border_prop.c:220
 #, c-format
 msgid "Northwest"
-msgstr "ソト語(北部)"
+msgstr "北西"
 
 #: src/bin/e_int_border_prop.c:224
 #, c-format
 msgid "North"
-msgstr ""
+msgstr "北"
 
 #: src/bin/e_int_border_prop.c:228
 #, c-format
 msgid "Northeast"
-msgstr "サモス語"
+msgstr "北東"
 
 #: src/bin/e_int_border_prop.c:232
 #, c-format
 msgid "West"
-msgstr ""
+msgstr "西"
 
 #: src/bin/e_int_border_prop.c:240
 #, c-format
 msgid "East"
-msgstr ""
+msgstr "東"
 
 #: src/bin/e_int_border_prop.c:244
 #, c-format
 msgid "Southwest"
-msgstr "ソト語(南部)"
+msgstr "南西"
 
 #: src/bin/e_int_border_prop.c:248
 #, c-format
 msgid "South"
-msgstr ""
+msgstr "南"
 
 #: src/bin/e_int_border_prop.c:252
 #, c-format
 msgid "Southeast"
-msgstr "ソト語(南部)"
+msgstr "南東"
 
 #: src/bin/e_int_border_prop.c:256
 #, c-format
@@ -2441,11 +2441,11 @@ msgstr "無し"
 
 #: src/bin/e_int_border_prop.c:302
 msgid "Above"
-msgstr ""
+msgstr "手前"
 
 #: src/bin/e_int_border_prop.c:306
 msgid "Below"
-msgstr ""
+msgstr "奥"
 
 #: src/bin/e_int_border_prop.c:385
 msgid "ICCCM Properties"
@@ -2615,7 +2615,7 @@ msgstr "ウィンドウ属性の記憶"
 
 #: src/bin/e_int_border_remember.c:311
 msgid "Window properties are not a unique match"
-msgstr "ウィンドウのプロパティが一意ではありません."
+msgstr "ウィンドウのプロパティが一意ではありません。"
 
 #: src/bin/e_int_border_remember.c:314
 msgid ""
@@ -2630,16 +2630,16 @@ msgid ""
 "settings will be accepted. Press <hilight>Cancel</hilight> if you<br>are not "
 "sure and nothing will be affected."
 msgstr ""
-"<hilight>プロパティが一意になっていない</hilight>ウィンドウに, サイズや位置, "
+"<hilight>プロパティが一意になっていない</hilight>ウィンドウに、 サイズや位置, "
 "ボーダースタイルといった<br>プロパティを必ず適用するよう Moksha に要求してい"
-"ます. つまり, 名前やクラス,<br>トランジェンス, ロールなどの一致するウィンドウ"
-"がこの画面には他にもあるため, このウィン<br>ドウに関して記憶された内容は, そ"
+"ます。 つまり、 名前やクラス,<br>トランジェンス, ロールなどの一致するウィンドウ"
+"がこの画面には他にもあるため、 このウィン<br>ドウに関して記憶された内容は、 そ"
 "のプロパティが一致する他のすべてのウィンドウにも適用<br>されてしまうというこ"
-"とです.<br>以上, そのようなことをするつもりの無いユーザーのために一言注意して"
-"おきます.<br>そうなってもよければ<hilight>適用</hilight>ボタンか<hilight>了解"
-"</hilight>ボタンを押して下さい. そうすれば, ここで設定した内容が<br>適用され"
-"ます.<br>よく分からなければ<hilight>取消</hilight>ボタンを押して下さい. そう"
-"すれば何も変更されません."
+"とです。<br>以上, そのようなことをするつもりの無いユーザーのために一言注意して"
+"おきます。<br>そうなってもよければ<hilight>適用</hilight>ボタンか<hilight>了解"
+"</hilight>ボタンを押して下さい。 そうすれば、 ここで設定した内容が<br>適用され"
+"ます。<br>よく分からなければ<hilight>取消</hilight>ボタンを押して下さい。 そう"
+"すれば何も変更されません。"
 
 #: src/bin/e_int_border_remember.c:511
 msgid "No match properties set"
@@ -2652,9 +2652,9 @@ msgid ""
 "specifying how to remember it</hilight>.<br><br>You must specify at least 1 "
 "way of remembering this window."
 msgstr ""
-"<hilight>記憶方法が指定されていない</hilight>ウィンドウに対して, サイズや位"
+"<hilight>記憶方法が指定されていない</hilight>ウィンドウに対して、 サイズや位"
 "置, ボーダースタイルなどの<br>プロパティを必ず適用するよう Moksha に要求して"
-"います.<br><br>最低 1 種類は記憶方法を指定して下さい."
+"います。<br><br>最低 1 種類は記憶方法を指定して下さい。"
 
 #: src/bin/e_int_border_remember.c:619
 msgid "Nothing"
@@ -2835,9 +2835,9 @@ msgid ""
 "input<br>method configuration is correct and<br>that your "
 "configuration's<br>executable is in your PATH<br>"
 msgstr ""
-"インプットメソッドの起動時にエラーが発生しました.<br><br>インプットメソッドの"
-"設定が正しいこと, および実行可能ファイル<br>が PATH にあることを確認して下さ"
-"い.<br>"
+"インプットメソッドの起動時にエラーが発生しました。<br><br>インプットメソッドの"
+"設定が正しいこと、 および実行可能ファイル<br>が PATH にあることを確認して下さ"
+"い。<br>"
 
 #: src/bin/e_int_menus.c:144 src/modules/syscon/e_int_config_syscon.c:146
 msgid "Main"
@@ -3057,24 +3057,24 @@ msgid ""
 "Moksha cannot set up an exit signal handler.\n"
 "Perhaps you are out of memory?"
 msgstr ""
-"Moksha で終了シグナルハンドラーが準備できません.\n"
-"メモリー不足かもしれません."
+"Moksha で終了シグナルハンドラーが準備できません。\n"
+"メモリー不足かもしれません。"
 
 #: src/bin/e_main.c:396
 msgid ""
 "Moksha cannot set up a HUP signal handler.\n"
 "Perhaps you are out of memory?"
 msgstr ""
-"Moksha で HUP シグナルハンドラーが準備できません.\n"
-"メモリー不足かもしれません."
+"Moksha で HUP シグナルハンドラーが準備できません。\n"
+"メモリー不足かもしれません。"
 
 #: src/bin/e_main.c:403
 msgid ""
 "Moksha cannot set up a USER signal handler.\n"
 "Perhaps you are out of memory?"
 msgstr ""
-"Moksha で USER シグナルハンドラーが準備できません.\n"
-"メモリー不足かもしれません."
+"Moksha で USER シグナルハンドラーが準備できません。\n"
+"メモリー不足かもしれません。"
 
 #
 #: src/bin/e_main.c:412
@@ -3122,10 +3122,10 @@ msgid ""
 "rendering in Evas. Please check your installation of Evas and\n"
 "Ecore and check they support the Software X11 rendering engine."
 msgstr ""
-"Evas のソフトウェア X11 レンダリングが ecore_evas でサポートされていません.\n"
-"Evas と Ecore のインストール状況を調べてください.それから Evas と Ecore で\n"
+"Evas のソフトウェア X11 レンダリングが ecore_evas でサポートされていません。\n"
+"Evas と Ecore のインストール状況を調べてください。それから Evas と Ecore で\n"
 "ソフトウェア x11 レンダリングエンジンがサポートされていることも確認してくださ"
-"い."
+"い。"
 
 #: src/bin/e_main.c:507
 msgid ""
@@ -3134,10 +3134,10 @@ msgid ""
 "Ecore and check they support the Software Buffer rendering engine."
 msgstr ""
 "Evas のソフトウェアバッファレンダリングが ecore_evas でサポートされていませ"
-"ん.\n"
-"Evas と Ecore のインストール状況を調べてください. それから Evas と Ecore で\n"
+"ん。\n"
+"Evas と Ecore のインストール状況を調べてください。 それから Evas と Ecore で\n"
 "ソフトウェアバッファレンダリングエンジンがサポートされていることを確認してく"
-"ださい."
+"ださい。"
 
 #
 #: src/bin/e_main.c:517
@@ -3162,8 +3162,8 @@ msgid ""
 "Moksha cannot create directories in your home directory.\n"
 "Perhaps you have no home directory or the disk is full?"
 msgstr ""
-"あなたのホームディレクトリにディレクトリが作成できません.\n"
-"ホームディレクトリはちゃんとありますか, ディスクが一杯になっていませんか."
+"あなたのホームディレクトリにディレクトリが作成できません。\n"
+"ホームディレクトリはちゃんとありますか、 ディスクが一杯になっていませんか。"
 
 #: src/bin/e_main.c:568
 msgid "Moksha cannot set up its file registry system.\n"
@@ -3195,8 +3195,8 @@ msgid ""
 "Moksha cannot set up paths for finding files.\n"
 "Perhaps you are out of memory?"
 msgstr ""
-"Moksha でファイル検索用のパスが設定できません.\n"
-"メモリー不足かもしれません."
+"Moksha でファイル検索用のパスが設定できません。\n"
+"メモリー不足かもしれません。"
 
 #: src/bin/e_main.c:677
 msgid "Moksha cannot set up its font system.\n"
@@ -3216,7 +3216,7 @@ msgstr "国際化機能を起動中"
 
 #: src/bin/e_main.c:729
 msgid "Moksha cannot set up its intl system.\n"
-msgstr "Moksha で国際化システムが準備できません.\n"
+msgstr "Moksha で国際化システムが準備できません。\n"
 
 #: src/bin/e_main.c:738
 msgid ""
@@ -3238,7 +3238,7 @@ msgid ""
 "failed. Perhaps another window manager is running?\n"
 msgstr ""
 "Moksha でこのシステムのすべての画面に対するウィンドウ管理が\n"
-"準備できませんでした. 別のウィンドウマネージャが動いているかもしれません.\n"
+"準備できませんでした。 別のウィンドウマネージャが動いているかもしれません。\n"
 
 #: src/bin/e_main.c:775
 msgid "Setup ACPI"
@@ -3294,7 +3294,7 @@ msgstr "ポップアップを準備中"
 #: src/bin/e_main.c:841
 #, fuzzy
 msgid "Moksha cannot set up its popup system.\n"
-msgstr "Moksha でポップアップシステムが準備できません."
+msgstr "Moksha でポップアップシステムが準備できません。"
 
 #: src/bin/e_main.c:853
 msgid "Setup Message Bus"
@@ -3311,7 +3311,7 @@ msgstr "システムコントロールを準備中"
 #
 #: src/bin/e_main.c:870
 msgid "Moksha cannot initialize the System Command system.\n"
-msgstr "Moksha でシステムコマンドの処理システムが初期化できません.\n"
+msgstr "Moksha でシステムコマンドの処理システムが初期化できません。\n"
 
 #: src/bin/e_main.c:877
 msgid "Setup Actions"
@@ -3336,7 +3336,7 @@ msgstr ""
 #
 #: src/bin/e_main.c:907
 msgid "Moksha cannot initialize the File manager.\n"
-msgstr "Moksha でファイルマネージャが初期化できません.\n"
+msgstr "Moksha でファイルマネージャが初期化できません。\n"
 
 #: src/bin/e_main.c:914
 msgid "Setup Message System"
@@ -3384,7 +3384,7 @@ msgstr "色クラスを準備中"
 
 #: src/bin/e_main.c:973
 msgid "Moksha cannot set up its color class system.\n"
-msgstr "Moksha でカラークラスシステムが準備できません.\n"
+msgstr "Moksha でカラークラスシステムが準備できません。\n"
 
 #: src/bin/e_main.c:980
 msgid "Setup Gadcon"
@@ -3429,7 +3429,7 @@ msgstr "サムネイル機能を準備中"
 #
 #: src/bin/e_main.c:1034
 msgid "Moksha cannot initialize the Thumbnailing system.\n"
-msgstr "Moksha でサムネイル処理システムが初期化できません.\n"
+msgstr "Moksha でサムネイル処理システムが初期化できません。\n"
 
 #
 #: src/bin/e_main.c:1043
@@ -3514,17 +3514,17 @@ msgid ""
 msgstr ""
 "オプション:\n"
 "\t-display DISPLAY\n"
-"\t\tDISPLAY に指定されたディスプレイに接続する.\n"
+"\t\tDISPLAY に指定されたディスプレイに接続する。\n"
 "\t\t例: -display :1.0\n"
 "\t-fake-xinerama-screen WxH+X+Y\n"
-"\t\t指定のジオメトリに(本物ではなく)疑似 xinerama スクリーンを追加し,\n"
-"\t\t本物の xinerama スクリーンを置き換える. 個数に制限は無い. \n"
-"\t\tこれを使えば xinerama がシミュレートできる.\n"
+"\t\t指定のジオメトリに(本物ではなく)疑似 xinerama スクリーンを追加し、\n"
+"\t\t本物の xinerama スクリーンを置き換える。 個数に制限は無い。 \n"
+"\t\tこれを使えば xinerama がシミュレートできる。\n"
 "\t\t例: -fake-xinerama-screen 800x600+0+0 -fake-xinerama-screen "
 "800x600+800+0\n"
 "\t-profile CONF_PROFILE\n"
 "\t\tユーザーが決めたデフォルトの設定プロファイルの代わりに CONF_PROFILE を使"
-"う.さもなければ \"default\" が使われる.\n"
+"う。さもなければ \"default\" が使われる。\n"
 "\t-good\n"
 "\t\t良くしてて\n"
 "\t-evil\n"
@@ -3556,48 +3556,48 @@ msgid ""
 "Moksha found Evas can't create a buffer canvas. Please check\n"
 "Evas has Software Buffer engine support.\n"
 msgstr ""
-"Evas でバッファキャンバスが作成できません.\n"
+"Evas でバッファキャンバスが作成できません。\n"
 "Evas にソフトウェアバッファエンジンがサポートされていることを確認して下さ"
-"い.\n"
+"い。\n"
 
 #: src/bin/e_main.c:1675
 msgid ""
 "Moksha found Evas can't load SVG files. Check Evas has SVG loader support.\n"
 msgstr ""
-"Evas で SVG ファイルがロードできません.\n"
-"Evas で SVG ローダーがサポートされていることを確認して下さい.\n"
+"Evas で SVG ファイルがロードできません。\n"
+"Evas で SVG ローダーがサポートされていることを確認して下さい。\n"
 
 #: src/bin/e_main.c:1685
 msgid ""
 "Moksha found Evas can't load JPEG files. Check Evas has JPEG loader "
 "support.\n"
 msgstr ""
-"Evas で JPEG ファイルがロードできません.\n"
-"Evas で JPEG ローダーがサポートされていることを確認して下さい.\n"
+"Evas で JPEG ファイルがロードできません。\n"
+"Evas で JPEG ローダーがサポートされていることを確認して下さい。\n"
 
 #: src/bin/e_main.c:1695
 msgid ""
 "Moksha found Evas can't load PNG files. Check Evas has PNG loader support.\n"
 msgstr ""
-"Evas で PNG ファイルがロードできません.\n"
-"Evas で PNG ローダーがサポートされていることを確認して下さい.\n"
+"Evas で PNG ファイルがロードできません。\n"
+"Evas で PNG ローダーがサポートされていることを確認して下さい。\n"
 
 #: src/bin/e_main.c:1705
 msgid ""
 "Moksha found Evas can't load EET files. Check Evas has EET loader support.\n"
 msgstr ""
-"Evas で EET ファイルがロードできません.\n"
-"Evas で EET ローダーがサポートされていることを確認して下さい.\n"
+"Evas で EET ファイルがロードできません。\n"
+"Evas で EET ローダーがサポートされていることを確認して下さい。\n"
 
 #: src/bin/e_main.c:1719
 msgid ""
 "Moksha found Evas can't load the 'Sans' font. Check Evas has fontconfig\n"
 "support and system fontconfig defines a 'Sans' font.\n"
 msgstr ""
-"Evas で 'Sans' フォントがロードできません.\n"
-"Evas で fontconfig がサポートされていること, \n"
+"Evas で 'Sans' フォントがロードできません。\n"
+"Evas で fontconfig がサポートされていること、 \n"
 "およびシステムの fontconfig で 'Sans' フォントが\n"
-"定義されていることを確認して下さい.\n"
+"定義されていることを確認して下さい。\n"
 
 #: src/bin/e_main.c:1938
 #, c-format
@@ -3660,7 +3660,7 @@ msgid ""
 "There was an error loading the module named: %s<br>No module named %s could "
 "be found in the<br>module search directories.<br>"
 msgstr ""
-"モジュール名 %s のロード中にエラーが発生しました.<br>モジュール %s はモジュー"
+"モジュール名 %s のロード中にエラーが発生しました。<br>モジュール %s はモジュー"
 "ルの検索パスに存在しません。<br>"
 
 #: src/bin/e_module.c:238 src/bin/e_module.c:251 src/bin/e_module.c:269
@@ -3673,13 +3673,13 @@ msgid ""
 "There was an error loading the module named: %s<br>The full path to this "
 "module is:<br>%s<br>The error reported was:<br>%s<br>"
 msgstr ""
-"モジュール名 %s のロード中にエラーが発生しました.<br>このモジュールのフルパス"
+"モジュール名 %s のロード中にエラーが発生しました。<br>このモジュールのフルパス"
 "は <br>%s<br> です。エラーの内容は次のとおりです。<br>%s<br>"
 
 #: src/bin/e_module.c:268
 #, fuzzy
 msgid "Module does not contain all needed functions."
-msgstr "モジュールには必要な機能が不足しています."
+msgstr "モジュールには必要な機能が不足しています。"
 
 #: src/bin/e_module.c:283
 #, c-format
@@ -3688,8 +3688,8 @@ msgid ""
 "module API version of: %i.<br>The module API advertized by Moksha is: %i.<br>"
 msgstr ""
 "モジュール API エラー<br>モジュールの初期化エラー: %s<br>バージョン %i 以降の"
-"モジュール API が必要です.<br>Moksha で提供されているモジュール API のバー"
-"ジョンは %i です.<br>"
+"モジュール API が必要です。<br>Moksha で提供されているモジュール API のバー"
+"ジョンは %i です。<br>"
 
 #: src/bin/e_module.c:288
 #, c-format
@@ -3732,8 +3732,8 @@ msgid ""
 "<b>presentation</b> mode and temporarily disable screen saver, lock and "
 "power saving?"
 msgstr ""
-"スクリーンセーバーを無効にするのが早すぎます.<br><b>プレゼンテーションモード"
-"</b>を有功にして,<br>スクリーンセーバー, ロック, 省電力機能を一時的に無効にし"
+"スクリーンセーバーを無効にするのが早すぎます。<br><b>プレゼンテーションモード"
+"</b>を有功にして、<br>スクリーンセーバー, ロック, 省電力機能を一時的に無効にし"
 "ますか？"
 
 #: src/bin/e_shelf.c:69
@@ -3888,7 +3888,7 @@ msgid ""
 "want to finish the logout<br>anyway without closing these<br>applications "
 "first?<br><br>%s<br>Auto logout in %d seconds."
 msgstr ""
-"ログアウトに時間がかかり過ぎています.<br>一部のアプリケーションは終了を拒否し"
+"ログアウトに時間がかかり過ぎています。<br>一部のアプリケーションは終了を拒否し"
 "ています。<br>これらのアプリケーションを閉じずに、とにかくログアウトを完了さ"
 "せますか？<br><br>自動ログアウトまであと %d 秒です。"
 
@@ -3914,39 +3914,39 @@ msgstr "ログアウト中"
 
 #: src/bin/e_sys.c:566
 msgid "Logout in progress.<br><hilight>Please wait.</hilight>"
-msgstr "ログアウト処理中です.<br><hilight>しばらくお待ち下さい</hilight>"
+msgstr "ログアウト処理中です。<br><hilight>しばらくお待ち下さい</hilight>"
 
 #: src/bin/e_sys.c:595 src/bin/e_sys.c:650
 msgid "Moksha is busy with another request"
-msgstr "Moksha は現在他の処理で手一杯です."
+msgstr "Moksha は現在他の処理で手一杯です。"
 
 #: src/bin/e_sys.c:600
 msgid ""
 "Logging out.<br>You cannot perform other system actions<br>once a logout has "
 "begun."
 msgstr ""
-"ログアウト中です.<br>ログアウト処理が始まったら他のシステム処理はできません."
+"ログアウト中です。<br>ログアウト処理が始まったら他のシステム処理はできません。"
 
 #: src/bin/e_sys.c:607
 msgid ""
 "Powering off.<br>You cannot do any other system actions<br>once a shutdown "
 "has been started."
 msgstr ""
-"シャットダウン中です.<br>シャットダウン処理が始まったら他のシステム処理はでき"
-"ません."
+"シャットダウン中です。<br>シャットダウン処理が始まったら他のシステム処理はでき"
+"ません。"
 
 #: src/bin/e_sys.c:613
 msgid ""
 "Resetting.<br>You cannot do any other system actions<br>once a reboot has "
 "begun."
-msgstr "再起動中です.<br>再起動処理が始まったら他のシステム処理はできません."
+msgstr "再起動中です。<br>再起動処理が始まったら他のシステム処理はできません。"
 
 #: src/bin/e_sys.c:619
 msgid ""
 "Suspending.<br>Until suspend is complete you cannot perform<br>any other "
 "system actions."
 msgstr ""
-"サスペンド中です.<br>サスペンドが完了するまでは他のシステム処理はできません."
+"サスペンド中です。<br>サスペンドが完了するまでは他のシステム処理はできません。"
 
 #: src/bin/e_sys.c:625
 #, fuzzy
@@ -3981,7 +3981,7 @@ msgstr "ハイバネートに失敗しました"
 
 #: src/bin/e_sys.c:768
 msgid "Power off.<br><hilight>Please wait.</hilight>"
-msgstr "電源断処理中です.<br><hilight>しばらくお待ち下さい.</hilight>"
+msgstr "電源断処理中です。<br><hilight>しばらくお待ち下さい。</hilight>"
 
 #: src/bin/e_sys.c:812
 msgid "Resetting"
@@ -3989,7 +3989,7 @@ msgstr "リセット中"
 
 #: src/bin/e_sys.c:815
 msgid "Resetting.<br><hilight>Please wait.</hilight>"
-msgstr "リセット中です.<br><hilight>しばらくお待ち下さい.</hilight>"
+msgstr "リセット中です。<br><hilight>しばらくお待ち下さい。</hilight>"
 
 #: src/bin/e_sys.c:867
 msgid "Suspending"
@@ -3997,7 +3997,7 @@ msgstr "サスペンド中"
 
 #: src/bin/e_sys.c:870
 msgid "Suspending.<br><hilight>Please wait.</hilight>"
-msgstr "サスペンド中です.<br><hilight>しばらくお待ち下さい.</hilight>"
+msgstr "サスペンド中です。<br><hilight>しばらくお待ち下さい。</hilight>"
 
 #: src/bin/e_sys.c:922
 msgid "Hibernating"
@@ -4005,7 +4005,7 @@ msgstr "ハイバネート中"
 
 #: src/bin/e_sys.c:925
 msgid "Hibernating.<br><hilight>Please wait.</hilight>"
-msgstr "ハイバネート中です.<br><hilight>しばらくお待ち下さい.</hilight>"
+msgstr "ハイバネート中です。<br><hilight>しばらくお待ち下さい。</hilight>"
 
 #: src/bin/e_theme_about.c:25
 msgid "Select Theme"
@@ -4051,11 +4051,11 @@ msgstr ""
 #: src/modules/conf_intl/e_int_config_imc.c:511
 #, c-format
 msgid "Moksha was unable to fork a child process:<br><br>%s<br>"
-msgstr "Moksha で以下の子プロセスが fork できませんでした.<br><br>%s<br>"
+msgstr "Moksha で以下の子プロセスが fork できませんでした。<br><br>%s<br>"
 
 #: src/bin/e_utils.c:238
 msgid "Cannot exit - immortal windows."
-msgstr "終了できません. 不死身のウィンドウです."
+msgstr "終了できません。 不死身のウィンドウです。"
 
 #: src/bin/e_utils.c:239
 msgid ""
@@ -4063,8 +4063,8 @@ msgid ""
 "means<br>that Moksha will not allow itself to exit until these windows "
 "have<br>been closed or have the lifespan lock removed.<br>"
 msgstr ""
-"寿命がロックされて不死身のままになっているウィンドウが存在します.<br>当該ウィ"
-"ンドウを閉じるか寿命のロックを解除するまで Moksha は<br>終了できません.<br>"
+"寿命がロックされて不死身のままになっているウィンドウが存在します。<br>当該ウィ"
+"ンドウを閉じるか寿命のロックを解除するまで Moksha は<br>終了できません。<br>"
 
 #: src/bin/e_utils.c:782
 #, c-format
@@ -4156,7 +4156,7 @@ msgstr "不明"
 
 #: src/bin/e_utils.c:928 src/bin/e_utils.c:936
 msgid "Error creating directory"
-msgstr "モジュールのロードエラー"
+msgstr "ディレクトリの作成エラー"
 
 #: src/bin/e_utils.c:928
 #, c-format
@@ -4184,14 +4184,14 @@ msgid ""
 "adding it in. You can re-configure things now to your<br>liking. Sorry for "
 "the hiccup in your configuration.<br>"
 msgstr ""
-"設定データを更新する必要があります. <br>\n"
-"古い設定情報は消去され, 新しいデフォルトの設定で初期化されました.<br>\n"
-"これは開発中は定期的に行なわれるものですから, バグ報告は不要です. <br>\n"
-"つまりモジュールの機能にデフォルトで必要になる新しい設定が,<br>\n"
-"それまでの古い設定に無いだけです. <br>\n"
-"この新しいデフォルト設定を追加すれば更新されます. <br>\n"
-"これで好きなように設定できます.<br>\n"
-"ちょっと面倒ですがよろしくお願いします.<br>"
+"設定データを更新する必要があります。 <br>\n"
+"古い設定情報は消去され、 新しいデフォルトの設定で初期化されました。<br>\n"
+"これは開発中は定期的に行なわれるものですから、バグ報告は不要です。<br>\n"
+"つまりモジュールの機能にデフォルトで必要になる新しい設定が、<br>\n"
+"それまでの古い設定に無いだけです。<br>\n"
+"この新しいデフォルト設定を追加すれば更新されます。<br>\n"
+"これで好きなように設定できます。<br>\n"
+"ちょっと面倒ですがよろしくお願いします。<br>"
 
 #: src/bin/e_utils.c:1107 src/bin/e_utils.c:1131
 #, c-format
@@ -4206,12 +4206,12 @@ msgid ""
 "module was running. This is bad and<br>as a precaution your configuration "
 "has been now restored to<br>defaults. Sorry for the inconvenience.<br>"
 msgstr ""
-"モジュールの設定がモジュールのバージョンよりも新しくなっています.<br>\n"
-"これは極めて不自然です.<br>\n"
-"モジュールをダウングレードするとか, 新しいバージョンの<br>\n"
-"モジュールが動いていたところから設定をコピーしない限りあり得ません.<br>\n"
-"これではまずいので, 念のためデフォルトの設定に置き換えました.<br>\n"
-"ご不便をおかけしますが, よろしくお願いします.<br>"
+"モジュールの設定がモジュールのバージョンよりも新しくなっています。<br>\n"
+"これは極めて不自然です。<br>\n"
+"モジュールをダウングレードするとか、 新しいバージョンの<br>\n"
+"モジュールが動いていたところから設定をコピーしない限りあり得ません。<br>\n"
+"これではまずいので、 念のためデフォルトの設定に置き換えました。<br>\n"
+"ご不便をおかけしますが、 よろしくお願いします。<br>"
 
 #: src/bin/e_utils.c:1214
 #, c-format
@@ -4545,7 +4545,7 @@ msgstr "バッテリ容量低下！"
 
 #: src/modules/battery/e_mod_main.c:501 src/modules/battery/e_mod_main.c:544
 msgid "AC power is recommended."
-msgstr "AC 電源を使ってください."
+msgstr "AC 電源を使ってください。"
 
 #: src/modules/battery/e_mod_main.c:548
 msgid "Power now: "
@@ -4869,11 +4869,11 @@ msgstr "新しいプロファイルの追加"
 #, c-format
 msgid "You want to delete the \"%s\" profile.<br><br>Are you sure?"
 msgstr ""
-"\"%s\" プロファイルを削除しようとしています.<br><br>本当に削除しますか."
+"\"%s\" プロファイルを削除しようとしています。<br><br>本当に削除しますか。"
 
 #: src/modules/conf_dialogs/e_int_config_profiles.c:338
 msgid "Are you sure you want to delete this profile?"
-msgstr "このプロファイルを本当に削除しますか."
+msgstr "このプロファイルを本当に削除しますか。"
 
 #: src/modules/conf_dialogs/e_int_config_dialogs.c:38
 msgid "Dialog Settings"
@@ -5250,7 +5250,7 @@ msgid ""
 "or make it<br>respond to edge clicks:"
 msgstr ""
 "エッジを選択するか <hilight>閉じる</hilight>をクリックして強制終了してくださ"
-"い.<br><br>スライダを使ってこの動作の遅延を指定するか, エッジクリックに応答し"
+"い。<br><br>スライダを使ってこの動作の遅延を指定するか、 エッジクリックに応答し"
 "てください"
 
 #: src/modules/conf_edgebindings/e_int_config_edgebindings.c:106
@@ -5676,7 +5676,7 @@ msgstr ""
 
 #: src/modules/conf_intl/e_int_config_imc_import.c:300
 msgid "Moksha was unable to import the configuration<br>due to a copy error."
-msgstr "コピーでエラーが発生したため Moksha で設定情報が取り込めませんでした."
+msgstr "コピーでエラーが発生したため Moksha で設定情報が取り込めませんでした。"
 
 #: src/modules/conf_intl/e_int_config_intl.c:607
 #: src/modules/conf_intl/e_mod_main.c:20
@@ -5914,8 +5914,8 @@ msgid ""
 "<br><hilight>%s</hilight> action.<br>Please choose another binding key "
 "sequence."
 msgstr ""
-"そのキーシーケンスはすでに以下のアクションで使われています.<br><hilight>%s</"
-"hilight><br>他のキーシーケンスを選んで下さい."
+"そのキーシーケンスはすでに以下のアクションで使われています。<br><hilight>%s</"
+"hilight><br>他のキーシーケンスを選んで下さい。"
 
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:112
 msgid "WINDOW"
@@ -6521,7 +6521,7 @@ msgstr "ウィンドウボーダーの選択"
 
 #: src/modules/conf_theme/e_int_config_borders.c:255
 msgid "Remember this Border for this window next time it appears"
-msgstr "このボーダーを記憶して, 次回このウィンドウが現れた時に適用する"
+msgstr "このボーダーを記憶して、 次回このウィンドウが現れた時に適用する"
 
 #
 #: src/modules/conf_theme/e_int_config_color_classes.c:78
@@ -7158,7 +7158,7 @@ msgstr ""
 
 #: src/modules/conf_theme/e_int_config_theme_import.c:293
 msgid "Moksha was unable to import the theme<br>due to a copy error."
-msgstr "コピーでエラーが発生したため Moksha でテーマが取り込めませんでした."
+msgstr "コピーでエラーが発生したため Moksha でテーマが取り込めませんでした。"
 
 #: src/modules/conf_theme/e_int_config_xsettings.c:68
 msgid "Application Theme Settings"
@@ -7827,8 +7827,8 @@ msgid ""
 "There was an error trying to set the<ps/>cpu frequency governor via the "
 "module's<ps/>setfreq utility."
 msgstr ""
-"エラーが起きました.<br>このモジュールの setfreq ユーティリティで CPU 周波数ガ"
-"バナーを設定しようとしています."
+"エラーが起きました。<br>このモジュールの setfreq ユーティリティで CPU 周波数ガ"
+"バナーを設定しようとしています。"
 
 #: src/modules/cpufreq/e_mod_main.c:540
 msgid ""
@@ -7845,16 +7845,16 @@ msgid ""
 "There was an error trying to set the<ps/>cpu frequency setting via the "
 "module's<ps/>setfreq utility."
 msgstr ""
-"エラーが起きました.<br>このモジュールの setfreq ユーティリティで CPU 周波数を"
-"設定しようとしています."
+"エラーが起きました。<br>このモジュールの setfreq ユーティリティで CPU 周波数を"
+"設定しようとしています。"
 
 #: src/modules/cpufreq/e_mod_main.c:594
 msgid ""
 "There was an error trying to set the<ps/>cpu power state setting via the "
 "module's<ps/>setfreq utility."
 msgstr ""
-"エラーが起きました.<br>このモジュールの setfreq ユーティリティで CPU 周波数を"
-"設定しようとしています."
+"エラーが起きました。<br>このモジュールの setfreq ユーティリティで CPU 周波数を"
+"設定しようとしています。"
 
 #: src/modules/cpufreq/e_mod_main.c:1466
 msgid "Cpufreq Error"
@@ -8293,25 +8293,25 @@ msgid ""
 "</hilight> toggle list view modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> "
 "toggle thumb view modes"
 msgstr ""
-"<hilight>everything</hilight>について説明します.<br>探し物の名前の先頭数文字"
-"をタイプしてみてください.<br>そして<hilight>&lt;上/下&gt;</hilight>カーソル移"
-"動キーを使ってリストから選びます.<br>アクションを選択するには<hilight>&lt;タ"
-"ブ&gt;</hilight>キーを押します.<br>それから<hilight>&lt;リターン&gt;</"
-"hilight>キーを押します.<br>このページは次回<hilight>everything</hilight>を起"
-"動するときは表示されません.<br><hilight>&lt;Esc&gt;</hilight>キーを押せばこの"
-"ダイアログは閉じます.<br><hilight>&lt;?&gt;</hilight>を押すとこのページが表示"
-"されます.<br><hilight>&lt;リターン&gt;</hilight>キーを押せばアクションが実行"
-"されます.<br><hilight>&lt;ctrl\"\n"
-"\"+リターン&gt;</hilight>キーでアクションが実行され、さらに継続します."
-"<br><hilight>&lt;タブ&gt;</hilight>キーでセレクタを切換えます."
+"<hilight>everything</hilight>について説明します。<br>探し物の名前の先頭数文字"
+"をタイプしてみてください。<br>そして<hilight>&lt;上/下&gt;</hilight>カーソル移"
+"動キーを使ってリストから選びます。<br>アクションを選択するには<hilight>&lt;タ"
+"ブ&gt;</hilight>キーを押します。<br>それから<hilight>&lt;リターン&gt;</"
+"hilight>キーを押します。<br>このページは次回<hilight>everything</hilight>を起"
+"動するときは表示されません。<br><hilight>&lt;Esc&gt;</hilight>キーを押せばこの"
+"ダイアログは閉じます。<br><hilight>&lt;?&gt;</hilight>を押すとこのページが表示"
+"されます。<br><hilight>&lt;リターン&gt;</hilight>キーを押せばアクションが実行"
+"されます。<br><hilight>&lt;ctrl\"\n"
+"\"+リターン&gt;</hilight>キーでアクションが実行され、さらに継続します。"
+"<br><hilight>&lt;タブ&gt;</hilight>キーでセレクタを切換えます。"
 "<br><hilight>&lt;ctrl+タブ&gt;</hilight>キーで入力を完了させます (プラグイン"
 "次第).<br><hilight>&lt;ctrl+'x'&gt;</hilight>で'x'で始まるプラグインに移動し"
-"ます.<br><hilight>&lt;ctrl+左/右&gt;</hilight>カーソル移動キーでプラグインを"
-"巡回します.<br><hilight>&lt;ctrl+上/下&gt;</hilight>カーソル移動キーで最初/最"
-"後の項目に移動します.<br<hilight>&lt;ctrl+1&gt;</hilight>でビューモードを切替"
+"ます。<br><hilight>&lt;ctrl+左/右&gt;</hilight>カーソル移動キーでプラグインを"
+"巡回します。<br><hilight>&lt;ctrl+上/下&gt;</hilight>カーソル移動キーで最初/最"
+"後の項目に移動します。<br<hilight>&lt;ctrl+1&gt;</hilight>でビューモードを切替"
 "えます (このページを終了します).<br><hilight>&lt;ctrl+2&gt;</hilight>でリスト"
-"ビューモードを切替えます.<br><hilight>&lt;ctrl+3&gt;</hilight>でサムビュー"
-"モードを切替えます."
+"ビューモードを切替えます。<br><hilight>&lt;ctrl+3&gt;</hilight>でサムビュー"
+"モードを切替えます。"
 
 #: src/modules/everything/evry_view_tabs.c:93
 msgid "Back"
@@ -8918,7 +8918,7 @@ msgstr "新しい IBar を作成する"
 
 #: src/modules/ibar/e_mod_config.c:211
 msgid "Enter a name for this new source:"
-msgstr "新しい IBar の名前を入力して下さい."
+msgstr "新しい IBar の名前を入力して下さい。"
 
 #: src/modules/ibar/e_mod_config.c:225
 #, c-format
@@ -8926,11 +8926,11 @@ msgid ""
 "You requested to delete \"%s\".<br><br>Are you sure you want to delete this "
 "bar source?"
 msgstr ""
-"\"%s\" を削除しようとしています.<br><br>本当にこの IBar を削除しますか."
+"\"%s\" を削除しようとしています。<br><br>本当にこの IBar を削除しますか。"
 
 #: src/modules/ibar/e_mod_config.c:229
 msgid "Are you sure you want to delete this bar source?"
-msgstr "この IBar を本当に削除しますか."
+msgstr "この IBar を本当に削除しますか。"
 
 #: src/modules/ibar/e_mod_main.c:341 src/modules/ibar/e_mod_main.c:3267
 #: src/modules/ibar/e_mod_main.c:3305
@@ -9110,8 +9110,8 @@ msgid ""
 "already taken by internal<br>code for context menus.<br>This button only "
 "works in the popup."
 msgstr ""
-"シェルフではマウスの右ボタンは使用できません.<br>すでに内部コードでコンテキス"
-"トメニュー用に確保されています.<br>このボタンはポップアップでしか使えません."
+"シェルフではマウスの右ボタンは使用できません。<br>すでに内部コードでコンテキス"
+"トメニュー用に確保されています。<br>このボタンはポップアップでしか使えません。"
 
 #: src/modules/pager/e_mod_main.c:913
 msgid "This Desktop Settings"
@@ -10252,7 +10252,7 @@ msgstr "IBarの設定"
 #: src/modules/clipboard/e_mod_main.c:395
 #, fuzzy
 msgid "Lock item"
-msgstr "ロックに失敗しました."
+msgstr "ロックに失敗しました。"
 
 #: src/modules/clipboard/e_mod_main.c:407
 #, fuzzy
@@ -10590,7 +10590,7 @@ msgstr "別グループとする"
 
 #, fuzzy
 #~ msgid "Lock System:"
-#~ msgstr "ロックに失敗しました."
+#~ msgstr "ロックに失敗しました。"
 
 #, fuzzy
 #~ msgid "Show Main Menu:"
