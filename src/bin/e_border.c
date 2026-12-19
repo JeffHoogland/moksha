@@ -7006,6 +7006,20 @@ _window_snap_unmaximize_reset(E_Border *bd)
      bd->moveinfo.down.x = bd->moveinfo.down.mx - bd->w / 2;
 }
 
+/* Maximize only when the direction actually changes. e_border_maximize()
+ * bails out early in that case too, but only after flushing the shadow
+ * tree, so avoid calling it on every mouse move while the pointer stays
+ * inside the snap zone. */
+static void
+_window_snap_maximize(E_Border *bd, E_Maximize max)
+{
+   E_Maximize dir = max & E_MAXIMIZE_DIRECTION;
+
+   if (!dir) dir = E_MAXIMIZE_BOTH;
+   if ((bd->maximized & E_MAXIMIZE_DIRECTION) == dir) return;
+   e_border_maximize(bd, max);
+}
+
 static Eina_Bool
 window_snap_do(E_Border *bd)
 {
@@ -7029,9 +7043,9 @@ window_snap_do(E_Border *bd)
            else
              max = E_MAXIMIZE_LEFT;
 
-           e_border_maximize(bd, (e_config->maximize_policy &
+           _window_snap_maximize(bd, (e_config->maximize_policy &
            E_MAXIMIZE_TYPE) | max);
-           return ECORE_CALLBACK_PASS_ON;
+           return EINA_TRUE;
          }
 
        if ((bd->mouse.current.mx > zx + zw - 2) &&
@@ -7044,9 +7058,9 @@ window_snap_do(E_Border *bd)
            else
              max = E_MAXIMIZE_RIGHT;
 
-           e_border_maximize(bd, (e_config->maximize_policy &
+           _window_snap_maximize(bd, (e_config->maximize_policy &
            E_MAXIMIZE_TYPE) | max);
-           return ECORE_CALLBACK_PASS_ON;
+           return EINA_TRUE;
          }
 
        if ((bd->mouse.current.my < zy + 1) &&
@@ -7054,8 +7068,8 @@ window_snap_do(E_Border *bd)
            (bd->mouse.current.mx > zx + drag_gap * 2) &&
            (bd->mouse.current.mx < zx + zw - drag_gap * 2))
         {
-           e_border_maximize(bd, e_config->maximize_policy);
-           return ECORE_CALLBACK_PASS_ON;
+           _window_snap_maximize(bd, e_config->maximize_policy);
+           return EINA_TRUE;
         }
 
        if ((bd->maximized & E_MAXIMIZE_DIRECTION) > E_MAXIMIZE_BOTH)
@@ -7074,7 +7088,7 @@ window_snap_do(E_Border *bd)
              _window_snap_unmaximize_reset(bd);
          }
      }
-   return ECORE_CALLBACK_DONE;
+   return EINA_FALSE;
 }
 
 static Eina_Bool
