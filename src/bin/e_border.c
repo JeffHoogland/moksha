@@ -226,6 +226,9 @@ static Ecore_X_Time focus_time = 0;
 
 static E_Border *bdresize = NULL;
 static E_Border *bdmove = NULL;
+/* Cached once per drag in _e_border_move_begin(): EINA_FALSE when the
+ * tiling module is active (no screen edge snapping in tiling mode). */
+static Eina_Bool snap_allowed = EINA_FALSE;
 static E_Drag *drag_border = NULL;
 
 static int grabbed = 0;
@@ -7112,18 +7115,10 @@ _e_border_cb_mouse_move(void *data,
                (bd->mouse.current.my - bd->moveinfo.down.my);
           }
 
-        {
-          /* We do not wanna snap feature in tiling mode */
-          E_Module *m2;
-
-          m2 = e_module_find("tiling");
-          if (!m2 || !m2->enabled)
-            {
-               /* screen edge snap for maximize/restore window */
-               if (window_snap_do(bd))
-                 return ECORE_CALLBACK_PASS_ON;
-            }
-        }
+        /* screen edge snap for maximize/restore window
+         * (snap_allowed is cached at drag start, not in tiling mode) */
+        if (snap_allowed && window_snap_do(bd))
+          return ECORE_CALLBACK_PASS_ON;
 
         new_x = x;
         new_y = y;
@@ -10191,6 +10186,12 @@ _e_border_move_begin(E_Border *bd)
 #endif
    _e_border_hook_call(E_BORDER_HOOK_MOVE_BEGIN, bd);
 
+   {
+      /* We do not wanna snap feature in tiling mode; check once per drag */
+      E_Module *m = e_module_find("tiling");
+      snap_allowed = (!m || !m->enabled);
+   }
+
    bdmove = bd;
    return 1;
 }
@@ -10213,6 +10214,7 @@ _e_border_move_end(E_Border *bd)
    _e_border_hook_call(E_BORDER_HOOK_MOVE_END, bd);
 
    bdmove = NULL;
+   snap_allowed = EINA_FALSE;
    return 1;
 }
 
