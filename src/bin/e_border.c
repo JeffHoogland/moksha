@@ -6995,9 +6995,15 @@ _e_border_stay_within_container(E_Border *bd, int x, int y, int *new_x, int *new
 static void
 _window_snap_unmaximize_reset(E_Border *bd)
 {
+   int b = bd->moveinfo.down.button;
+
    e_border_unmaximize(bd, E_MAXIMIZE_BOTH);
-   bd->mouse.last_down[bd->moveinfo.down.button - 1].x =
-                       bd->moveinfo.down.mx - bd->w / 2;
+   /* button can be outside 1..3 (e.g. keyboard/menu move); same fallback
+    * as in _e_border_cb_mouse_move() */
+   if ((b >= 1) && (b <= 3))
+     bd->mouse.last_down[b - 1].x = bd->moveinfo.down.mx - bd->w / 2;
+   else
+     bd->moveinfo.down.x = bd->moveinfo.down.mx - bd->w / 2;
 }
 
 static Eina_Bool
