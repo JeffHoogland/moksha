@@ -48,6 +48,37 @@ struct _Sink {
    char *name;
 };
 
+typedef struct _App App;
+struct _App {
+   int index;
+   pa_cvolume volume;
+   int mute;
+   char *name;
+   double added_at;
+};
+
+/* last volume/mute the user chose for an application (by name) */
+typedef struct _App_Saved App_Saved;
+struct _App_Saved {
+   pa_volume_t vol;
+   int mute;
+};
+
+typedef struct _Instance Instance;
+
+/* one row of the per-application list in the popup */
+typedef struct _App_Row App_Row;
+struct _App_Row {
+   Instance *inst;
+   int index;          /* sink input index */
+   int val;            /* slider value */
+   int mute;           /* check value */
+   Eina_Bool updating; /* ignore widget callbacks while we set values */
+   Evas_Object *label;
+   Evas_Object *slider;
+   Evas_Object *check;
+};
+
 typedef struct _Context Context;
 struct _Context
 {
@@ -59,10 +90,15 @@ struct _Context
    Ecore_Event_Handler *sink_changed_handler;
    Ecore_Event_Handler *sink_added_handler;
    Ecore_Event_Handler *sink_removed_handler;
+   Ecore_Event_Handler *app_added_handler;
+   Ecore_Event_Handler *app_changed_handler;
+   Ecore_Event_Handler *app_removed_handler;
    Sink *sink_default;
    E_Module *module;
    Eina_List *instances;
    Eina_List *sinks;
+   Eina_List *apps;
+   Eina_Hash *saved;
    E_Menu *menu;
    unsigned int notification_id;
 
@@ -73,7 +109,6 @@ struct _Context
    } actions;
 };
 
-typedef struct _Instance Instance;
 struct _Instance
 {
    E_Gadcon_Client *gcc;
@@ -85,6 +120,11 @@ struct _Instance
    Evas_Object *check;
 
    int mute;
+   int master_val;
+   Eina_List *rows;
+   Ecore_Job *rebuild_job;
+   int apps_first;
+   Evas_Object *apps_info;
 
     struct
    {
@@ -102,6 +142,7 @@ static void     _mixer_popup_input_window_create(Instance *inst);
 static void     _mixer_popup_input_window_destroy(Instance *inst);
 static void     _popup_del(Instance *inst);
 static void     _notify_cb(void *data EINA_UNUSED, unsigned int id);
+static void     _popup_new(Instance *inst);
 
 static Context  *mixer_context = NULL;
 
@@ -297,6 +338,290 @@ _actions_unregister(void)
    e_managers_keys_grab();
 }
 
+static App *
+_app_find(int index)
+{
+   Eina_List *l;
+   App *a;
+
+   EINA_LIST_FOREACH(mixer_context->apps, l, a)
+     if (a->index == index) return a;
+   return NULL;
+}
+
+static void
+_app_free(App *a)
+{
+   free(a->name);
+   free(a);
+}
+
+static void
+_app_save(App *a)
+{
+   App_Saved *sv;
+
+   if (!a->name || !*a->name) return;
+   if (!mixer_context->saved)
+     mixer_context->saved = eina_hash_string_superfast_new(free);
+   sv = eina_hash_find(mixer_context->saved, a->name);
+   if (!sv)
+     {
+        sv = calloc(1, sizeof(App_Saved));
+        if (!sv) return;
+        eina_hash_add(mixer_context->saved, a->name, sv);
+     }
+   sv->vol = pa_cvolume_avg(&a->volume);
+   sv->mute = a->mute;
+}
+
+/* re-apply what the user chose before (e.g. a browser recreated its stream) */
+static void
+_app_restore(App *a)
+{
+   App_Saved *sv;
+
+   if (!mixer_context->saved || !a->name) return;
+   sv = eina_hash_find(mixer_context->saved, a->name);
+   if (!sv) return;
+
+   if (pa_cvolume_avg(&a->volume) != sv->vol)
+     {
+        pa_cvolume_set(&a->volume, a->volume.channels, sv->vol);
+        epulse_sink_input_volume_set(a->index, a->volume);
+     }
+   if (a->mute != sv->mute)
+     {
+        a->mute = sv->mute;
+        epulse_sink_input_mute_set(a->index, sv->mute);
+     }
+}
+
+static void
+_app_rows_free(Instance *inst)
+{
+   App_Row *r;
+
+   EINA_LIST_FREE(inst->rows, r)
+     free(r);
+}
+
+static void
+_app_row_update(App_Row *r, App *a)
+{
+   r->updating = EINA_TRUE;
+   r->val = PA_VOLUME_TO_INT(pa_cvolume_avg(&a->volume));
+   r->mute = a->mute;
+   e_widget_slider_value_int_set(r->slider, r->val);
+   e_widget_check_checked_set(r->check, r->mute);
+   r->updating = EINA_FALSE;
+}
+
+static void
+_app_slider_changed_cb(void *data, Evas_Object *obj)
+{
+   App_Row *r = data;
+   App *a = _app_find(r->index);
+   int val;
+
+   if (!a || r->updating) return;
+
+   e_widget_slider_value_int_get(obj, &val);
+   pa_cvolume_set(&a->volume, a->volume.channels, INT_TO_PA_VOLUME(val));
+   epulse_sink_input_volume_set(a->index, a->volume);
+   _app_save(a);
+}
+
+static void
+_app_check_changed_cb(void *data, Evas_Object *obj,
+                      void *event EINA_UNUSED)
+{
+   App_Row *r = data;
+   App *a = _app_find(r->index);
+   int mute;
+
+   if (!a || r->updating) return;
+
+   mute = !!e_widget_check_checked_get(obj);
+   if (!epulse_sink_input_mute_set(a->index, mute))
+     {
+        WRN("Could not mute the sink input: %d", a->index);
+        return;
+     }
+   a->mute = mute;
+   _app_save(a);
+}
+
+#define APPS_VISIBLE 3
+
+static App *
+_app_nth(int n)
+{
+   return eina_list_nth(mixer_context->apps, n);
+}
+
+static void
+_apps_info_update(Instance *inst)
+{
+   char buf[64];
+   int n = eina_list_count(mixer_context->apps);
+   int last = inst->apps_first + APPS_VISIBLE;
+
+   if (!inst->apps_info) return;
+   if (last > n) last = n;
+   snprintf(buf, sizeof(buf), "%d-%d / %d", inst->apps_first + 1, last, n);
+   e_widget_label_text_set(inst->apps_info, buf);
+}
+
+/* point the (fixed number of) rows at the apps starting at apps_first */
+static void
+_apps_rows_refresh(Instance *inst)
+{
+   Eina_List *l;
+   App_Row *r;
+   int i = 0;
+
+   EINA_LIST_FOREACH(inst->rows, l, r)
+     {
+        App *a = _app_nth(inst->apps_first + i++);
+        if (!a) continue;
+        r->index = a->index;
+        e_widget_label_text_set(r->label, a->name);
+        _app_row_update(r, a);
+     }
+   _apps_info_update(inst);
+}
+
+static void
+_apps_wheel_cb(void *data, Evas *evas EINA_UNUSED, Evas_Object *obj EINA_UNUSED,
+               void *event)
+{
+   Instance *inst = data;
+   Evas_Event_Mouse_Wheel *ev = event;
+   int n = eina_list_count(mixer_context->apps);
+   int first = inst->apps_first;
+
+   if (n <= APPS_VISIBLE) return;
+
+   first += (ev->z > 0) ? 1 : -1;
+   if (first > n - APPS_VISIBLE) first = n - APPS_VISIBLE;
+   if (first < 0) first = 0;
+
+   ev->event_flags |= EVAS_EVENT_FLAG_ON_HOLD;
+   if (first == inst->apps_first) return;
+   inst->apps_first = first;
+   _apps_rows_refresh(inst);
+}
+
+static void
+_apps_wheel_hook(Instance *inst, Evas_Object *o)
+{
+   evas_object_event_callback_priority_add(o, EVAS_CALLBACK_MOUSE_WHEEL,
+                                           EVAS_CALLBACK_PRIORITY_BEFORE,
+                                           _apps_wheel_cb, inst);
+}
+
+/* Builds "application name / mute / volume slider" rows, APPS_VISIBLE at a
+ * time; the mouse wheel moves the window when there are more apps */
+static Evas_Object *
+_popup_apps_new(Instance *inst, Evas *evas)
+{
+   Evas_Object *box, *table,  *frame;
+   Evas_Coord mw, mh;
+   int n = eina_list_count(mixer_context->apps);
+   int i, shown, row = 0;
+
+   inst->apps_info = NULL;
+   if (n == 0)
+     return e_widget_label_add(evas, _("No applications playing"));
+
+   if (inst->apps_first > n - APPS_VISIBLE) inst->apps_first = n - APPS_VISIBLE;
+   if (inst->apps_first < 0) inst->apps_first = 0;
+
+   shown = (n < APPS_VISIBLE) ? n : APPS_VISIBLE;
+   box = e_widget_list_add(evas, 0, 0);
+   table = e_widget_table_add(evas, 0);
+
+   for (i = 0; i < shown; i++)
+     {
+        App *a = _app_nth(inst->apps_first + i);
+        App_Row *r = E_NEW(App_Row, 1);
+
+        if (!r || !a) { free(r); continue; }
+
+        r->inst = inst;
+        r->index = a->index;
+        r->val = PA_VOLUME_TO_INT(pa_cvolume_avg(&a->volume));
+        r->mute = a->mute;
+        inst->rows = eina_list_append(inst->rows, r);
+
+        r->label = e_widget_label_add(evas, a->name);
+        _apps_wheel_hook(inst, r->label);
+        e_widget_table_object_append(table, r->label, 0, row++, 2, 1,
+                                     1, 0, 1, 0);
+
+        r->check = e_widget_check_add(evas, _("Mute"), &r->mute);
+        evas_object_smart_callback_add(r->check, "changed",
+                                       _app_check_changed_cb, r);
+        _apps_wheel_hook(inst, r->check);
+        e_widget_table_object_append(table, r->check, 0, row, 1, 1,
+                                     0, 0, 0, 0);
+
+        r->slider = e_widget_slider_add(evas, 1, 0, "%2.0f", 0, 153, 1.0, 0,
+                                        NULL, &r->val, 90);
+        e_widget_on_change_hook_set(r->slider, _app_slider_changed_cb, r);
+        e_widget_table_object_append(table, r->slider, 1, row++, 1, 1,
+                                     1, 0, 1, 0);
+     }
+   _apps_wheel_hook(inst, table);
+
+   /* the scrollframe only provides the frame look: the 3 rows always fit */
+   e_widget_size_min_get(table, &mw, &mh);
+   frame = e_widget_scrollframe_simple_add(evas, table);
+   e_widget_size_min_set(frame, mw + 8, mh + 8);
+
+   e_widget_list_object_append(box, frame, 1, 1, 0.5);
+
+   if (n > APPS_VISIBLE)
+     {
+        inst->apps_info = e_widget_label_add(evas, "");
+        _apps_wheel_hook(inst, inst->apps_info);
+        e_widget_list_object_append(box, inst->apps_info, 1, 0, 0.5);
+        _apps_info_update(inst);
+     }
+
+   return box;
+}
+
+static void
+_apps_rebuild_job_cb(void *data)
+{
+   Instance *inst = data;
+
+   inst->rebuild_job = NULL;
+   if (!inst->popup) return;
+   _popup_del(inst);
+   _popup_new(inst);
+}
+
+static void
+_apps_rebuild_schedule(Instance *inst)
+{
+   if (inst->popup && !inst->rebuild_job)
+     inst->rebuild_job = ecore_job_add(_apps_rebuild_job_cb, inst);
+}
+
+/* app list changed (added/removed): rebuild open popups */
+static void
+_apps_structure_changed(void)
+{
+   Instance *inst;
+   Eina_List *l;
+
+   EINA_LIST_FOREACH(mixer_context->instances, l, inst)
+     _apps_rebuild_schedule(inst);
+}
+
 static void
 _popup_del(Instance *inst)
 {
@@ -305,6 +630,9 @@ _popup_del(Instance *inst)
      {
        inst->slider = NULL;
        inst->check = NULL;
+       inst->list = NULL;
+       inst->apps_info = NULL;
+       _app_rows_free(inst);
 
        _mixer_popup_input_window_destroy(inst);
        e_object_del(E_OBJECT(inst->popup));
@@ -382,10 +710,9 @@ static Evas_Object *
 _popup_add_slider(Instance *inst)
 {
    pa_volume_t vol = pa_cvolume_avg(&mixer_context->sink_default->volume);
-   int value = PA_VOLUME_TO_INT(vol);
+   inst->master_val = PA_VOLUME_TO_INT(vol);
 
-
-   Evas_Object *slider = e_widget_slider_add(inst->popup->win->evas, 1, 0, "%2.0f", 0, 153, 1.0, 0, NULL, &value, 40);
+   Evas_Object *slider = e_widget_slider_add(inst->popup->win->evas, 1, 0, "%2.0f", 0, 153, 1.0, 0, NULL, &inst->master_val, 40);
    //evas_object_smart_callback_add(slider, "changed", _slider_changed_cb,  NULL);
    e_widget_on_change_hook_set(slider, _slider_changed_cb, NULL);
 
@@ -444,13 +771,16 @@ _popup_new(Instance *inst)
    evas_object_smart_callback_add(inst->check, "changed", _check_changed_cb,
                                   NULL);
 
+   e_widget_list_object_append(list, _popup_apps_new(inst, evas), 1, 1, 0.5);
+
    button = e_widget_button_add(evas, NULL, "preferences-system",
                                 _epulse_exec_cb, inst, NULL);
    e_widget_list_object_append(list, button, 1, 0, 0.5);
 
    e_widget_size_min_get(list, &mw, &mh);
    if (mh < 208) mh = 208;
-   e_widget_size_min_set(list, 275, mh);
+   if (mw < 275) mw = 275;
+   e_widget_size_min_set(list, mw, mh);
 
    e_gadcon_popup_content_set(inst->popup, list);
 
@@ -503,6 +833,7 @@ _mouse_down_cb(void *data, Evas *evas EINA_UNUSED,
      {
         if (!inst->popup)
           {
+             inst->apps_first = 0;
              _popup_new(inst);
           }
      }
@@ -567,6 +898,8 @@ _gc_shutdown(E_Gadcon_Client *gcc)
    Instance *inst;
 
    inst = gcc->data;
+   if (inst->rebuild_job) ecore_job_del(inst->rebuild_job);
+   _popup_del(inst);
    evas_object_del(inst->gadget);
    mixer_context->instances = eina_list_remove(mixer_context->instances, inst);
    free(inst);
@@ -667,11 +1000,71 @@ _sink_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
     return ECORE_CALLBACK_DONE;
  }
 
+static Eina_Bool
+_app_added_cb(void *data EINA_UNUSED, int type EINA_UNUSED, void *info)
+{
+   Epulse_Event_Sink_Input *ev = info;
+   App *a;
+
+   if (_app_find(ev->base.index)) return ECORE_CALLBACK_DONE;
+
+   a = calloc(1, sizeof(App));
+   EINA_SAFETY_ON_NULL_RETURN_VAL(a, ECORE_CALLBACK_DONE);
+   a->index = ev->base.index;
+   a->volume = ev->base.volume;
+   a->mute = ev->base.mute;
+   a->name = strdup(ev->app_name ? ev->app_name : "");
+   a->added_at = ecore_time_get();
+   _app_restore(a);
+
+   mixer_context->apps = eina_list_append(mixer_context->apps, a);
+   _apps_structure_changed();
+   return ECORE_CALLBACK_DONE;
+}
+
+static Eina_Bool
+_app_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED, void *info)
+{
+   Epulse_Event_Sink_Input *ev = info;
+   Instance *inst;
+   Eina_List *l, *ll;
+   App_Row *r;
+   App *a = _app_find(ev->base.index);
+
+   if (!a) return ECORE_CALLBACK_DONE;
+
+   a->volume = ev->base.volume;
+   a->mute = ev->base.mute;
+   /* some apps set their own volume right after creating the stream */
+   if ((ecore_time_get() - a->added_at) < 1.5) _app_restore(a);
+
+   EINA_LIST_FOREACH(mixer_context->instances, l, inst)
+     EINA_LIST_FOREACH(inst->rows, ll, r)
+       if (r->index == a->index) _app_row_update(r, a);
+
+   return ECORE_CALLBACK_DONE;
+}
+
+static Eina_Bool
+_app_removed_cb(void *data EINA_UNUSED, int type EINA_UNUSED, void *info)
+{
+   Epulse_Event_Sink_Input *ev = info;
+   App *a = _app_find(ev->base.index);
+
+   if (!a) return ECORE_CALLBACK_DONE;
+
+   mixer_context->apps = eina_list_remove(mixer_context->apps, a);
+   _app_free(a);
+   _apps_structure_changed();
+   return ECORE_CALLBACK_DONE;
+}
+
  static Eina_Bool
  _disconnected_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
                   void *info EINA_UNUSED)
  {
     Sink *s;
+    App *a;
 
     EINA_LIST_FREE(mixer_context->sinks, s)
       {
@@ -681,6 +1074,9 @@ _sink_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
 
     mixer_context->sinks = NULL;
     mixer_context->sink_default = NULL;
+
+    EINA_LIST_FREE(mixer_context->apps, a)
+      _app_free(a);
     _mixer_gadget_update();
 
     return ECORE_CALLBACK_DONE;
@@ -764,6 +1160,12 @@ _sink_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
             ecore_event_handler_add(SINK_ADDED, _sink_added_cb, NULL);
          mixer_context->sink_removed_handler =
             ecore_event_handler_add(SINK_REMOVED, _sink_removed_cb, NULL);
+         mixer_context->app_added_handler =
+            ecore_event_handler_add(SINK_INPUT_ADDED, _app_added_cb, NULL);
+         mixer_context->app_changed_handler =
+            ecore_event_handler_add(SINK_INPUT_CHANGED, _app_changed_cb, NULL);
+         mixer_context->app_removed_handler =
+            ecore_event_handler_add(SINK_INPUT_REMOVED, _app_removed_cb, NULL);
          mixer_context->disconnected_handler =
             ecore_event_handler_add(DISCONNECTED, _disconnected_cb, NULL);
          mixer_context->module = m;
@@ -781,6 +1183,7 @@ _sink_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
  e_modapi_shutdown(E_Module *m EINA_UNUSED)
  {
     Sink *s;
+    App *a;
     epulse_module = NULL;
 
     _actions_unregister();
@@ -795,6 +1198,13 @@ _sink_changed_cb(void *data EINA_UNUSED, int type EINA_UNUSED,
         ecore_event_handler_del(mixer_context->sink_changed_handler);
         ecore_event_handler_del(mixer_context->sink_added_handler);
         ecore_event_handler_del(mixer_context->sink_removed_handler);
+        ecore_event_handler_del(mixer_context->app_added_handler);
+        ecore_event_handler_del(mixer_context->app_changed_handler);
+        ecore_event_handler_del(mixer_context->app_removed_handler);
+        if (mixer_context->saved) eina_hash_free(mixer_context->saved);
+
+        EINA_LIST_FREE(mixer_context->apps, a)
+          _app_free(a);
 
         EINA_LIST_FREE(mixer_context->sinks, s)
           {

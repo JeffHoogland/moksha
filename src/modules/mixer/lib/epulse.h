@@ -38,6 +38,7 @@ struct _Epulse_Event_Sink_Input {
    Epulse_Event base;
    int sink;
    char *icon;
+   char *app_name;
 };
 
 EAPI extern int DISCONNECTED;

@@ -48,6 +48,9 @@ _event_sink_input_free_cb(void *user_data EINA_UNUSED, void *func_data)
    if (ev->icon)
       free(ev->icon);
 
+   if (ev->app_name)
+      free(ev->app_name);
+
    free(ev);
 }
 
@@ -244,6 +247,11 @@ _sink_input_cb(pa_context *c EINA_UNUSED, const pa_sink_input_info *info,
    ev->base.mute = !!info->mute;
    ev->sink = info->sink;
    ev->icon = strdup(_icon_from_properties(info->proplist));
+   {
+      const char *app = pa_proplist_gets(info->proplist,
+                                         PA_PROP_APPLICATION_NAME);
+      ev->app_name = strdup((app && *app) ? app : info->name);
+   }
 
    ecore_event_add(SINK_INPUT_ADDED, ev, _event_sink_input_free_cb, NULL);
 }
