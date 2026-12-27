@@ -8,6 +8,43 @@ typedef enum
 
 static char *devstring = NULL;
 
+// the synaptics driver has no property for "disable while typing", so
+// syndaemon (shipped with the driver) has to run for as long as it is wanted
+static Ecore_Exe *syndaemon_exe = NULL;
+static Ecore_Event_Handler *syndaemon_del_handler = NULL;
+
+static Eina_Bool
+_syndaemon_cb_del(void *data __UNUSED__, int type __UNUSED__, void *event)
+{
+   Ecore_Exe_Event_Del *ev = event;
+
+   if (ev->exe == syndaemon_exe) syndaemon_exe = NULL;
+   return ECORE_CALLBACK_PASS_ON;
+}
+
+static void
+_syndaemon_apply(Eina_Bool enable)
+{
+   if (enable)
+     {
+        if (syndaemon_exe) return;
+        if (!syndaemon_del_handler)
+          syndaemon_del_handler = ecore_event_handler_add
+            (ECORE_EXE_EVENT_DEL, _syndaemon_cb_del, NULL);
+        // -i: seconds after the last key press, -K: ignore modifier combos,
+        // -R: use the XRecord extension instead of polling
+        syndaemon_exe = ecore_exe_pipe_run
+          ("syndaemon -i 0.5 -K -R",
+           ECORE_EXE_NOT_LEADER | ECORE_EXE_TERM_WITH_PARENT, NULL);
+     }
+   else if (syndaemon_exe)
+     {
+        ecore_exe_terminate(syndaemon_exe);
+        ecore_exe_free(syndaemon_exe);
+        syndaemon_exe = NULL;
+     }
+}
+
 static void
 _handle_dev_prop(int dev_slot, const char *dev, const char *prop, Device_Flags dev_flags)
 {
@@ -349,6 +386,21 @@ _handle_dev_prop(int dev_slot, const char *dev, const char *prop, Device_Flags d
                  free(val0);
               }
          }
+       else if (!strcmp(prop, "libinput Disable While Typing Enabled"))
+         {
+            // 1 bool - only touchpads have this property
+            unsigned char *val = ecore_x_input_device_property_get
+              (dev_slot, prop, &num, &fmt, &size);
+            if ((val) && (size == 8) && (num == 1) &&
+                ((!e_config->touch_keep_on_typing) != val[0]))
+              {
+                 val[0] = !e_config->touch_keep_on_typing;
+                 printf("DEV: change [%s] [%s] -> %i\n", dev, prop, val[0]);
+                 ecore_x_input_device_property_set
+                   (dev_slot, prop, val, num, fmt, size);
+              }
+            free(val);
+         }
        else if (!strcmp(prop, "libinput Natural Scrolling Enabled"))
          {
             unsigned char cfval = 0;
@@ -551,6 +603,9 @@ devices_apply(Eina_Bool force)
              ecore_x_input_device_properties_free(props, num_props);
           }
      }
+
+   _syndaemon_apply(driver_synaptics && e_config->touch_extras &&
+                    !e_config->touch_keep_on_typing);
 }
 
 EAPI int

@@ -40,6 +40,7 @@ struct _E_Config_Dialog_Data
    int touch_scrolling_horiz;
    int touch_palm_detect;
    int touch_extras;
+   int touch_disable_while_typing;
 };
 
 E_Config_Dialog *
@@ -91,6 +92,7 @@ _fill_data(E_Config_Dialog_Data *cfdata)
    cfdata->touch_scrolling_horiz = e_config->touch_scrolling_horiz;
    cfdata->touch_palm_detect = e_config->touch_palm_detect;
    cfdata->touch_extras = e_config->touch_extras;
+   cfdata->touch_disable_while_typing = !e_config->touch_keep_on_typing;
 }
 
 static void *
@@ -127,7 +129,8 @@ _basic_check_changed(E_Config_Dialog *cfd __UNUSED__, E_Config_Dialog_Data *cfda
             (cfdata->touch_scrolling_edge == e_config->touch_scrolling_edge) &&
             (cfdata->touch_scrolling_circular == e_config->touch_scrolling_circular) &&
             (cfdata->touch_scrolling_horiz == e_config->touch_scrolling_horiz) &&
-            (cfdata->touch_palm_detect == e_config->touch_palm_detect));
+            (cfdata->touch_palm_detect == e_config->touch_palm_detect) &&
+            (cfdata->touch_disable_while_typing == !e_config->touch_keep_on_typing));
 }
 
 static void
@@ -166,6 +169,7 @@ _basic_apply_data(E_Config_Dialog *cfd __UNUSED__, E_Config_Dialog_Data *cfdata)
    e_config->touch_scrolling_circular = cfdata->touch_scrolling_circular;
    e_config->touch_scrolling_horiz = cfdata->touch_scrolling_horiz;
    e_config->touch_palm_detect = cfdata->touch_palm_detect;
+   e_config->touch_keep_on_typing = !cfdata->touch_disable_while_typing;
 
    e_config_save_queue();
 
@@ -398,6 +402,10 @@ _basic_create_widgets(E_Config_Dialog *cfd __UNUSED__, Evas *evas, E_Config_Dial
    e_widget_framelist_object_append(of, oc);
 
    oc = e_widget_check_add(evas, _("Palm detect"), &(cfdata->touch_palm_detect));
+   e_widget_check_widget_disable_on_unchecked_add(ex, oc);
+   e_widget_framelist_object_append(of, oc);
+
+   oc = e_widget_check_add(evas, _("Disable while typing"), &(cfdata->touch_disable_while_typing));
    e_widget_check_widget_disable_on_unchecked_add(ex, oc);
    e_widget_framelist_object_append(of, oc);
 

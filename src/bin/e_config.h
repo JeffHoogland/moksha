@@ -255,6 +255,7 @@ struct _E_Config
    unsigned char             touch_scrolling_horiz; // GUI
    unsigned char             touch_palm_detect; // GUI
    unsigned char             touch_off; // GUI
+   unsigned char             touch_keep_on_typing; // GUI, inverted: 0 = disable while typing
 
    int                       border_raise_on_mouse_action; // GUI
    int                       border_raise_on_focus; // GUI

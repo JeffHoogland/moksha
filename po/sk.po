@@ -10601,3 +10601,7 @@ msgstr "Oddeľovač"
 #~ "Moksha narazila na chybu zápisu<br>do konfiguračného súboru."
 #~ "<br>%s<br><br>Súbor, kde sa chyba vyskytla:<br>%s<br><br>Tento súbor bol "
 #~ "zmazaný, aby sa<br>zabránilo poškodeniu údajov.<br>"
+
+#: src/modules/conf_interaction/e_int_config_mouse.c
+msgid "Disable while typing"
+msgstr "Vypnúť počas písania"

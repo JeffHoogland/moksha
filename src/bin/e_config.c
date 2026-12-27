@@ -916,6 +916,7 @@ _e_config_edd_init(Eina_Bool old)
    E_CONFIG_VAL(D, T, touch_scrolling_horiz, UCHAR);
    E_CONFIG_VAL(D, T, touch_palm_detect, UCHAR);
    E_CONFIG_VAL(D, T, touch_off, UCHAR);
+   E_CONFIG_VAL(D, T, touch_keep_on_typing, UCHAR);
 
    E_CONFIG_VAL(D, T, border_raise_on_mouse_action, INT);
    E_CONFIG_VAL(D, T, border_raise_on_focus, INT);
@@ -1564,6 +1565,7 @@ while (!e_config)
      E_CONFIG_LIMIT(e_config->touch_scrolling_circular, 0, 1);
      E_CONFIG_LIMIT(e_config->touch_scrolling_horiz, 0, 1);
      E_CONFIG_LIMIT(e_config->touch_palm_detect, 0, 1);
+     E_CONFIG_LIMIT(e_config->touch_keep_on_typing, 0, 1);
 
      E_CONFIG_LIMIT(e_config->menu_favorites_show, 0, 1);
      E_CONFIG_LIMIT(e_config->menu_scroll_toggle, 0, 1);
