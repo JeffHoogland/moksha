@@ -280,8 +280,14 @@ _key_binding_get(const char *action)
 static Evas_Object *
 _basic_create_widgets(E_Config_Dialog *cfd __UNUSED__, Evas *evas, E_Config_Dialog_Data *cfdata)
 {
-   Evas_Object *otb, *ol, *of, *ob, *oc, *ex;
+   Evas_Object *o, *otb, *ol, *of, *ob, *oc, *ex;
    E_Radio_Group *rg;
+
+   o = e_widget_list_add(evas, 0, 0);
+
+   /* above the tabs: it affects both mouse and touchpad settings */
+   ex = e_widget_check_add(evas, _("Enable Devices Extras"), &(cfdata->touch_extras));
+   e_widget_list_object_append(o, ex, 1, 0, 0.5);
 
    otb = e_widget_toolbook_add(evas, (24 * e_scale), (24 * e_scale));
 
@@ -355,6 +361,7 @@ _basic_create_widgets(E_Config_Dialog *cfd __UNUSED__, Evas *evas, E_Config_Dial
    of = e_widget_framelist_add(evas, _("Buttons"), 0);
 
    oc = e_widget_check_add(evas, _("Middle mouse button emulation"), &(cfdata->mouse_emulate_middle_button));
+   e_widget_check_widget_disable_on_unchecked_add(ex, oc);
    e_widget_framelist_object_append(of, oc);
 
    e_widget_list_object_append(ol, of, 1, 0, 0.5);
@@ -372,13 +379,6 @@ _basic_create_widgets(E_Config_Dialog *cfd __UNUSED__, Evas *evas, E_Config_Dial
 
    ol = e_widget_list_add(evas, 0, 0);
    
-   of = e_widget_framelist_add(evas, _("Settings"), 0);
-
-   ex = e_widget_check_add(evas, _("Enable Devices Extras"), &(cfdata->touch_extras));
-   e_widget_framelist_object_append(of, ex);
-
-   e_widget_list_object_append(ol, of, 1, 0, 0.5);
-
    of = e_widget_framelist_add(evas, _("Acceleration"), 0);
 
    ob = e_widget_slider_add(evas, 1, 0, _("%1.1f"), -1.0, 1.0, 0.1, 0,
@@ -447,5 +447,6 @@ _basic_create_widgets(E_Config_Dialog *cfd __UNUSED__, Evas *evas, E_Config_Dial
                                  1, 0, 1, 0, 0.5, 0.0);
 
    e_widget_toolbook_page_show(otb, 0);
-   return otb;
+   e_widget_list_object_append(o, otb, 1, 1, 0.5);
+   return o;
 }
