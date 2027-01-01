@@ -899,6 +899,54 @@ StrCiStr(const char* s1, const char* s2)
 
 /* end of taken code */
 
+/* Lower score is better. Returns 0 if match is not a substring of str. */
+#define SCORE_PREFIX     1  /* str begins with match */
+#define SCORE_WORD_START 2  /* a later word of str begins with match */
+#define SCORE_SUBSTRING  10 /* match is inside a word */
+
+static int
+_evry_substring_match(const char *str, const char *match)
+{
+   char *s, *m, *hit;
+   int score = 0;
+
+   if (!str[0] || !match[0])
+     return 0;
+
+   s = strdup(str);
+   m = strdup(match);
+
+   if (s && m)
+     {
+        /* lowercase once; StrToLwrExt keeps the byte length */
+        StrToLwrExt((unsigned char *)s);
+        StrToLwrExt((unsigned char *)m);
+
+        for (hit = strstr(s, m); hit; hit = strstr(hit + 1, m))
+          {
+             if (hit == s)
+               {
+                  score = SCORE_PREFIX;
+                  break;
+               }
+
+             if (isspace((unsigned char)hit[-1]) ||
+                 ispunct((unsigned char)hit[-1]))
+               {
+                  score = SCORE_WORD_START;
+                  break;
+               }
+
+             score = SCORE_SUBSTRING;
+          }
+     }
+
+   free(s);
+   free(m);
+
+   return score;
+}
+
 void
 evry_util_file_detail_set(Evry_Item_File *file)
 {
@@ -970,8 +1018,9 @@ evry_fuzzy_match(const char *str, const char *match)
    /* SUBSTRING search mode */
    if (evry_conf->fuzzy_search == 0)
      {
-        if (StrCiStr(str, match) != NULL)
-          return 10;
+        sum = _evry_substring_match(str, match);
+        if (sum)
+          return sum;
      }
    
    /* FUZZY search mode */
@@ -1320,6 +1369,10 @@ evry_util_plugin_items_add(Evry_Plugin *p, Eina_List *items, const char *input,
         if (match_detail)
           {
              match = evry_fuzzy_match(it->detail, input);
+
+             /* a match in the name beats a match in the description */
+             if (match && (evry_conf->fuzzy_search == 0))
+               match += SCORE_SUBSTRING;
 
              if (!(it->fuzzy_match) || (match && (match < it->fuzzy_match)))
                it->fuzzy_match = match;
