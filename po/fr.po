@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: moksha\n"
 "Report-Msgid-Bugs-To: moksha@bodhilinux.com\n"
-"POT-Creation-Date: 2026-10-22 08:33+0200\n"
+"POT-Creation-Date: 2027-01-01 13:37+0100\n"
 "PO-Revision-Date: 2026-10-22 08:51+0200\n"
 "Last-Translator: Philippe Jean Guillaumie <similar@orange.fr>\n"
 "Language-Team: French\n"
@@ -37,7 +37,7 @@ msgstr "À propos de Moksha"
 
 #: src/bin/e_about.c:22 src/bin/e_actions.c:2164 src/bin/e_actions.c:3163
 #: src/bin/e_bodhi_about.c:57 src/bin/e_config_dialog.c:294 src/bin/e_fm.c:1076
-#: src/bin/e_int_border_menu.c:229 src/bin/e_int_border_prop.c:81
+#: src/bin/e_int_border_menu.c:404 src/bin/e_int_border_prop.c:81
 #: src/bin/e_startup.c:157 src/bin/e_theme_about.c:24
 #: src/modules/conf/e_conf.c:186
 #: src/modules/conf_edgebindings/e_int_config_edgebindings.c:880
@@ -49,7 +49,7 @@ msgstr "Fermer"
 
 #: src/bin/e_about.c:23 src/bin/e_actions.c:3551 src/bin/e_actions.c:3555
 #: src/bin/e_actions.c:3559 src/bin/e_main.c:718
-#: src/modules/conf_interaction/e_int_config_mouse.c:312
+#: src/modules/conf_interaction/e_int_config_mouse.c:322
 #: src/modules/conf_window_remembers/e_int_config_remembers.c:240
 #: src/modules/wizard/page_000.c:36
 msgid "Moksha"
@@ -91,7 +91,7 @@ msgid "Are you sure you want to kill this window?"
 msgstr "Voulez-vous vraiment tuer cette fenêtre ?"
 
 #: src/bin/e_actions.c:445 src/bin/e_actions.c:3168
-#: src/bin/e_int_border_menu.c:784
+#: src/bin/e_int_border_menu.c:961
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:169
 msgid "Kill"
 msgstr "Tuer"
@@ -191,12 +191,12 @@ msgstr "Menu"
 msgid "Window Menu"
 msgstr "Menu de la fenêtre"
 
-#: src/bin/e_actions.c:3153 src/bin/e_int_border_menu.c:1092
+#: src/bin/e_actions.c:3153 src/bin/e_int_border_menu.c:1269
 #: src/modules/winlist/e_int_config_winlist.c:222
 msgid "Raise"
 msgstr "Placer dessus"
 
-#: src/bin/e_actions.c:3158 src/bin/e_int_border_menu.c:1100
+#: src/bin/e_actions.c:3158 src/bin/e_int_border_menu.c:1277
 msgid "Lower"
 msgstr "Placer dessous"
 
@@ -252,26 +252,26 @@ msgstr "(Dés)Activer le mode plein écran"
 msgid "Fullscreen Mode Enable"
 msgstr "Activer le mode plein écran"
 
-#: src/bin/e_actions.c:3214 src/bin/e_int_border_menu.c:419
-#: src/bin/e_int_border_menu.c:679
+#: src/bin/e_actions.c:3214 src/bin/e_int_border_menu.c:596
+#: src/bin/e_int_border_menu.c:856
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:120
 msgid "Maximize"
 msgstr "Maximiser"
 
-#: src/bin/e_actions.c:3216 src/bin/e_int_border_menu.c:430
+#: src/bin/e_actions.c:3216 src/bin/e_int_border_menu.c:607
 msgid "Maximize Vertically"
 msgstr "Maximiser verticalement"
 
-#: src/bin/e_actions.c:3219 src/bin/e_int_border_menu.c:441
+#: src/bin/e_actions.c:3219 src/bin/e_int_border_menu.c:618
 msgid "Maximize Horizontally"
 msgstr "Maximiser horizontalement"
 
-#: src/bin/e_actions.c:3222 src/bin/e_int_border_menu.c:452
+#: src/bin/e_actions.c:3222 src/bin/e_int_border_menu.c:629
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:162
 msgid "Maximize Left"
 msgstr "Maximiser à gauche"
 
-#: src/bin/e_actions.c:3225 src/bin/e_int_border_menu.c:463
+#: src/bin/e_actions.c:3225 src/bin/e_int_border_menu.c:640
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:155
 msgid "Maximize Right"
 msgstr "Maximiser à droite"
@@ -721,7 +721,7 @@ msgid "Command"
 msgstr "Commande"
 
 #: src/bin/e_actions.c:3542 src/bin/e_eap_editor.c:699
-#: src/bin/e_int_border_menu.c:136
+#: src/bin/e_int_border_menu.c:286
 #, c-format
 msgid "Application"
 msgstr "Application"
@@ -823,12 +823,12 @@ msgid "Delayed Action"
 msgstr "Déclenchement selon délai imparti"
 
 #: src/bin/e_actions.c:3640
-#: src/modules/conf_interaction/e_int_config_mouse.c:438
+#: src/modules/conf_interaction/e_int_config_mouse.c:446
 msgid "Touchpad"
 msgstr "Pavé tactile"
 
 #: src/bin/e_actions.c:3641
-#: src/modules/conf_interaction/e_int_config_mouse.c:432
+#: src/modules/conf_interaction/e_int_config_mouse.c:440
 msgid "Touchpad on/off"
 msgstr "(Dés)Activer le pavé tactile"
 
@@ -970,7 +970,7 @@ msgstr "Échec du déchiffrement."
 msgid "The error is unknown to Enlightenment."
 msgstr "Enlightenment ne reconnaît pas cette erreur."
 
-#: src/bin/e_config.c:1224
+#: src/bin/e_config.c:1225
 msgid ""
 "Settings data needed upgrading. Your old settings have<br>been wiped and a "
 "new set of defaults initialized. This<br>will happen regularly during "
@@ -988,7 +988,7 @@ msgstr ""
 "votre ancienne configuration ne fournit pas.<br>Vous pouvez maintenant tout "
 "reconfigurer selon votre goût.<br>Désolé pour la gêne occasionnée.<br>"
 
-#: src/bin/e_config.c:1241
+#: src/bin/e_config.c:1242
 msgid ""
 "Your settings are NEWER than Moksha. This is very<br>strange. This should "
 "not happen unless you downgraded<br>Moksha or copied the settings from a "
@@ -1004,7 +1004,7 @@ msgstr ""
 "défaut de<br>votre configuration ont été restaurées.<br>Désolé pour le "
 "désagrément.<br>"
 
-#: src/bin/e_config.c:2301
+#: src/bin/e_config.c:2303
 msgid "Settings Upgraded"
 msgstr "La configuration a été modifiée"
 
@@ -1013,7 +1013,7 @@ msgstr "La configuration a été modifiée"
 #: src/modules/conf_paths/e_mod_main.c:17
 #: src/modules/conf_performance/e_mod_main.c:17
 #: src/modules/cpufreq/e_mod_main.c:1506 src/modules/syscon/e_mod_main.c:36
-#: src/modules/mixer/e_mod_main.c:483
+#: src/modules/mixer/e_mod_main.c:813
 msgid "Advanced"
 msgstr "Avancé"
 
@@ -1229,7 +1229,7 @@ msgstr "Afficher dans les menus"
 
 #: src/bin/e_eap_editor.c:792 src/bin/e_fm.c:9060 src/bin/e_fm.c:9220
 #: src/bin/e_int_border_remember.c:784 src/modules/xkbswitch/e_mod_config.c:374
-#: src/modules/clipboard/e_mod_config.c:226
+#: src/modules/clipboard/e_mod_config.c:237
 msgid "Options"
 msgstr "Options"
 
@@ -1257,8 +1257,8 @@ msgstr "Sélectionner un exécutable"
 #: src/modules/ibar/e_mod_config.c:126 src/modules/ibar/e_mod_config.c:230
 #: src/modules/quickaccess/e_mod_config.c:277
 #: src/modules/quickaccess/e_mod_config.c:307
-#: src/modules/clipboard/e_mod_main.c:697
-#: src/modules/clipboard/e_mod_main.c:785
+#: src/modules/clipboard/e_mod_main.c:845
+#: src/modules/clipboard/e_mod_main.c:875
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1387,8 +1387,8 @@ msgstr "%s a été interrompu par le signal numéro %i."
 msgid ""
 "***The remaining output has been truncated. Save the output to view.***\n"
 msgstr ""
-"***Le reste de la sortie a été tronqué. Enregistrez la sortie pour tout "
-"voir.***\n"
+"***Le reste de la sortie a été tronqué. Enregistrez la sortie pour tout voir."
+"***\n"
 
 #: src/bin/e_exec.c:1049 src/bin/e_exec.c:1127 src/bin/e_exec.c:1134
 msgid "Error Logs"
@@ -1909,7 +1909,7 @@ msgstr "Erreur de Gadget"
 msgid "%s does not support disabling autoscrolling"
 msgstr "%s ne gère pas la désactivation du défilement automatique"
 
-#: src/bin/e_gadcon.c:1683 src/bin/e_int_border_menu.c:161
+#: src/bin/e_gadcon.c:1683 src/bin/e_int_border_menu.c:311
 msgid "Move to"
 msgstr "Déplacer vers"
 
@@ -2108,14 +2108,14 @@ msgstr "Position"
 
 #: src/bin/e_int_border_locks.c:311 src/bin/e_int_border_locks.c:330
 #: src/bin/e_int_border_remember.c:713 src/bin/e_int_shelf_config.c:236
-#: src/modules/conf_interaction/e_int_config_mouse.c:294
+#: src/modules/conf_interaction/e_int_config_mouse.c:304
 #: src/modules/conf_theme/e_int_config_fonts.c:441
 #: src/modules/conf_theme/e_int_config_fonts.c:661
 msgid "Size"
 msgstr "Taille"
 
 #: src/bin/e_int_border_locks.c:313 src/bin/e_int_border_locks.c:332
-#: src/bin/e_int_border_menu.c:732 src/bin/e_int_border_prop.c:501
+#: src/bin/e_int_border_menu.c:909 src/bin/e_int_border_prop.c:501
 #: src/bin/e_int_border_remember.c:716 src/bin/e_int_shelf_config.c:180
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:291
 msgid "Stacking"
@@ -2176,98 +2176,113 @@ msgstr "Verrous de comportement"
 msgid "Remember these Locks"
 msgstr "Mémoriser ces verrous"
 
-#: src/bin/e_int_border_menu.c:147
+#: src/bin/e_int_border_menu.c:157
+#, c-format
+msgid "RAM: %s, CPU: --"
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:159
+#, c-format
+msgid "RAM: %s, CPU: %.1f %%"
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:297
 #: src/modules/conf_keybindings/e_int_config_mousebindings.c:334
 msgid "Window"
 msgstr "Fenêtre"
 
-#: src/bin/e_int_border_menu.c:170 src/bin/e_int_border_menu.c:1052
+#: src/bin/e_int_border_menu.c:320 src/bin/e_int_border_menu.c:1229
 #: src/modules/clock/e_mod_main.c:526
 msgid "Always on Top"
 msgstr "Toujours au-dessus"
 
-#: src/bin/e_int_border_menu.c:185 src/bin/e_int_border_prop.c:506
+#: src/bin/e_int_border_menu.c:335 src/bin/e_int_border_prop.c:506
 msgid "Sticky"
 msgstr "Ancrée"
 
-#: src/bin/e_int_border_menu.c:199
+#: src/bin/e_int_border_menu.c:349
 msgid "Shade"
 msgstr "Enroulée"
 
-#: src/bin/e_int_border_menu.c:213
+#: src/bin/e_int_border_menu.c:363
 msgid "Borderless"
 msgstr "Sans bordure"
 
-#: src/bin/e_int_border_menu.c:406 src/bin/e_int_border_prop.c:511
+#: src/bin/e_int_border_menu.c:381
+#, c-format
+msgid "RAM: %s, CPU: --            "
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:583 src/bin/e_int_border_prop.c:511
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:211
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: src/bin/e_int_border_menu.c:474
+#: src/bin/e_int_border_menu.c:651
 msgid "Unmaximize"
 msgstr "Restaurer"
 
-#: src/bin/e_int_border_menu.c:616
+#: src/bin/e_int_border_menu.c:793
 msgid "Edit Icon"
 msgstr "Modifier l'icône"
 
-#: src/bin/e_int_border_menu.c:624
+#: src/bin/e_int_border_menu.c:801
 msgid "Create Icon"
 msgstr "Créer une icône"
 
-#: src/bin/e_int_border_menu.c:632
+#: src/bin/e_int_border_menu.c:809
 msgid "Add to Favorites Menu"
 msgstr "Ajouter au menu des favoris"
 
-#: src/bin/e_int_border_menu.c:637
+#: src/bin/e_int_border_menu.c:814
 msgid "Add to IBar"
 msgstr "Ajouter à l'IBar"
 
-#: src/bin/e_int_border_menu.c:645
+#: src/bin/e_int_border_menu.c:822
 msgid "Create Keyboard Shortcut"
 msgstr "Créer un raccourci clavier"
 
-#: src/bin/e_int_border_menu.c:691
+#: src/bin/e_int_border_menu.c:868
 #: src/modules/everything/evry_plug_windows.c:438
 msgid "Iconify"
 msgstr "Minimiser"
 
-#: src/bin/e_int_border_menu.c:704
+#: src/bin/e_int_border_menu.c:881
 msgid "Move with keyboard"
 msgstr "Déplacer avec le clavier"
 
-#: src/bin/e_int_border_menu.c:718
+#: src/bin/e_int_border_menu.c:895
 msgid "Resize with keyboard"
 msgstr "Redimensionner avec le clavier"
 
-#: src/bin/e_int_border_menu.c:741
+#: src/bin/e_int_border_menu.c:918
 msgid "Skip"
 msgstr "Ignorer"
 
-#: src/bin/e_int_border_menu.c:751 src/modules/conf_theme/e_mod_main.c:234
+#: src/bin/e_int_border_menu.c:928 src/modules/conf_theme/e_mod_main.c:234
 msgid "Border"
 msgstr "Bordure"
 
-#: src/bin/e_int_border_menu.c:763 src/bin/e_int_border_remember.c:623
+#: src/bin/e_int_border_menu.c:940 src/bin/e_int_border_remember.c:623
 #: src/bin/e_int_border_remember.c:719
 msgid "Locks"
 msgstr "Verrous"
 
-#: src/bin/e_int_border_menu.c:771
+#: src/bin/e_int_border_menu.c:948
 #: src/modules/conf_dialogs/e_int_config_dialogs.c:128
 msgid "Remember"
 msgstr "Mémoriser"
 
-#: src/bin/e_int_border_menu.c:793
+#: src/bin/e_int_border_menu.c:970
 msgid "ICCCM/NetWM"
 msgstr "ICCCM/NetWM"
 
-#: src/bin/e_int_border_menu.c:967
+#: src/bin/e_int_border_menu.c:1144
 #, c-format
 msgid "Screen %d"
 msgstr "Écran %d"
 
-#: src/bin/e_int_border_menu.c:1063 src/bin/e_int_border_prop.c:157
+#: src/bin/e_int_border_menu.c:1240 src/bin/e_int_border_prop.c:157
 #: src/bin/e_int_border_prop.c:179
 #: src/modules/conf_theme/e_int_config_fonts.c:100
 #: src/modules/conf_theme/e_int_config_fonts.c:264
@@ -2276,43 +2291,43 @@ msgstr "Écran %d"
 msgid "Normal"
 msgstr "Normal(e)"
 
-#: src/bin/e_int_border_menu.c:1074
+#: src/bin/e_int_border_menu.c:1251
 msgid "Always Below"
 msgstr "Toujours en dessous"
 
-#: src/bin/e_int_border_menu.c:1118
+#: src/bin/e_int_border_menu.c:1295
 msgid "Pin to Desktop"
 msgstr "Épingler au bureau"
 
-#: src/bin/e_int_border_menu.c:1129
+#: src/bin/e_int_border_menu.c:1306
 msgid "Unpin from Desktop"
 msgstr "Désépingler du bureau"
 
-#: src/bin/e_int_border_menu.c:1219
+#: src/bin/e_int_border_menu.c:1396
 msgid "Select Border Style"
 msgstr "Sélectionner un style de bordure"
 
-#: src/bin/e_int_border_menu.c:1231
+#: src/bin/e_int_border_menu.c:1408
 msgid "Use Moksha Default Icon Preference"
 msgstr "Utiliser l'icône proposée par Moksha"
 
-#: src/bin/e_int_border_menu.c:1239
+#: src/bin/e_int_border_menu.c:1416
 msgid "Use Application Provided Icon"
 msgstr "Utiliser l'icône fournie par l'application"
 
-#: src/bin/e_int_border_menu.c:1247
+#: src/bin/e_int_border_menu.c:1424
 msgid "Use User Defined Icon"
 msgstr "Utiliser l'icône définie par l'utilisateur"
 
-#: src/bin/e_int_border_menu.c:1256 src/bin/e_int_border_remember.c:755
+#: src/bin/e_int_border_menu.c:1433 src/bin/e_int_border_remember.c:755
 msgid "Offer Resistance"
 msgstr "Offrir une résistance"
 
-#: src/bin/e_int_border_menu.c:1317
+#: src/bin/e_int_border_menu.c:1494
 msgid "Window List"
 msgstr "Liste des fenêtres"
 
-#: src/bin/e_int_border_menu.c:1327 src/modules/pager/e_mod_main.c:269
+#: src/bin/e_int_border_menu.c:1504 src/modules/pager/e_mod_main.c:269
 #: src/modules/pager/e_mod_main.c:2959 src/modules/pager/e_mod_main.c:2966
 #: src/modules/pager/e_mod_main.c:2973 src/modules/pager/e_mod_main.c:2975
 #: src/modules/pager/e_mod_main.c:2977 src/modules/pager/e_mod_main.c:2979
@@ -2320,7 +2335,7 @@ msgstr "Liste des fenêtres"
 msgid "Pager"
 msgstr "Miniature des bureaux"
 
-#: src/bin/e_int_border_menu.c:1337 src/modules/wizard/page_180.c:25
+#: src/bin/e_int_border_menu.c:1514 src/modules/wizard/page_180.c:25
 msgid "Taskbar"
 msgstr "Barre des tâches"
 
@@ -2547,8 +2562,7 @@ msgstr "Demande de position"
 #: src/modules/clock/e_mod_main.c:838 src/modules/conf/e_conf.c:143
 #: src/modules/conf/e_conf.c:153 src/modules/conf/e_mod_main.c:102
 #: src/modules/conf_dialogs/e_mod_main.c:17
-#: src/modules/conf_interaction/e_int_config_mouse.c:287
-#: src/modules/conf_interaction/e_int_config_mouse.c:371
+#: src/modules/conf_interaction/e_int_config_mouse.c:297
 #: src/modules/conf_shelves/e_int_config_shelf.c:149
 #: src/modules/cpufreq/e_mod_main.c:447
 #: src/modules/everything/evry_gadget.c:520
@@ -2562,8 +2576,7 @@ msgstr "Demande de position"
 #: src/modules/xkbswitch/e_mod_main.c:396
 #: src/modules/notification/e_mod_main.c:342
 #: src/modules/notification/e_mod_main.c:454
-#: src/modules/clipboard/e_mod_main.c:303
-#: src/modules/clipboard/e_mod_main.c:455 src/modules/places/e_mod_main.c:518
+#: src/modules/clipboard/e_mod_main.c:277 src/modules/places/e_mod_main.c:518
 msgid "Settings"
 msgstr "Configuration"
 
@@ -3671,8 +3684,8 @@ msgstr "Que voulez-vous faire de ce module ?<br>"
 
 #: src/bin/e_module.c:622 src/modules/conf_dialogs/e_int_config_profiles.c:339
 #: src/modules/conf_shelves/e_int_config_shelf.c:393
-#: src/modules/ibar/e_mod_config.c:230 src/modules/clipboard/e_mod_main.c:697
-#: src/modules/clipboard/e_mod_main.c:785
+#: src/modules/ibar/e_mod_config.c:230 src/modules/clipboard/e_mod_main.c:845
+#: src/modules/clipboard/e_mod_main.c:875
 msgid "Keep"
 msgstr "Conserver"
 
@@ -4911,7 +4924,7 @@ msgstr "Cliquer pour changer le fond d'écran"
 #: src/modules/conf_display/e_int_config_desks.c:170
 #: src/modules/conf_display/e_int_config_desks.c:175
 #: src/modules/conf_display/e_int_config_desklock.c:300
-#: src/modules/conf_interaction/e_int_config_mouse.c:345
+#: src/modules/conf_interaction/e_int_config_mouse.c:355
 #: src/modules/everything/evry_config.c:414
 #: src/modules/everything/evry_config.c:570
 #: src/modules/everything/evry_config.c:577
@@ -5438,7 +5451,7 @@ msgid "Threshold for a thumb drag"
 msgstr "Seuil du glisser au doigt"
 
 #: src/modules/conf_interaction/e_int_config_interaction.c:106
-#: src/modules/conf_interaction/e_int_config_mouse.c:298
+#: src/modules/conf_interaction/e_int_config_mouse.c:308
 #, c-format
 msgid "%1.0f pixels"
 msgstr "%1.0f pixels"
@@ -5462,106 +5475,110 @@ msgstr "Inertie"
 msgid "%1.2f s"
 msgstr "%1.2f s"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:62
+#: src/modules/conf_interaction/e_int_config_mouse.c:63
 msgid "Mouse and Touchpad Settings"
 msgstr "Paramétrage de la souris et du pavé tactile"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:289
+msgid "Enable Devices Extras"
+msgstr "Activer fonctionnalités supplémentaires"
+
+#: src/modules/conf_interaction/e_int_config_mouse.c:299
 msgid "Show Cursor"
 msgstr "Afficher le pointeur"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:305
+#: src/modules/conf_interaction/e_int_config_mouse.c:315
 #: src/modules/conf_theme/e_mod_main.c:171
 #: src/modules/conf_theme/e_mod_main.c:271
 msgid "Theme"
 msgstr "Thème"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:307
+#: src/modules/conf_interaction/e_int_config_mouse.c:317
 msgid "X"
 msgstr "X"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:317
+#: src/modules/conf_interaction/e_int_config_mouse.c:327
 msgid "Idle effects"
 msgstr "Effets quand inactif"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:323
+#: src/modules/conf_interaction/e_int_config_mouse.c:333
 #: src/modules/conf_interaction/e_mod_main.c:171
 msgid "Cursor"
 msgstr "Pointeur"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:330
+#: src/modules/conf_interaction/e_int_config_mouse.c:340
 msgid "Mouse Hand"
 msgstr "Latéralité"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:338
-#: src/modules/conf_interaction/e_int_config_mouse.c:378
+#: src/modules/conf_interaction/e_int_config_mouse.c:348
+#: src/modules/conf_interaction/e_int_config_mouse.c:382
 msgid "Acceleration"
 msgstr "Accélération"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:339
-#: src/modules/conf_interaction/e_int_config_mouse.c:380
+#: src/modules/conf_interaction/e_int_config_mouse.c:349
+#: src/modules/conf_interaction/e_int_config_mouse.c:384
 #: src/modules/fileman/e_mod_config.c:481
 #: src/modules/syscon/e_int_config_syscon.c:169
 #, c-format
 msgid "%1.1f"
 msgstr "%1.1f"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:343
+#: src/modules/conf_interaction/e_int_config_mouse.c:353
 msgid "Threshold"
 msgstr "Seuil"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:351
-#: src/modules/conf_interaction/e_int_config_mouse.c:386
+#: src/modules/conf_interaction/e_int_config_mouse.c:361
+#: src/modules/conf_interaction/e_int_config_mouse.c:390
 #: src/modules/conf_theme/e_int_config_fonts.c:85
 msgid "Buttons"
 msgstr "Boutons"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:353
-#: src/modules/conf_interaction/e_int_config_mouse.c:392
+#: src/modules/conf_interaction/e_int_config_mouse.c:363
+#: src/modules/conf_interaction/e_int_config_mouse.c:396
 msgid "Middle mouse button emulation"
 msgstr "Émulation du bouton central de la souris"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:366
+#: src/modules/conf_interaction/e_int_config_mouse.c:377
 msgid "Mouse"
 msgstr "Souris"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:373
-msgid "Enable Devices Extras"
-msgstr "Activer fonctionnalités supplémentaires"
-
-#: src/modules/conf_interaction/e_int_config_mouse.c:388
+#: src/modules/conf_interaction/e_int_config_mouse.c:392
 msgid "Tap to click"
 msgstr "Toucher pour cliquer"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:396
+#: src/modules/conf_interaction/e_int_config_mouse.c:400
 msgid "Clickpad"
 msgstr "Clickpad"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:400
+#: src/modules/conf_interaction/e_int_config_mouse.c:404
 msgid "Palm detect"
 msgstr "Détection de la paume"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:406
+#: src/modules/conf_interaction/e_int_config_mouse.c:408
+msgid "Disable while typing"
+msgstr ""
+
+#: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
 msgstr "Défilement"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:408
+#: src/modules/conf_interaction/e_int_config_mouse.c:416
 msgid "Natural scrolling"
 msgstr "Défilement naturel"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:414
+#: src/modules/conf_interaction/e_int_config_mouse.c:422
 msgid "Horizontal scrolling"
 msgstr "Défilement horizontal"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:418
+#: src/modules/conf_interaction/e_int_config_mouse.c:426
 msgid "Edge scrolling"
 msgstr "Défilement des bords"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:422
+#: src/modules/conf_interaction/e_int_config_mouse.c:430
 msgid "2 finger scrolling"
 msgstr "Défilement à deux doigts"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:426
+#: src/modules/conf_interaction/e_int_config_mouse.c:434
 msgid "Circular scrolling"
 msgstr "Défilement circulaire"
 
@@ -5792,7 +5809,8 @@ msgstr "Vaio"
 #: src/modules/conf_keybindings/e_int_config_acpibindings.c:395
 #: src/modules/notification/e_mod_main.c:441
 #: src/modules/mixer/bin/playbacks_view.c:305
-#: src/modules/mixer/bin/sinks_view.c:263 src/modules/mixer/e_mod_main.c:441
+#: src/modules/mixer/bin/sinks_view.c:263 src/modules/mixer/e_mod_main.c:563
+#: src/modules/mixer/e_mod_main.c:768
 msgid "Mute"
 msgstr "Sourdine"
 
@@ -6194,6 +6212,7 @@ msgid "Data"
 msgstr "Données"
 
 #: src/modules/conf_paths/e_int_config_paths.c:72
+#: src/modules/clipboard/e_mod_config.c:223
 msgid "Images"
 msgstr "Images"
 
@@ -7089,7 +7108,6 @@ msgstr "Assigner"
 
 #: src/modules/conf_theme/e_int_config_theme.c:1426
 #: src/modules/notification/e_mod_main.c:431
-#: src/modules/clipboard/e_mod_main.c:442
 msgid "Clear"
 msgstr "Supprimer"
 
@@ -8233,16 +8251,16 @@ msgid ""
 "<hilight>&lt;return&gt;</hilight>.<br> This page will not show up next time "
 "you run <hilight>everything</hilight>.<br>    <hilight>&lt;Esc&gt;</hilight> "
 "close this Dialog<br>    <hilight>&lt;?&gt;</hilight> show this page<br>    "
-"<hilight>&lt;return&gt;</hilight> run action<br>    "
-"<hilight>&lt;ctrl+return&gt;</hilight> run action and continue<br>    "
-"<hilight>&lt;tab&gt;</hilight> toggle between selectors<br>    "
-"<hilight>&lt;ctrl+tab&gt;</hilight> complete input (depends on "
-"plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> jump to plugin beginning "
-"with 'x'<br>    <hilight>&lt;ctrl+left/right&gt;</hilight> cycle through "
-"plugins<br>    <hilight>&lt;ctrl+up/down&gt;</hilight> go to first/last "
-"item<br>    <hilight>&lt;ctrl+1&gt;</hilight> toggle view modes (exit this "
-"page ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> toggle list view "
-"modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> toggle thumb view modes"
+"<hilight>&lt;return&gt;</hilight> run action<br>    <hilight>&lt;"
+"ctrl+return&gt;</hilight> run action and continue<br>    <hilight>&lt;tab&gt;"
+"</hilight> toggle between selectors<br>    <hilight>&lt;ctrl+tab&gt;</"
+"hilight> complete input (depends on plugin)<br>    <hilight>&lt;ctrl+'x'&gt;"
+"</hilight> jump to plugin beginning with 'x'<br>    <hilight>&lt;ctrl+left/"
+"right&gt;</hilight> cycle through plugins<br>    <hilight>&lt;ctrl+up/"
+"down&gt;</hilight> go to first/last item<br>    <hilight>&lt;ctrl+1&gt;</"
+"hilight> toggle view modes (exit this page ;)<br>    <hilight>&lt;ctrl+2&gt;"
+"</hilight> toggle list view modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> "
+"toggle thumb view modes"
 msgstr ""
 "  L'omnipotence selon <hilight>Omni</hilight>...<br>  Tapez juste les "
 "premières lettres de ce que vous recherchez. <br>  Utilisez les touches "
@@ -8252,18 +8270,18 @@ msgstr ""
 "s'affichera pas lors de la prochaine utilisation d'<hilight>Omni</hilight>."
 "<br>    <hilight>&lt;Échap&gt;</hilight> ferme cette boîte de "
 "dialogue<br>    <hilight>&lt;?&gt;</hilight> affiche cette page<br>    "
-"<hilight>&lt;Entrée&gt;</hilight> exécute une action<br>    "
-"<hilight>&lt;Ctrl+Entrée&gt;</hilight> exécute une action et continue<br>    "
-"<hilight>&lt;tab&gt;</hilight> passe d'un sélecteur à l'autre<br>    "
-"<hilight>&lt;Ctrl+Tabulation&gt;</hilight> complète la saisie (ça dépend du "
+"<hilight>&lt;Entrée&gt;</hilight> exécute une action<br>    <hilight>&lt;"
+"Ctrl+Entrée&gt;</hilight> exécute une action et continue<br>    <hilight>&lt;"
+"tab&gt;</hilight> passe d'un sélecteur à l'autre<br>    <hilight>&lt;"
+"Ctrl+Tabulation&gt;</hilight> complète la saisie (ça dépend du "
 "greffon)<br>    <hilight>&lt;Ctrl+« x »&gt;</hilight> va au greffon "
 "commençant par la lettre « ... »<br>    <hilight>&lt;Ctrl+Flèche gauche / "
-"droite&gt;</hilight> circule parmi les greffons<br>    "
-"<hilight>&lt;ctrl+Flèche haut / bas&gt;</hilight> va au premier / dernier "
-"élément<br>    <hilight>&lt;Ctrl+1&gt;</hilight> commute le mode d'affichage "
-"(quitter cette page ;)<br>    <hilight>&lt;Ctrl+2&gt;</hilight> commute le "
-"mode d'affichage de la liste<br>    <hilight>&lt;Ctrl+3&gt;</hilight> "
-"commute le mode d'affichage des vignettes"
+"droite&gt;</hilight> circule parmi les greffons<br>    <hilight>&lt;"
+"ctrl+Flèche haut / bas&gt;</hilight> va au premier / dernier élément<br>    "
+"<hilight>&lt;Ctrl+1&gt;</hilight> commute le mode d'affichage (quitter cette "
+"page ;)<br>    <hilight>&lt;Ctrl+2&gt;</hilight> commute le mode d'affichage "
+"de la liste<br>    <hilight>&lt;Ctrl+3&gt;</hilight> commute le mode "
+"d'affichage des vignettes"
 
 #: src/modules/everything/evry_view_tabs.c:93
 msgid "Back"
@@ -10008,7 +10026,6 @@ msgstr ""
 "est correctement installé et fonctionne."
 
 #: src/modules/notification/e_mod_main.c:423
-#: src/modules/clipboard/e_mod_main.c:424
 msgid "Empty"
 msgstr "Vide"
 
@@ -10118,7 +10135,7 @@ msgid "Reverse order"
 msgstr "Ordre inversé"
 
 #: src/modules/notification/e_mod_config.c:193
-#: src/modules/clipboard/e_mod_config.c:247
+#: src/modules/clipboard/e_mod_config.c:258
 msgid "Labels"
 msgstr "Étiquettes"
 
@@ -10127,7 +10144,7 @@ msgid "Labels length"
 msgstr "Longueur de l'étiquette"
 
 #: src/modules/notification/e_mod_config.c:201
-#: src/modules/clipboard/e_mod_config.c:258
+#: src/modules/clipboard/e_mod_config.c:269
 msgid "Items"
 msgstr "Éléments"
 
@@ -10144,116 +10161,95 @@ msgid "Apps blacklist (app1,app2,app3...)"
 msgstr "Liste noire des applis (appli1,appli2,appli3...)"
 
 #: src/modules/notification/e_mod_config.c:224
-#: src/modules/clipboard/e_mod_config.c:268
+#: src/modules/clipboard/e_mod_config.c:279
 msgid "History"
 msgstr "Historique"
 
-#: src/modules/clipboard/e_mod_config.c:193
+#: src/modules/clipboard/e_mod_config.c:194
 msgid "Selection"
 msgstr "Sélection"
 
-#: src/modules/clipboard/e_mod_config.c:194
+#: src/modules/clipboard/e_mod_config.c:195
 msgid " Use Copy (Ctrl-C)"
 msgstr " Utiliser le tampon du presse-papiers"
 
-#: src/modules/clipboard/e_mod_config.c:197
+#: src/modules/clipboard/e_mod_config.c:198
 msgid " Use Primary (Selection)"
 msgstr " Utiliser le tampon primaire"
 
-#: src/modules/clipboard/e_mod_config.c:202
+#: src/modules/clipboard/e_mod_config.c:203
 msgid " Synchronize Clipboards"
 msgstr " Synchroniser le presse-papiers"
 
-#: src/modules/clipboard/e_mod_config.c:210
+#: src/modules/clipboard/e_mod_config.c:211
 msgid "Content"
 msgstr "Contenu"
 
-#: src/modules/clipboard/e_mod_config.c:211
-#: src/modules/clipboard/e_mod_config.c:248
+#: src/modules/clipboard/e_mod_config.c:212
+#: src/modules/clipboard/e_mod_config.c:259
 msgid " Ignore Whitespace"
 msgstr " Ignorer les espaces blancs"
 
-#: src/modules/clipboard/e_mod_config.c:214
+#: src/modules/clipboard/e_mod_config.c:215
 msgid " Trim Whitespace"
 msgstr " Supprimer les espaces blancs"
 
-#: src/modules/clipboard/e_mod_config.c:217
+#: src/modules/clipboard/e_mod_config.c:218
 msgid " Trim Newlines"
 msgstr " Supprimer les sauts de lignes"
 
-#: src/modules/clipboard/e_mod_config.c:221
-#: src/modules/clipboard/e_mod_main.c:361
-#: src/modules/clipboard/e_mod_main.c:955
-#: src/modules/clipboard/e_mod_main.c:956
-#: src/modules/clipboard/e_mod_main.c:957
+#: src/modules/clipboard/e_mod_config.c:224
+msgid " Keep Images (needs xclip)"
+msgstr ""
+
+#: src/modules/clipboard/e_mod_config.c:226
+msgid " Largest Image (MB)"
+msgstr ""
+
+#: src/modules/clipboard/e_mod_config.c:232
+#: src/modules/clipboard/e_mod_main.c:1021
+#: src/modules/clipboard/e_mod_main.c:1022
+#: src/modules/clipboard/e_mod_main.c:1023
 msgid "Clipboard"
 msgstr "Presse-papiers"
 
-#: src/modules/clipboard/e_mod_config.c:227
+#: src/modules/clipboard/e_mod_config.c:238
 msgid " Save History"
 msgstr " Enregistrer l'historique"
 
-#: src/modules/clipboard/e_mod_config.c:230
+#: src/modules/clipboard/e_mod_config.c:241
 msgid " Confirm before Clearing"
 msgstr " Confirmer avant d'effacer"
 
-#: src/modules/clipboard/e_mod_config.c:232
+#: src/modules/clipboard/e_mod_config.c:243
 msgid " Save every Selection"
 msgstr " Enregistrer chaque sélection"
 
-#: src/modules/clipboard/e_mod_config.c:236
+#: src/modules/clipboard/e_mod_config.c:247
 msgid " Timer"
 msgstr " Minuteur"
 
-#: src/modules/clipboard/e_mod_config.c:251
+#: src/modules/clipboard/e_mod_config.c:262
 msgid " Label Length"
 msgstr " Longueur de l'étiquette"
 
-#: src/modules/clipboard/e_mod_config.c:259
+#: src/modules/clipboard/e_mod_config.c:270
 msgid " Reverse Order"
 msgstr " Ordre inversé"
 
-#: src/modules/clipboard/e_mod_config.c:262
+#: src/modules/clipboard/e_mod_config.c:273
 msgid " Items in History"
 msgstr " Éléments dans l'historique"
 
-#: src/modules/clipboard/e_mod_config.c:299
+#: src/modules/clipboard/e_mod_config.c:310
 msgid "Clipboard Settings"
 msgstr "Paramètres du presse-papiers"
 
-#: src/modules/clipboard/e_mod_main.c:395
-msgid "Lock item"
-msgstr "Verrouiller l'élément"
-
-#: src/modules/clipboard/e_mod_main.c:407
-msgid "Edit item"
-msgstr "Éditer l'élément"
-
-#: src/modules/clipboard/e_mod_main.c:414
-msgid "Delete item"
-msgstr "Supprimer l'élément"
-
-#: src/modules/clipboard/e_mod_main.c:432
-msgid "Ignore history"
-msgstr "Ignorer l'historique"
-
-#: src/modules/clipboard/e_mod_main.c:692
-msgid "Confirm History Deletion"
-msgstr "Confirmer la suppression de l'historique"
-
-#: src/modules/clipboard/e_mod_main.c:694
-msgid ""
-"You wish to delete the clipboards history.<br><br>Are you sure you want to "
-"delete it?"
-msgstr ""
-"Vous avez demandé à supprimer l'historique du presse-papiers.<br><br>Voulez-"
-"vous vraiment le faire ?"
-
-#: src/modules/clipboard/e_mod_main.c:780
+#: src/modules/clipboard/e_mod_main.c:840
 msgid "Confirm Item Deletion"
 msgstr "Confirmer la suppression de l'élément"
 
-#: src/modules/clipboard/e_mod_main.c:782
+#: src/modules/clipboard/e_mod_main.c:842
 msgid ""
 "You wish to delete the current item.<br><br>Are you sure you want to delete "
 "it?"
@@ -10261,23 +10257,27 @@ msgstr ""
 "Vous avez demandé à supprimer l'élément actuel.<br><br>Voulez-vous vraiment "
 "le faire ?"
 
-#: src/modules/clipboard/e_mod_main.c:810
-msgid "Clipboard: Edit Item"
-msgstr "Presse-papiers : édition"
+#: src/modules/clipboard/e_mod_main.c:870
+msgid "Confirm History Deletion"
+msgstr "Confirmer la suppression de l'historique"
 
-#: src/modules/clipboard/e_mod_main.c:811
-msgid "Edit the item content:"
-msgstr "Éditer le contenu de l'élément :"
+#: src/modules/clipboard/e_mod_main.c:872
+msgid ""
+"You wish to delete the clipboards history.<br><br>Are you sure you want to "
+"delete it?"
+msgstr ""
+"Vous avez demandé à supprimer l'historique du presse-papiers.<br><br>Voulez-"
+"vous vraiment le faire ?"
 
-#: src/modules/clipboard/e_mod_main.h:10
+#: src/modules/clipboard/e_mod_main.h:11
 msgid "Show History"
 msgstr "Afficher l'historique"
 
-#: src/modules/clipboard/e_mod_main.h:11
+#: src/modules/clipboard/e_mod_main.h:12
 msgid "Show Settings"
 msgstr "Afficher les paramètres"
 
-#: src/modules/clipboard/e_mod_main.h:12
+#: src/modules/clipboard/e_mod_main.h:13
 msgid "Clear History"
 msgstr "Effacer l'historique"
 
@@ -10426,45 +10426,68 @@ msgstr "Entrées"
 msgid "Unmute"
 msgstr "Réactiver le son"
 
-#: src/modules/mixer/e_mod_main.c:126
+#: src/modules/mixer/e_mod_main.c:167
 msgid "New volume"
 msgstr "Nouveau volume"
 
-#: src/modules/mixer/e_mod_main.c:141
+#: src/modules/mixer/e_mod_main.c:182
 msgid "Volume limit reached!"
 msgstr "La limite du volume est atteinte !"
 
-#: src/modules/mixer/e_mod_main.c:143
+#: src/modules/mixer/e_mod_main.c:184
 msgid "EPulse"
 msgstr "EPulse"
 
-#: src/modules/mixer/e_mod_main.c:146
+#: src/modules/mixer/e_mod_main.c:187
 msgid "Volume changed"
 msgstr "Volume modifié"
 
-#: src/modules/mixer/e_mod_main.c:248
+#: src/modules/mixer/e_mod_main.c:289
 msgid "Increase Volume"
 msgstr "Augmenter le volume"
 
-#: src/modules/mixer/e_mod_main.c:256
+#: src/modules/mixer/e_mod_main.c:297
 msgid "Decrease Volume"
 msgstr "Baisser le volume"
 
-#: src/modules/mixer/e_mod_main.c:264
+#: src/modules/mixer/e_mod_main.c:305
 msgid "Mute volume"
 msgstr "Couper le son"
 
-#: src/modules/mixer/e_mod_main.c:277
+#: src/modules/mixer/e_mod_main.c:318
 msgid "Volume Increase"
 msgstr "Augmentation du volume"
 
-#: src/modules/mixer/e_mod_main.c:284 src/modules/mixer/e_mod_main.c:291
+#: src/modules/mixer/e_mod_main.c:325 src/modules/mixer/e_mod_main.c:332
 msgid "Volume Mute"
 msgstr "Son coupé"
+
+#: src/modules/mixer/e_mod_main.c:536
+#, fuzzy
+msgid "No applications playing"
+msgstr "Aucune application"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
 msgstr "Séparateur"
+
+#~ msgid "Lock item"
+#~ msgstr "Verrouiller l'élément"
+
+#~ msgid "Edit item"
+#~ msgstr "Éditer l'élément"
+
+#~ msgid "Delete item"
+#~ msgstr "Supprimer l'élément"
+
+#~ msgid "Ignore history"
+#~ msgstr "Ignorer l'historique"
+
+#~ msgid "Clipboard: Edit Item"
+#~ msgstr "Presse-papiers : édition"
+
+#~ msgid "Edit the item content:"
+#~ msgstr "Éditer le contenu de l'élément :"
 
 #~ msgid "EEK! This should not happen"
 #~ msgstr "ARGH ! ça ne devrait pas se produire"
@@ -10506,8 +10529,8 @@ msgstr "Séparateur"
 #~ "File has an unspecified extension.<br>Please use '.jpg' or '.png' "
 #~ "extensions<br>only as other formats are not<br>supported currently."
 #~ msgstr ""
-#~ "L'extension du fichier n'est pas spécifiée.<br>Utilisez « .jpg » ou "
-#~ "« .png »<br>car les autres formats ne sont<br>pas pris en charge."
+#~ "L'extension du fichier n'est pas spécifiée.<br>Utilisez « .jpg » ou « ."
+#~ "png »<br>car les autres formats ne sont<br>pas pris en charge."
 
 #~ msgid "Select screenshot save location"
 #~ msgstr "Sélection de l'emplacement d'enregistrement"

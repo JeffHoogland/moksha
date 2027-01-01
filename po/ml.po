@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enlightenment 0.4.1.18338\n"
 "Report-Msgid-Bugs-To: moksha@bodhilinux.com\n"
-"POT-Creation-Date: 2026-10-09 17:05+0200\n"
+"POT-Creation-Date: 2027-01-01 13:37+0100\n"
 "PO-Revision-Date: 2025-03-11 11:37+0530\n"
 "Last-Translator: Indraneel Rajeevan <https://github.com/indraneel12>\n"
 "Language-Team: Malayalam\n"
@@ -24,7 +24,7 @@ msgstr "മോക്ഷയെക്കുറിച്ച്"
 
 #: src/bin/e_about.c:22 src/bin/e_actions.c:2164 src/bin/e_actions.c:3163
 #: src/bin/e_bodhi_about.c:57 src/bin/e_config_dialog.c:294 src/bin/e_fm.c:1076
-#: src/bin/e_int_border_menu.c:229 src/bin/e_int_border_prop.c:81
+#: src/bin/e_int_border_menu.c:404 src/bin/e_int_border_prop.c:81
 #: src/bin/e_startup.c:157 src/bin/e_theme_about.c:24
 #: src/modules/conf/e_conf.c:186
 #: src/modules/conf_edgebindings/e_int_config_edgebindings.c:880
@@ -36,7 +36,7 @@ msgstr "അടയ്ക്കുക"
 
 #: src/bin/e_about.c:23 src/bin/e_actions.c:3551 src/bin/e_actions.c:3555
 #: src/bin/e_actions.c:3559 src/bin/e_main.c:718
-#: src/modules/conf_interaction/e_int_config_mouse.c:312
+#: src/modules/conf_interaction/e_int_config_mouse.c:322
 #: src/modules/conf_window_remembers/e_int_config_remembers.c:240
 #: src/modules/wizard/page_000.c:36
 msgid "Moksha"
@@ -79,7 +79,7 @@ msgid "Are you sure you want to kill this window?"
 msgstr "ഈ വിൻഡോ അവസാനിപ്പിക്കണമെന്ന് തീർച്ചയാണോ?"
 
 #: src/bin/e_actions.c:445 src/bin/e_actions.c:3168
-#: src/bin/e_int_border_menu.c:784
+#: src/bin/e_int_border_menu.c:961
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:169
 msgid "Kill"
 msgstr "അവസാനിപ്പിക്കുക"
@@ -179,12 +179,12 @@ msgstr "മെനു"
 msgid "Window Menu"
 msgstr "വിൻഡോ മെനു"
 
-#: src/bin/e_actions.c:3153 src/bin/e_int_border_menu.c:1092
+#: src/bin/e_actions.c:3153 src/bin/e_int_border_menu.c:1269
 #: src/modules/winlist/e_int_config_winlist.c:222
 msgid "Raise"
 msgstr "ഉയർത്തുക"
 
-#: src/bin/e_actions.c:3158 src/bin/e_int_border_menu.c:1100
+#: src/bin/e_actions.c:3158 src/bin/e_int_border_menu.c:1277
 msgid "Lower"
 msgstr "താഴ്ത്തുക"
 
@@ -240,26 +240,26 @@ msgstr "ഫുൾസ്‌ക്രീൻ മോഡ് ടോഗിൾ ചെയ
 msgid "Fullscreen Mode Enable"
 msgstr "ഫുൾസ്ക്രീൻ മോഡ് പ്രവർത്തനക്ഷമമാക്കുക"
 
-#: src/bin/e_actions.c:3214 src/bin/e_int_border_menu.c:419
-#: src/bin/e_int_border_menu.c:679
+#: src/bin/e_actions.c:3214 src/bin/e_int_border_menu.c:596
+#: src/bin/e_int_border_menu.c:856
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:120
 msgid "Maximize"
 msgstr "പരമാവധിയാക്കുക"
 
-#: src/bin/e_actions.c:3216 src/bin/e_int_border_menu.c:430
+#: src/bin/e_actions.c:3216 src/bin/e_int_border_menu.c:607
 msgid "Maximize Vertically"
 msgstr "ലംബമായി പരമാവധിയാക്കുക"
 
-#: src/bin/e_actions.c:3219 src/bin/e_int_border_menu.c:441
+#: src/bin/e_actions.c:3219 src/bin/e_int_border_menu.c:618
 msgid "Maximize Horizontally"
 msgstr "തിരശ്ചീനമായി പരമാവധിയാക്കുക"
 
-#: src/bin/e_actions.c:3222 src/bin/e_int_border_menu.c:452
+#: src/bin/e_actions.c:3222 src/bin/e_int_border_menu.c:629
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:162
 msgid "Maximize Left"
 msgstr "ഇടത് പരമാവധിയാക്കുക"
 
-#: src/bin/e_actions.c:3225 src/bin/e_int_border_menu.c:463
+#: src/bin/e_actions.c:3225 src/bin/e_int_border_menu.c:640
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:155
 msgid "Maximize Right"
 msgstr "വലത് പരമാവധിയാക്കുക"
@@ -699,7 +699,7 @@ msgstr "മെനു കാണിക്കുക..."
 
 #: src/bin/e_actions.c:3537 src/bin/e_actions.c:3542 src/bin/e_actions.c:3547
 #: src/modules/conf/e_mod_main.c:273
-#: src/modules/everything/evry_plug_apps.c:1231
+#: src/modules/everything/evry_plug_apps.c:1259
 #: src/modules/fileman/e_mod_main.c:55
 msgid "Launch"
 msgstr "സമാരംഭിക്കുക"
@@ -709,7 +709,7 @@ msgid "Command"
 msgstr "കൽപ്പിക്കുക"
 
 #: src/bin/e_actions.c:3542 src/bin/e_eap_editor.c:699
-#: src/bin/e_int_border_menu.c:136
+#: src/bin/e_int_border_menu.c:286
 #, c-format
 msgid "Application"
 msgstr "ആപ്ലിക്കേഷൻ"
@@ -811,12 +811,12 @@ msgid "Delayed Action"
 msgstr "വൈകിയ പ്രവർത്തനം"
 
 #: src/bin/e_actions.c:3640
-#: src/modules/conf_interaction/e_int_config_mouse.c:438
+#: src/modules/conf_interaction/e_int_config_mouse.c:446
 msgid "Touchpad"
 msgstr "ടച്ച്പാഡ്"
 
 #: src/bin/e_actions.c:3641
-#: src/modules/conf_interaction/e_int_config_mouse.c:432
+#: src/modules/conf_interaction/e_int_config_mouse.c:440
 msgid "Touchpad on/off"
 msgstr "ടച്ച്പാഡ് ഓൺ/ഓഫ് ചെയ്യുക"
 
@@ -963,7 +963,7 @@ msgstr "ഡീക്രിപ്ഷൻ പരാജയപ്പെട്ടു."
 msgid "The error is unknown to Enlightenment."
 msgstr "ഈ പിശക് മോക്ഷയ്ക്ക് അറിയില്ല."
 
-#: src/bin/e_config.c:1224
+#: src/bin/e_config.c:1225
 msgid ""
 "Settings data needed upgrading. Your old settings have<br>been wiped and a "
 "new set of defaults initialized. This<br>will happen regularly during "
@@ -981,7 +981,7 @@ msgstr ""
 "ചേർത്തുകൊണ്ട്<br>അത് പരിഹരിക്കും. നിങ്ങളുടെ ഇഷ്ടത്തിനനുസരിച്ച് ഇപ്പോൾ കാര്യങ്ങൾ "
 "വീണ്ടും<br>ക്രമീകരിക്കാൻ കഴിയും. നിങ്ങളുടെ ക്രമീകരണങ്ങളിലെ തടസ്സത്തിന് ക്ഷമിക്കണം.<br>"
 
-#: src/bin/e_config.c:1241
+#: src/bin/e_config.c:1242
 msgid ""
 "Your settings are NEWER than Moksha. This is very<br>strange. This should "
 "not happen unless you downgraded<br>Moksha or copied the settings from a "
@@ -995,7 +995,7 @@ msgstr ""
 "കോൺഫിഗറേഷൻ ഇപ്പോൾ<br>സ്ഥിരസ്ഥിതിയിലേക്ക് പുനഃസ്ഥാപിച്ചിരിക്കുന്നു. അസൗകര്യത്തിന് ക്ഷമിക്കുക."
 "<br>"
 
-#: src/bin/e_config.c:2301
+#: src/bin/e_config.c:2303
 msgid "Settings Upgraded"
 msgstr "ക്രമീകരണങ്ങൾ നവീകരിച്ചു"
 
@@ -1004,7 +1004,7 @@ msgstr "ക്രമീകരണങ്ങൾ നവീകരിച്ചു"
 #: src/modules/conf_paths/e_mod_main.c:17
 #: src/modules/conf_performance/e_mod_main.c:17
 #: src/modules/cpufreq/e_mod_main.c:1506 src/modules/syscon/e_mod_main.c:36
-#: src/modules/mixer/e_mod_main.c:483
+#: src/modules/mixer/e_mod_main.c:813
 msgid "Advanced"
 msgstr "നൂതന"
 
@@ -1178,7 +1178,8 @@ msgstr "പൊതു നാമം"
 msgid "Window Class"
 msgstr "വിൻഡോ ക്ലാസ്"
 
-#: src/bin/e_eap_editor.c:758 src/modules/fileman/e_int_config_mime.c:170
+#: src/bin/e_eap_editor.c:758 src/modules/everything/evry_plug_apps.c:1229
+#: src/modules/fileman/e_int_config_mime.c:170
 msgid "Categories"
 msgstr "വിഭാഗങ്ങൾ"
 
@@ -1207,7 +1208,7 @@ msgstr "പൊതുവായ"
 msgid "Startup Notify"
 msgstr "സ്റ്റാർട്ടപ്പ് അറിയിപ്പ്"
 
-#: src/bin/e_eap_editor.c:787 src/modules/everything/evry_plug_apps.c:1245
+#: src/bin/e_eap_editor.c:787 src/modules/everything/evry_plug_apps.c:1273
 msgid "Run in Terminal"
 msgstr "ടെർമിനലിൽ പ്രവർത്തിപ്പിക്കുക"
 
@@ -1217,7 +1218,7 @@ msgstr "മെനുകളിൽ കാണിക്കുക"
 
 #: src/bin/e_eap_editor.c:792 src/bin/e_fm.c:9060 src/bin/e_fm.c:9220
 #: src/bin/e_int_border_remember.c:784 src/modules/xkbswitch/e_mod_config.c:374
-#: src/modules/clipboard/e_mod_config.c:226
+#: src/modules/clipboard/e_mod_config.c:237
 msgid "Options"
 msgstr "ഓപ്ഷനുകൾ"
 
@@ -1245,8 +1246,8 @@ msgstr "ഒരു എക്സിക്യൂട്ടബിൾ തിരഞ്�
 #: src/modules/ibar/e_mod_config.c:126 src/modules/ibar/e_mod_config.c:230
 #: src/modules/quickaccess/e_mod_config.c:277
 #: src/modules/quickaccess/e_mod_config.c:307
-#: src/modules/clipboard/e_mod_main.c:697
-#: src/modules/clipboard/e_mod_main.c:785
+#: src/modules/clipboard/e_mod_main.c:845
+#: src/modules/clipboard/e_mod_main.c:875
 msgid "Delete"
 msgstr "ഇല്ലാതാക്കുക"
 
@@ -1535,7 +1536,7 @@ msgid "Eject"
 msgstr "ഇജക്റ്റ് ചെയ്യുക"
 
 #: src/bin/e_fm.c:9457 src/bin/e_int_border_remember.c:763
-#: src/modules/ibar/e_mod_main.c:1822
+#: src/modules/ibar/e_mod_main.c:1841
 msgid "Properties"
 msgstr "സവിശേഷതകൾ"
 
@@ -1894,7 +1895,7 @@ msgstr "ഗാഡ്‌ജെറ്റ് പിശക്"
 msgid "%s does not support disabling autoscrolling"
 msgstr "ഓട്ടോസ്‌ക്രോളിംഗ് പ്രവർത്തനരഹിതമാക്കുന്നത് %s പിന്തുണയ്ക്കുന്നില്ല"
 
-#: src/bin/e_gadcon.c:1683 src/bin/e_int_border_menu.c:161
+#: src/bin/e_gadcon.c:1683 src/bin/e_int_border_menu.c:311
 msgid "Move to"
 msgstr "ഇതിലേക്ക് നീക്കുക"
 
@@ -2094,14 +2095,14 @@ msgstr "സ്ഥാനം"
 
 #: src/bin/e_int_border_locks.c:311 src/bin/e_int_border_locks.c:330
 #: src/bin/e_int_border_remember.c:713 src/bin/e_int_shelf_config.c:236
-#: src/modules/conf_interaction/e_int_config_mouse.c:294
+#: src/modules/conf_interaction/e_int_config_mouse.c:304
 #: src/modules/conf_theme/e_int_config_fonts.c:441
 #: src/modules/conf_theme/e_int_config_fonts.c:661
 msgid "Size"
 msgstr "വലിപ്പം"
 
 #: src/bin/e_int_border_locks.c:313 src/bin/e_int_border_locks.c:332
-#: src/bin/e_int_border_menu.c:732 src/bin/e_int_border_prop.c:501
+#: src/bin/e_int_border_menu.c:909 src/bin/e_int_border_prop.c:501
 #: src/bin/e_int_border_remember.c:716 src/bin/e_int_shelf_config.c:180
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:291
 msgid "Stacking"
@@ -2162,98 +2163,113 @@ msgstr "ബിഹേവിയർ ലോക്കുകൾ"
 msgid "Remember these Locks"
 msgstr "ഈ ലോക്കുകൾ ഓർക്കുക"
 
-#: src/bin/e_int_border_menu.c:147
+#: src/bin/e_int_border_menu.c:157
+#, c-format
+msgid "RAM: %s, CPU: --"
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:159
+#, c-format
+msgid "RAM: %s, CPU: %.1f %%"
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:297
 #: src/modules/conf_keybindings/e_int_config_mousebindings.c:334
 msgid "Window"
 msgstr "വിൻഡോ"
 
-#: src/bin/e_int_border_menu.c:170 src/bin/e_int_border_menu.c:1052
+#: src/bin/e_int_border_menu.c:320 src/bin/e_int_border_menu.c:1229
 #: src/modules/clock/e_mod_main.c:526
 msgid "Always on Top"
 msgstr "എപ്പോഴും മുകളിൽ"
 
-#: src/bin/e_int_border_menu.c:185 src/bin/e_int_border_prop.c:506
+#: src/bin/e_int_border_menu.c:335 src/bin/e_int_border_prop.c:506
 msgid "Sticky"
 msgstr "ഒട്ടിപ്പിടിക്കുന്ന"
 
-#: src/bin/e_int_border_menu.c:199
+#: src/bin/e_int_border_menu.c:349
 msgid "Shade"
 msgstr "ഷേഡ്"
 
-#: src/bin/e_int_border_menu.c:213
+#: src/bin/e_int_border_menu.c:363
 msgid "Borderless"
 msgstr "ബോർഡർലെസ്"
 
-#: src/bin/e_int_border_menu.c:406 src/bin/e_int_border_prop.c:511
+#: src/bin/e_int_border_menu.c:381
+#, c-format
+msgid "RAM: %s, CPU: --            "
+msgstr ""
+
+#: src/bin/e_int_border_menu.c:583 src/bin/e_int_border_prop.c:511
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:211
 msgid "Fullscreen"
 msgstr "ഫുൾസ്ക്രീൻ"
 
-#: src/bin/e_int_border_menu.c:474
+#: src/bin/e_int_border_menu.c:651
 msgid "Unmaximize"
 msgstr "അണ്മാക്സിമൈസ് ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:616
+#: src/bin/e_int_border_menu.c:793
 msgid "Edit Icon"
 msgstr "ഐക്കൺ എഡിറ്റ് ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:624
+#: src/bin/e_int_border_menu.c:801
 msgid "Create Icon"
 msgstr "ഐക്കൺ സൃഷ്ടിക്കുക"
 
-#: src/bin/e_int_border_menu.c:632
+#: src/bin/e_int_border_menu.c:809
 msgid "Add to Favorites Menu"
 msgstr "പ്രിയപ്പെട്ടവ മെനുവിലേക്ക് ചേർക്കുക"
 
-#: src/bin/e_int_border_menu.c:637
+#: src/bin/e_int_border_menu.c:814
 msgid "Add to IBar"
 msgstr "IBar-ലേക്ക് ചേർക്കുക"
 
-#: src/bin/e_int_border_menu.c:645
+#: src/bin/e_int_border_menu.c:822
 msgid "Create Keyboard Shortcut"
 msgstr "കീബോർഡ്-ഷോർട്ട്കട്ട് സൃഷ്ടിക്കുക"
 
-#: src/bin/e_int_border_menu.c:691
+#: src/bin/e_int_border_menu.c:868
 #: src/modules/everything/evry_plug_windows.c:438
 msgid "Iconify"
 msgstr "ഐക്കണിഫൈ ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:704
+#: src/bin/e_int_border_menu.c:881
 msgid "Move with keyboard"
 msgstr "കീബോർഡിനൊപ്പം നീക്കുക"
 
-#: src/bin/e_int_border_menu.c:718
+#: src/bin/e_int_border_menu.c:895
 msgid "Resize with keyboard"
 msgstr "കീബോർഡിനൊപ്പം വലുപ്പം മാറ്റുക"
 
-#: src/bin/e_int_border_menu.c:741
+#: src/bin/e_int_border_menu.c:918
 msgid "Skip"
 msgstr "ഒഴിവാക്കുക"
 
-#: src/bin/e_int_border_menu.c:751 src/modules/conf_theme/e_mod_main.c:234
+#: src/bin/e_int_border_menu.c:928 src/modules/conf_theme/e_mod_main.c:234
 msgid "Border"
 msgstr "ബോർഡർ"
 
-#: src/bin/e_int_border_menu.c:763 src/bin/e_int_border_remember.c:623
+#: src/bin/e_int_border_menu.c:940 src/bin/e_int_border_remember.c:623
 #: src/bin/e_int_border_remember.c:719
 msgid "Locks"
 msgstr "ലോക്കുകൾ"
 
-#: src/bin/e_int_border_menu.c:771
+#: src/bin/e_int_border_menu.c:948
 #: src/modules/conf_dialogs/e_int_config_dialogs.c:128
 msgid "Remember"
 msgstr "ഓർക്കുക"
 
-#: src/bin/e_int_border_menu.c:793
+#: src/bin/e_int_border_menu.c:970
 msgid "ICCCM/NetWM"
 msgstr "ICCCM/NetWM"
 
-#: src/bin/e_int_border_menu.c:967
+#: src/bin/e_int_border_menu.c:1144
 #, c-format
 msgid "Screen %d"
 msgstr "സ്‌ക്രീൻ %d"
 
-#: src/bin/e_int_border_menu.c:1063 src/bin/e_int_border_prop.c:157
+#: src/bin/e_int_border_menu.c:1240 src/bin/e_int_border_prop.c:157
 #: src/bin/e_int_border_prop.c:179
 #: src/modules/conf_theme/e_int_config_fonts.c:100
 #: src/modules/conf_theme/e_int_config_fonts.c:264
@@ -2262,43 +2278,43 @@ msgstr "സ്‌ക്രീൻ %d"
 msgid "Normal"
 msgstr "സാധാരണ"
 
-#: src/bin/e_int_border_menu.c:1074
+#: src/bin/e_int_border_menu.c:1251
 msgid "Always Below"
 msgstr "എപ്പോഴും താഴെ"
 
-#: src/bin/e_int_border_menu.c:1118
+#: src/bin/e_int_border_menu.c:1295
 msgid "Pin to Desktop"
 msgstr "ഡെസ്ക്ടോപ്പിലേക്ക് പിൻ ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:1129
+#: src/bin/e_int_border_menu.c:1306
 msgid "Unpin from Desktop"
 msgstr "ഡെസ്ക്ടോപ്പിൽ നിന്ന് അൺപിൻ ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:1219
+#: src/bin/e_int_border_menu.c:1396
 msgid "Select Border Style"
 msgstr "ബോർഡർ ശൈലി തിരഞ്ഞെടുക്കുക"
 
-#: src/bin/e_int_border_menu.c:1231
+#: src/bin/e_int_border_menu.c:1408
 msgid "Use Moksha Default Icon Preference"
 msgstr "മോക്ഷയുടെ സ്ഥിരസ്ഥിത ഐക്കൺ മുൻഗണന ഉപയോഗിക്കുക"
 
-#: src/bin/e_int_border_menu.c:1239
+#: src/bin/e_int_border_menu.c:1416
 msgid "Use Application Provided Icon"
 msgstr "ആപ്ലിക്കേഷൻ നൽകിയ ഐക്കൺ ഉപയോഗിക്കുക"
 
-#: src/bin/e_int_border_menu.c:1247
+#: src/bin/e_int_border_menu.c:1424
 msgid "Use User Defined Icon"
 msgstr "ഉപയോക്തൃ നിർവചിച്ച ഐക്കൺ ഉപയോഗിക്കുക"
 
-#: src/bin/e_int_border_menu.c:1256 src/bin/e_int_border_remember.c:755
+#: src/bin/e_int_border_menu.c:1433 src/bin/e_int_border_remember.c:755
 msgid "Offer Resistance"
 msgstr "പ്രതിരോധം വാഗ്ദാനം ചെയ്യുക"
 
-#: src/bin/e_int_border_menu.c:1317
+#: src/bin/e_int_border_menu.c:1494
 msgid "Window List"
 msgstr "വിൻഡോ പട്ടിക"
 
-#: src/bin/e_int_border_menu.c:1327 src/modules/pager/e_mod_main.c:269
+#: src/bin/e_int_border_menu.c:1504 src/modules/pager/e_mod_main.c:269
 #: src/modules/pager/e_mod_main.c:2959 src/modules/pager/e_mod_main.c:2966
 #: src/modules/pager/e_mod_main.c:2973 src/modules/pager/e_mod_main.c:2975
 #: src/modules/pager/e_mod_main.c:2977 src/modules/pager/e_mod_main.c:2979
@@ -2306,7 +2322,7 @@ msgstr "വിൻഡോ പട്ടിക"
 msgid "Pager"
 msgstr "പേജർ"
 
-#: src/bin/e_int_border_menu.c:1337 src/modules/wizard/page_180.c:25
+#: src/bin/e_int_border_menu.c:1514 src/modules/wizard/page_180.c:25
 msgid "Taskbar"
 msgstr "ടാസ്ക്ബാർ"
 
@@ -2533,14 +2549,13 @@ msgstr "പൊസിഷൻ അഭ്യർത്ഥിക്കുക"
 #: src/modules/clock/e_mod_main.c:838 src/modules/conf/e_conf.c:143
 #: src/modules/conf/e_conf.c:153 src/modules/conf/e_mod_main.c:102
 #: src/modules/conf_dialogs/e_mod_main.c:17
-#: src/modules/conf_interaction/e_int_config_mouse.c:287
-#: src/modules/conf_interaction/e_int_config_mouse.c:371
+#: src/modules/conf_interaction/e_int_config_mouse.c:297
 #: src/modules/conf_shelves/e_int_config_shelf.c:149
 #: src/modules/cpufreq/e_mod_main.c:447
-#: src/modules/everything/evry_gadget.c:511
-#: src/modules/everything/evry_gadget.c:695
+#: src/modules/everything/evry_gadget.c:520
+#: src/modules/everything/evry_gadget.c:704
 #: src/modules/everything/evry_plug_settings.c:183
-#: src/modules/ibar/e_mod_main.c:474 src/modules/ibar/e_mod_main.c:1815
+#: src/modules/ibar/e_mod_main.c:474 src/modules/ibar/e_mod_main.c:1834
 #: src/modules/ibox/e_mod_main.c:302 src/modules/ibox/e_mod_main.c:678
 #: src/modules/pager/e_mod_main.c:893 src/modules/temperature/e_mod_main.c:293
 #: src/modules/connman/e_mod_main.c:459 src/modules/tasks/e_mod_main.c:848
@@ -2548,8 +2563,7 @@ msgstr "പൊസിഷൻ അഭ്യർത്ഥിക്കുക"
 #: src/modules/xkbswitch/e_mod_main.c:396
 #: src/modules/notification/e_mod_main.c:342
 #: src/modules/notification/e_mod_main.c:454
-#: src/modules/clipboard/e_mod_main.c:303
-#: src/modules/clipboard/e_mod_main.c:455 src/modules/places/e_mod_main.c:518
+#: src/modules/clipboard/e_mod_main.c:277 src/modules/places/e_mod_main.c:518
 msgid "Settings"
 msgstr "ക്രമീകരണങ്ങൾ"
 
@@ -2636,7 +2650,7 @@ msgid "Size, Position and Locks"
 msgstr "വലിപ്പം, സ്ഥാനം, ലോക്കുകൾ"
 
 #: src/bin/e_int_border_remember.c:627 src/modules/conf/e_mod_main.c:253
-#: src/modules/everything/evry_gadget.c:644
+#: src/modules/everything/evry_gadget.c:653
 #: src/modules/everything/evry_plug_aggregator.c:313
 #: src/modules/everything/evry_view.c:1628
 msgid "All"
@@ -2820,9 +2834,9 @@ msgstr "പ്രിയപ്പെട്ട ആപ്ലിക്കേഷന�
 #: src/modules/conf_menus/e_int_config_menus.c:285
 #: src/modules/conf_theme/e_int_config_fonts.c:58
 #: src/modules/conf_window_remembers/e_int_config_remembers.c:213
-#: src/modules/everything/evry_plug_apps.c:1202
-#: src/modules/everything/evry_plug_apps.c:1218
-#: src/modules/everything/evry_plug_apps.c:1472
+#: src/modules/everything/evry_plug_apps.c:1221
+#: src/modules/everything/evry_plug_apps.c:1246
+#: src/modules/everything/evry_plug_apps.c:1500
 #: src/modules/notification/e_mod_config.c:217
 msgid "Applications"
 msgstr "ആപ്ലിക്കേഷനുകൾ"
@@ -3643,8 +3657,8 @@ msgstr "ഈ മൊഡ്യൂളിൽ എന്ത് നടപടിയാണ
 
 #: src/bin/e_module.c:622 src/modules/conf_dialogs/e_int_config_profiles.c:339
 #: src/modules/conf_shelves/e_int_config_shelf.c:393
-#: src/modules/ibar/e_mod_config.c:230 src/modules/clipboard/e_mod_main.c:697
-#: src/modules/clipboard/e_mod_main.c:785
+#: src/modules/ibar/e_mod_config.c:230 src/modules/clipboard/e_mod_main.c:845
+#: src/modules/clipboard/e_mod_main.c:875
 msgid "Keep"
 msgstr "സൂക്ഷിക്കുക"
 
@@ -3789,7 +3803,7 @@ msgid "Rename Shelf"
 msgstr "ഷെൽഫിൻ്റെ പേര് മാറ്റുക"
 
 #: src/bin/e_shelf.c:2476 src/modules/conf_shelves/e_int_config_shelf.c:145
-#: src/modules/ibar/e_mod_main.c:468 src/modules/ibar/e_mod_main.c:1809
+#: src/modules/ibar/e_mod_main.c:468 src/modules/ibar/e_mod_main.c:1828
 msgid "Contents"
 msgstr "ഉള്ളടക്കങ്ങൾ"
 
@@ -4878,7 +4892,7 @@ msgstr "വാൾപേപ്പർ മാറ്റാൻ ക്ലിക്ക�
 #: src/modules/conf_display/e_int_config_desks.c:170
 #: src/modules/conf_display/e_int_config_desks.c:175
 #: src/modules/conf_display/e_int_config_desklock.c:300
-#: src/modules/conf_interaction/e_int_config_mouse.c:345
+#: src/modules/conf_interaction/e_int_config_mouse.c:355
 #: src/modules/everything/evry_config.c:414
 #: src/modules/everything/evry_config.c:570
 #: src/modules/everything/evry_config.c:577
@@ -5404,7 +5418,7 @@ msgid "Threshold for a thumb drag"
 msgstr "ഥംബ്-ഡ്രാഗിനുള്ള പരിധി"
 
 #: src/modules/conf_interaction/e_int_config_interaction.c:106
-#: src/modules/conf_interaction/e_int_config_mouse.c:298
+#: src/modules/conf_interaction/e_int_config_mouse.c:308
 #, c-format
 msgid "%1.0f pixels"
 msgstr "%1.0f പിക്സലുകൾ"
@@ -5428,106 +5442,110 @@ msgstr "ഘർഷണ മന്ദത"
 msgid "%1.2f s"
 msgstr "%1.2f സെക്കൻഡ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:62
+#: src/modules/conf_interaction/e_int_config_mouse.c:63
 msgid "Mouse and Touchpad Settings"
 msgstr "മൗസിൻ്റെയും ടച്ച്പാഡിൻ്റെയും ക്രമീകരണങ്ങൾ"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:289
+msgid "Enable Devices Extras"
+msgstr "ഉപകരണം-എക്‌സ്‌ട്രാകൾ പ്രവർത്തനക്ഷമമാക്കുക"
+
+#: src/modules/conf_interaction/e_int_config_mouse.c:299
 msgid "Show Cursor"
 msgstr "കഴ്‌സർ കാണിക്കുക"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:305
+#: src/modules/conf_interaction/e_int_config_mouse.c:315
 #: src/modules/conf_theme/e_mod_main.c:171
 #: src/modules/conf_theme/e_mod_main.c:271
 msgid "Theme"
 msgstr "ഥീം ആയി സജ്ജമാക്കുക"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:307
+#: src/modules/conf_interaction/e_int_config_mouse.c:317
 msgid "X"
 msgstr "X"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:317
+#: src/modules/conf_interaction/e_int_config_mouse.c:327
 msgid "Idle effects"
 msgstr "നിഷ്ക്രിയ ഇഫക്റ്റുകൾ"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:323
+#: src/modules/conf_interaction/e_int_config_mouse.c:333
 #: src/modules/conf_interaction/e_mod_main.c:171
 msgid "Cursor"
 msgstr "കഴ്സർ"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:330
+#: src/modules/conf_interaction/e_int_config_mouse.c:340
 msgid "Mouse Hand"
 msgstr "മൗസ് ഹാൻഡ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:338
-#: src/modules/conf_interaction/e_int_config_mouse.c:378
+#: src/modules/conf_interaction/e_int_config_mouse.c:348
+#: src/modules/conf_interaction/e_int_config_mouse.c:382
 msgid "Acceleration"
 msgstr "ത്വരണം"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:339
-#: src/modules/conf_interaction/e_int_config_mouse.c:380
+#: src/modules/conf_interaction/e_int_config_mouse.c:349
+#: src/modules/conf_interaction/e_int_config_mouse.c:384
 #: src/modules/fileman/e_mod_config.c:481
 #: src/modules/syscon/e_int_config_syscon.c:169
 #, c-format
 msgid "%1.1f"
 msgstr "%1.1f"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:343
+#: src/modules/conf_interaction/e_int_config_mouse.c:353
 msgid "Threshold"
 msgstr "പരിധി"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:351
-#: src/modules/conf_interaction/e_int_config_mouse.c:386
+#: src/modules/conf_interaction/e_int_config_mouse.c:361
+#: src/modules/conf_interaction/e_int_config_mouse.c:390
 #: src/modules/conf_theme/e_int_config_fonts.c:85
 msgid "Buttons"
 msgstr "ബട്ടണുകൾ"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:353
-#: src/modules/conf_interaction/e_int_config_mouse.c:392
+#: src/modules/conf_interaction/e_int_config_mouse.c:363
+#: src/modules/conf_interaction/e_int_config_mouse.c:396
 msgid "Middle mouse button emulation"
 msgstr "മിഡിൽ മൗസ് ബട്ടൺ എമുലേഷൻ"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:366
+#: src/modules/conf_interaction/e_int_config_mouse.c:377
 msgid "Mouse"
 msgstr "മൗസ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:373
-msgid "Enable Devices Extras"
-msgstr "ഉപകരണം-എക്‌സ്‌ട്രാകൾ പ്രവർത്തനക്ഷമമാക്കുക"
-
-#: src/modules/conf_interaction/e_int_config_mouse.c:388
+#: src/modules/conf_interaction/e_int_config_mouse.c:392
 msgid "Tap to click"
 msgstr "ക്ലിക്കുചെയ്യാൻ ടാപ്പുചെയ്യുക"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:396
+#: src/modules/conf_interaction/e_int_config_mouse.c:400
 msgid "Clickpad"
 msgstr "ക്ലിക്ക്പാഡ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:400
+#: src/modules/conf_interaction/e_int_config_mouse.c:404
 msgid "Palm detect"
 msgstr "കൈപ്പത്തി കണ്ടെത്തുക"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:406
+#: src/modules/conf_interaction/e_int_config_mouse.c:408
+msgid "Disable while typing"
+msgstr ""
+
+#: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
 msgstr "സ്ക്രോളിംഗ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:408
+#: src/modules/conf_interaction/e_int_config_mouse.c:416
 msgid "Natural scrolling"
 msgstr "സ്വാഭാവിക സ്ക്രോളിംഗ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:414
+#: src/modules/conf_interaction/e_int_config_mouse.c:422
 msgid "Horizontal scrolling"
 msgstr "തിരശ്ചീന സ്ക്രോളിംഗ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:418
+#: src/modules/conf_interaction/e_int_config_mouse.c:426
 msgid "Edge scrolling"
 msgstr "എഡ്ജ് സ്ക്രോളിംഗ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:422
+#: src/modules/conf_interaction/e_int_config_mouse.c:430
 msgid "2 finger scrolling"
 msgstr "2-വിരൽ സ്ക്രോളിംഗ്"
 
-#: src/modules/conf_interaction/e_int_config_mouse.c:426
+#: src/modules/conf_interaction/e_int_config_mouse.c:434
 msgid "Circular scrolling"
 msgstr "സർക്കുലർ സ്ക്രോളിംഗ്"
 
@@ -5758,7 +5776,8 @@ msgstr "Vaio"
 #: src/modules/conf_keybindings/e_int_config_acpibindings.c:395
 #: src/modules/notification/e_mod_main.c:441
 #: src/modules/mixer/bin/playbacks_view.c:305
-#: src/modules/mixer/bin/sinks_view.c:263 src/modules/mixer/e_mod_main.c:441
+#: src/modules/mixer/bin/sinks_view.c:263 src/modules/mixer/e_mod_main.c:563
+#: src/modules/mixer/e_mod_main.c:768
 msgid "Mute"
 msgstr "നിശബ്ദമാക്കുക"
 
@@ -5881,7 +5900,7 @@ msgid "MISCELLANEOUS"
 msgstr "മറ്റുള്ളവ"
 
 #: src/modules/conf_keybindings/e_int_config_keybinds_viewer.c:302
-#: src/modules/everything/e_mod_main.c:605
+#: src/modules/everything/e_mod_main.c:620
 msgid "Quick Launcher"
 msgstr "ദ്രുത ലോഞ്ചർ"
 
@@ -6161,6 +6180,7 @@ msgid "Data"
 msgstr "ഡാറ്റ"
 
 #: src/modules/conf_paths/e_int_config_paths.c:72
+#: src/modules/clipboard/e_mod_config.c:223
 msgid "Images"
 msgstr "ചിത്രങ്ങൾ"
 
@@ -7057,7 +7077,6 @@ msgstr "ചുമതലപ്പെടുത്തുക"
 
 #: src/modules/conf_theme/e_int_config_theme.c:1426
 #: src/modules/notification/e_mod_main.c:431
-#: src/modules/clipboard/e_mod_main.c:442
 msgid "Clear"
 msgstr "മായ്ക്കുക"
 
@@ -7833,7 +7852,7 @@ msgstr "എല്ലാം ലോഞ്ചർ കാണിക്കുക"
 msgid "Everything Configuration"
 msgstr "എല്ലാം കോൺഫിഗറേഷൻ"
 
-#: src/modules/everything/e_mod_main.c:411
+#: src/modules/everything/e_mod_main.c:414
 msgid "Everything Module"
 msgstr "എല്ലാം മൊഡ്യൂൾ"
 
@@ -8017,11 +8036,11 @@ msgstr "എല്ലാം ശേഖരണം"
 msgid "Everything Starter"
 msgstr "എല്ലാം സ്റ്റാർട്ടർ"
 
-#: src/modules/everything/evry_gadget.c:587
+#: src/modules/everything/evry_gadget.c:596
 msgid "Everything Gadgets"
 msgstr "എല്ലാം ഗാഡ്‌ജെറ്റുകൾ"
 
-#: src/modules/everything/evry_gadget.c:685
+#: src/modules/everything/evry_gadget.c:694
 msgid "Plugin"
 msgstr "പ്ലഗിൻ"
 
@@ -8040,59 +8059,59 @@ msgstr[1] "%d ഇനങ്ങൾ"
 msgid "No plugins loaded"
 msgstr "പ്ലഗിനുകളൊന്നും ലോഡുചെയ്തിട്ടില്ല"
 
-#: src/modules/everything/evry_plug_apps.c:1210
+#: src/modules/everything/evry_plug_apps.c:1238
 msgid "Exebuf"
 msgstr "Exebuf"
 
-#: src/modules/everything/evry_plug_apps.c:1225
-#: src/modules/everything/evry_plug_apps.c:1272
+#: src/modules/everything/evry_plug_apps.c:1253
+#: src/modules/everything/evry_plug_apps.c:1300
 #: src/modules/fileman/e_fwin.c:2213 src/modules/fileman/e_fwin.c:2605
 msgid "Open with..."
 msgstr "ഇതുപയോഗിച്ച് തുറക്കുക..."
 
-#: src/modules/everything/evry_plug_apps.c:1238
+#: src/modules/everything/evry_plug_apps.c:1266
 msgid "Open File..."
 msgstr "ഫയൽ തുറക്കുക..."
 
-#: src/modules/everything/evry_plug_apps.c:1252
+#: src/modules/everything/evry_plug_apps.c:1280
 msgid "Edit Application Entry"
 msgstr "ആപ്ലിക്കേഷൻ എൻട്രി എഡിറ്റുചെയ്യുക"
 
-#: src/modules/everything/evry_plug_apps.c:1259
+#: src/modules/everything/evry_plug_apps.c:1287
 msgid "New Application Entry"
 msgstr "പുതിയ ആപ്ലിക്കേഷൻ എൻട്രി"
 
-#: src/modules/everything/evry_plug_apps.c:1266
+#: src/modules/everything/evry_plug_apps.c:1294
 msgid "Run with Sudo"
 msgstr "സുഡോ ഉപയോഗിച്ച് നടപ്പിലാക്കുക"
 
-#: src/modules/everything/evry_plug_apps.c:1279
+#: src/modules/everything/evry_plug_apps.c:1307
 #: src/modules/fileman/e_fwin.c:255
 msgid "Open Terminal here"
 msgstr "ടെർമിനൽ ഇവിടെ തുറക്കുക"
 
-#: src/modules/everything/evry_plug_apps.c:1285
+#: src/modules/everything/evry_plug_apps.c:1313
 msgid "Run Executable"
 msgstr "എക്സിക്യൂട്ടബിൾ പ്രവർത്തിപ്പിക്കുക"
 
-#: src/modules/everything/evry_plug_apps.c:1363
-#: src/modules/everything/evry_plug_apps.c:1491
+#: src/modules/everything/evry_plug_apps.c:1391
+#: src/modules/everything/evry_plug_apps.c:1519
 msgid "Everything Applications"
 msgstr "എല്ലാം ആപ്ലിക്കേഷനുകൾ"
 
-#: src/modules/everything/evry_plug_apps.c:1394
+#: src/modules/everything/evry_plug_apps.c:1422
 msgid "Commands"
 msgstr "കമാൻഡുകൾ"
 
-#: src/modules/everything/evry_plug_apps.c:1395
+#: src/modules/everything/evry_plug_apps.c:1423
 msgid "Terminal Command"
 msgstr "ടെർമിനൽ കമാൻഡ്"
 
-#: src/modules/everything/evry_plug_apps.c:1400
+#: src/modules/everything/evry_plug_apps.c:1428
 msgid "Sudo GUI"
 msgstr "സുഡോ GUI"
 
-#: src/modules/everything/evry_plug_apps.c:1472
+#: src/modules/everything/evry_plug_apps.c:1500
 #: src/modules/everything/evry_plug_collection.c:146
 #: src/modules/everything/evry_plug_files.c:1566
 msgid "Everything Plugin"
@@ -8842,29 +8861,29 @@ msgstr ""
 msgid "Are you sure you want to delete this bar source?"
 msgstr "ഈ ബാർ ഉറവിടം ഇല്ലാതാക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
 
-#: src/modules/ibar/e_mod_main.c:341 src/modules/ibar/e_mod_main.c:3267
-#: src/modules/ibar/e_mod_main.c:3305
+#: src/modules/ibar/e_mod_main.c:341 src/modules/ibar/e_mod_main.c:3286
+#: src/modules/ibar/e_mod_main.c:3324
 msgid "IBar"
 msgstr "ഐബാർ"
 
-#: src/modules/ibar/e_mod_main.c:457 src/modules/ibar/e_mod_main.c:1798
+#: src/modules/ibar/e_mod_main.c:457 src/modules/ibar/e_mod_main.c:1817
 msgid "Create new Icon"
 msgstr "പുതിയ ഐക്കൺ സൃഷ്ടിക്കുക"
 
-#: src/modules/ibar/e_mod_main.c:1829
+#: src/modules/ibar/e_mod_main.c:1848
 msgid "Add to bar"
 msgstr "ബാറിലേക്ക് ചേർക്കുക"
 
-#: src/modules/ibar/e_mod_main.c:1835
+#: src/modules/ibar/e_mod_main.c:1854
 msgid "Remove from bar"
 msgstr "ബാറിൽ നിന്ന് ഇല്ലാതാക്കുക"
 
-#: src/modules/ibar/e_mod_main.c:1841
+#: src/modules/ibar/e_mod_main.c:1860
 #, c-format
 msgid "Icon %s"
 msgstr "ഐക്കൺ %s"
 
-#: src/modules/ibar/e_mod_main.c:3305
+#: src/modules/ibar/e_mod_main.c:3324
 msgid "Focus IBar"
 msgstr "ഐബാർ ഫോക്കസുചെയ്യുക"
 
@@ -9502,29 +9521,29 @@ msgstr ""
 msgid "quick access name/identifier"
 msgstr "ക്വിക്കാക്സസ് നാമം/ഐഡൻ്റിഫയർ"
 
-#: src/modules/systray/e_mod_main.c:574 src/modules/systray/e_mod_main.c:990
+#: src/modules/systray/e_mod_main.c:536 src/modules/systray/e_mod_main.c:952
 msgid "Systray Error"
 msgstr "സിസ്‌ട്രേ പിശക്"
 
-#: src/modules/systray/e_mod_main.c:575
+#: src/modules/systray/e_mod_main.c:537
 msgid "Systray cannot set its background invisible to match its shelf."
 msgstr ""
 "സിസ്‌ട്രേയ്‌ക്ക് അതിൻ്റെ ഷെൽഫുമായി പൊരുത്തപ്പെടുന്നതിന് അതിൻ്റെ പശ്ചാത്തലം അദൃശ്യമാക്കാൻ കഴിയില്ല."
 
-#: src/modules/systray/e_mod_main.c:981 src/modules/systray/e_mod_main.c:1217
+#: src/modules/systray/e_mod_main.c:943 src/modules/systray/e_mod_main.c:1169
 msgid "Another systray exists"
 msgstr "മറ്റൊരു സിസ്‌ട്രേ നിലവിലുണ്ട്"
 
-#: src/modules/systray/e_mod_main.c:982 src/modules/systray/e_mod_main.c:1218
+#: src/modules/systray/e_mod_main.c:944 src/modules/systray/e_mod_main.c:1170
 msgid "There can be only one systray gadget and another one already exists."
 msgstr "ഒറ്റ സിസ്‌ട്രേ ഗാഡ്‌ജെറ്റ് മാത്രമേ ഉണ്ടാകൂ, എന്നാൽ മറ്റൊന്ന് ഇതിനകം നിലവിലുണ്ട്."
 
-#: src/modules/systray/e_mod_main.c:991
+#: src/modules/systray/e_mod_main.c:953
 msgid "Systray cannot work in a shelf that is set to below everything."
 msgstr ""
 "എല്ലാത്തിനും താഴെയായി സജ്ജീകരിച്ചിരിക്കുന്ന ഒരു ഷെൽഫിൽ സിസ്ട്രേയ്ക്ക് പ്രവർത്തിക്കാൻ കഴിയില്ല."
 
-#: src/modules/systray/e_mod_main.c:1196
+#: src/modules/systray/e_mod_main.c:1148
 msgid "Systray"
 msgstr "സിസ്‌ട്രേ"
 
@@ -9971,7 +9990,6 @@ msgstr ""
 "ചെയ്തിട്ടുണ്ടെന്നും പ്രവർത്തിക്കുന്നുണ്ടെന്നും ഉറപ്പാക്കുക"
 
 #: src/modules/notification/e_mod_main.c:423
-#: src/modules/clipboard/e_mod_main.c:424
 msgid "Empty"
 msgstr "ശൂന്യം"
 
@@ -10081,7 +10099,7 @@ msgid "Reverse order"
 msgstr "വിപരീത ക്രമം"
 
 #: src/modules/notification/e_mod_config.c:193
-#: src/modules/clipboard/e_mod_config.c:247
+#: src/modules/clipboard/e_mod_config.c:258
 msgid "Labels"
 msgstr "ലേബലുകൾ"
 
@@ -10090,7 +10108,7 @@ msgid "Labels length"
 msgstr "ലേബലുകളുടെ നീളം"
 
 #: src/modules/notification/e_mod_config.c:201
-#: src/modules/clipboard/e_mod_config.c:258
+#: src/modules/clipboard/e_mod_config.c:269
 msgid "Items"
 msgstr "ഇനങ്ങൾ"
 
@@ -10107,104 +10125,106 @@ msgid "Apps blacklist (app1,app2,app3...)"
 msgstr "ആപ്പുകളുടെ ബ്ലാക്ക്‌ലിസ്റ്റ് (ആപ്പ്-1,ആപ്പ്-2,ആപ്പ്-3...)"
 
 #: src/modules/notification/e_mod_config.c:224
-#: src/modules/clipboard/e_mod_config.c:268
+#: src/modules/clipboard/e_mod_config.c:279
 msgid "History"
 msgstr "ഹിസ്റ്ററി"
 
-#: src/modules/clipboard/e_mod_config.c:193
+#: src/modules/clipboard/e_mod_config.c:194
 msgid "Selection"
 msgstr "സെലക്ഷൻ"
 
-#: src/modules/clipboard/e_mod_config.c:194
+#: src/modules/clipboard/e_mod_config.c:195
 msgid " Use Copy (Ctrl-C)"
 msgstr " കോപ്പി ഉപയോഗിക്കുക (Ctrl-C)"
 
-#: src/modules/clipboard/e_mod_config.c:197
+#: src/modules/clipboard/e_mod_config.c:198
 msgid " Use Primary (Selection)"
 msgstr " പ്രാഥമികം ഉപയോഗിക്കുക (സെലക്ഷൻ)"
 
-#: src/modules/clipboard/e_mod_config.c:202
+#: src/modules/clipboard/e_mod_config.c:203
 msgid " Synchronize Clipboards"
 msgstr " ക്ലിപ്പ്ബോർഡുകൾ സമന്വയിപ്പിക്കുക"
 
-#: src/modules/clipboard/e_mod_config.c:210
+#: src/modules/clipboard/e_mod_config.c:211
 msgid "Content"
 msgstr "ഉള്ളടക്കം"
 
-#: src/modules/clipboard/e_mod_config.c:211
-#: src/modules/clipboard/e_mod_config.c:248
+#: src/modules/clipboard/e_mod_config.c:212
+#: src/modules/clipboard/e_mod_config.c:259
 msgid " Ignore Whitespace"
 msgstr " വൈറ്റ്‌സ്‌പേസ് അവഗണിക്കുക"
 
-#: src/modules/clipboard/e_mod_config.c:214
+#: src/modules/clipboard/e_mod_config.c:215
 msgid " Trim Whitespace"
 msgstr " വൈറ്റ്‌സ്‌പേസ് ട്രിമ്മുചെയ്യുക"
 
-#: src/modules/clipboard/e_mod_config.c:217
+#: src/modules/clipboard/e_mod_config.c:218
 msgid " Trim Newlines"
 msgstr " ന്യൂലൈനുകൾ ട്രിമ്മുചെയ്യുക"
 
-#: src/modules/clipboard/e_mod_config.c:221
-#: src/modules/clipboard/e_mod_main.c:361
-#: src/modules/clipboard/e_mod_main.c:955
-#: src/modules/clipboard/e_mod_main.c:956
-#: src/modules/clipboard/e_mod_main.c:957
+#: src/modules/clipboard/e_mod_config.c:224
+msgid " Keep Images (needs xclip)"
+msgstr ""
+
+#: src/modules/clipboard/e_mod_config.c:226
+msgid " Largest Image (MB)"
+msgstr ""
+
+#: src/modules/clipboard/e_mod_config.c:232
+#: src/modules/clipboard/e_mod_main.c:1021
+#: src/modules/clipboard/e_mod_main.c:1022
+#: src/modules/clipboard/e_mod_main.c:1023
 msgid "Clipboard"
 msgstr "ക്ലിപ്പ്ബോർഡ്"
 
-#: src/modules/clipboard/e_mod_config.c:227
+#: src/modules/clipboard/e_mod_config.c:238
 msgid " Save History"
 msgstr " ഹിസ്റ്ററി സംരക്ഷിക്കുക"
 
-#: src/modules/clipboard/e_mod_config.c:230
+#: src/modules/clipboard/e_mod_config.c:241
 msgid " Confirm before Clearing"
 msgstr " മായ്‌ക്കുന്നതിന് മുമ്പ് സ്ഥിരീകരിക്കുക"
 
-#: src/modules/clipboard/e_mod_config.c:232
+#: src/modules/clipboard/e_mod_config.c:243
 msgid " Save every Selection"
 msgstr " ഓരോ സെലക്ഷനും സംരക്ഷിക്കുക"
 
-#: src/modules/clipboard/e_mod_config.c:236
+#: src/modules/clipboard/e_mod_config.c:247
 msgid " Timer"
 msgstr " ടൈമർ"
 
-#: src/modules/clipboard/e_mod_config.c:251
+#: src/modules/clipboard/e_mod_config.c:262
 msgid " Label Length"
 msgstr " ലേബൽ നീളം"
 
-#: src/modules/clipboard/e_mod_config.c:259
+#: src/modules/clipboard/e_mod_config.c:270
 msgid " Reverse Order"
 msgstr " വിപരീത ക്രമം"
 
-#: src/modules/clipboard/e_mod_config.c:262
+#: src/modules/clipboard/e_mod_config.c:273
 msgid " Items in History"
 msgstr " ഹിസ്റ്ററിലെ ഇനങ്ങൾ"
 
-#: src/modules/clipboard/e_mod_config.c:299
+#: src/modules/clipboard/e_mod_config.c:310
 msgid "Clipboard Settings"
 msgstr "ക്ലിപ്പ്ബോർഡ് ക്രമീകരണങ്ങൾ"
 
-#: src/modules/clipboard/e_mod_main.c:395
-msgid "Lock item"
-msgstr "ഇനം ലോക്കുചെയ്യുക"
+#: src/modules/clipboard/e_mod_main.c:840
+msgid "Confirm Item Deletion"
+msgstr "ഇനം ഇല്ലാതാക്കൽ സ്ഥിരീകരിക്കുക"
 
-#: src/modules/clipboard/e_mod_main.c:407
-msgid "Edit item"
-msgstr "ഇനം എഡിറ്റുചെയ്യുക"
+#: src/modules/clipboard/e_mod_main.c:842
+msgid ""
+"You wish to delete the current item.<br><br>Are you sure you want to delete "
+"it?"
+msgstr ""
+"നിലവിലെ ഇനം ഇല്ലാതാക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നു.<br><br>ഇത് ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ?"
 
-#: src/modules/clipboard/e_mod_main.c:414
-msgid "Delete item"
-msgstr "ഇനം ഇല്ലാതാക്കുക"
-
-#: src/modules/clipboard/e_mod_main.c:432
-msgid "Ignore history"
-msgstr "ഹിസ്റ്ററി അവഗണിക്കുക"
-
-#: src/modules/clipboard/e_mod_main.c:692
+#: src/modules/clipboard/e_mod_main.c:870
 msgid "Confirm History Deletion"
 msgstr "ഹിസ്റ്ററി ഇല്ലാതാക്കൽ സ്ഥിരീകരിക്കുക"
 
-#: src/modules/clipboard/e_mod_main.c:694
+#: src/modules/clipboard/e_mod_main.c:872
 msgid ""
 "You wish to delete the clipboards history.<br><br>Are you sure you want to "
 "delete it?"
@@ -10212,34 +10232,15 @@ msgstr ""
 "നിങ്ങൾ ക്ലിപ്പ്ബോർഡ് ഹിസ്റ്ററി ഇല്ലാതാക്കാൻ ആഗ്രഹിക്കുന്നു.<br><br>ഇത് ഇല്ലാതാക്കണമെന്ന് "
 "തീർച്ചയാണോ?"
 
-#: src/modules/clipboard/e_mod_main.c:780
-msgid "Confirm Item Deletion"
-msgstr "ഇനം ഇല്ലാതാക്കൽ സ്ഥിരീകരിക്കുക"
-
-#: src/modules/clipboard/e_mod_main.c:782
-msgid ""
-"You wish to delete the current item.<br><br>Are you sure you want to delete "
-"it?"
-msgstr ""
-"നിലവിലെ ഇനം ഇല്ലാതാക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നു.<br><br>ഇത് ഇല്ലാതാക്കണമെന്ന് തീർച്ചയാണോ?"
-
-#: src/modules/clipboard/e_mod_main.c:810
-msgid "Clipboard: Edit Item"
-msgstr "ക്ലിപ്പ്ബോർഡ്: ഇനം എഡിറ്റുചെയ്യുക"
-
-#: src/modules/clipboard/e_mod_main.c:811
-msgid "Edit the item content:"
-msgstr "ഇനം ഉള്ളടക്കം എഡിറ്റ് ചെയ്യുക:"
-
-#: src/modules/clipboard/e_mod_main.h:10
+#: src/modules/clipboard/e_mod_main.h:11
 msgid "Show History"
 msgstr "ഹിസ്റ്ററി കാണിക്കുക"
 
-#: src/modules/clipboard/e_mod_main.h:11
+#: src/modules/clipboard/e_mod_main.h:12
 msgid "Show Settings"
 msgstr "ക്രമീകരണങ്ങൾ കാണിക്കുക"
 
-#: src/modules/clipboard/e_mod_main.h:12
+#: src/modules/clipboard/e_mod_main.h:13
 msgid "Clear History"
 msgstr "ഹിസ്റ്ററി മായ്‌ക്കുക"
 
@@ -10388,45 +10389,68 @@ msgstr "ഇൻപുട്ടുകൾ"
 msgid "Unmute"
 msgstr "അൺമ്യൂട്ടുചെയ്യുക"
 
-#: src/modules/mixer/e_mod_main.c:126
+#: src/modules/mixer/e_mod_main.c:167
 msgid "New volume"
 msgstr "പുതിയ വോളിയം"
 
-#: src/modules/mixer/e_mod_main.c:141
+#: src/modules/mixer/e_mod_main.c:182
 msgid "Volume limit reached!"
 msgstr "വോളിയം പരിധി എത്തി!"
 
-#: src/modules/mixer/e_mod_main.c:143
+#: src/modules/mixer/e_mod_main.c:184
 msgid "EPulse"
 msgstr "EPulse"
 
-#: src/modules/mixer/e_mod_main.c:146
+#: src/modules/mixer/e_mod_main.c:187
 msgid "Volume changed"
 msgstr "വോളിയം മാറി"
 
-#: src/modules/mixer/e_mod_main.c:248
+#: src/modules/mixer/e_mod_main.c:289
 msgid "Increase Volume"
 msgstr "വോളിയം കൂട്ടുക"
 
-#: src/modules/mixer/e_mod_main.c:256
+#: src/modules/mixer/e_mod_main.c:297
 msgid "Decrease Volume"
 msgstr "വോളിയം കുറയ്ക്കുക"
 
-#: src/modules/mixer/e_mod_main.c:264
+#: src/modules/mixer/e_mod_main.c:305
 msgid "Mute volume"
 msgstr "വോളിയം നിശബ്ദമാക്കുക"
 
-#: src/modules/mixer/e_mod_main.c:277
+#: src/modules/mixer/e_mod_main.c:318
 msgid "Volume Increase"
 msgstr "വോളിയം വർദ്ധനവ്"
 
-#: src/modules/mixer/e_mod_main.c:284 src/modules/mixer/e_mod_main.c:291
+#: src/modules/mixer/e_mod_main.c:325 src/modules/mixer/e_mod_main.c:332
 msgid "Volume Mute"
 msgstr "വോളിയം നിശബ്ദതത"
+
+#: src/modules/mixer/e_mod_main.c:536
+#, fuzzy
+msgid "No applications playing"
+msgstr "ആപ്ലിക്കേഷനുകളൊന്നുമില്ല"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
 msgstr "സെപ്പറേറ്റർ"
+
+#~ msgid "Lock item"
+#~ msgstr "ഇനം ലോക്കുചെയ്യുക"
+
+#~ msgid "Edit item"
+#~ msgstr "ഇനം എഡിറ്റുചെയ്യുക"
+
+#~ msgid "Delete item"
+#~ msgstr "ഇനം ഇല്ലാതാക്കുക"
+
+#~ msgid "Ignore history"
+#~ msgstr "ഹിസ്റ്ററി അവഗണിക്കുക"
+
+#~ msgid "Clipboard: Edit Item"
+#~ msgstr "ക്ലിപ്പ്ബോർഡ്: ഇനം എഡിറ്റുചെയ്യുക"
+
+#~ msgid "Edit the item content:"
+#~ msgstr "ഇനം ഉള്ളടക്കം എഡിറ്റ് ചെയ്യുക:"
 
 #~ msgid "EEK! This should not happen"
 #~ msgstr "അയ്യോ! ഇത് സംഭവിക്കാൻ പാടില്ല"
