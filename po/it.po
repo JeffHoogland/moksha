@@ -1561,9 +1561,8 @@ msgid "Grid Icons"
 msgstr "Icone a griglia"
 
 #: src/bin/e_fm.c:9727 src/modules/fileman/e_mod_config.c:323
-#, fuzzy
 msgid "Custom Grid Icons"
-msgstr "Icone personalizzabili"
+msgstr "Icone a griglia personalizzabili"
 
 #: src/bin/e_fm.c:9735 src/modules/fileman/e_mod_config.c:321
 msgid "Custom Icons"
@@ -5616,7 +5615,7 @@ msgstr "Riconoscimento palmo"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:408
 msgid "Disable while typing"
-msgstr ""
+msgstr "Disattiva durante la digitazione"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
@@ -10523,9 +10522,8 @@ msgid "Volume Mute"
 msgstr "Volume disattivato"
 
 #: src/modules/mixer/e_mod_main.c:536
-#, fuzzy
 msgid "No applications playing"
-msgstr "Nessuna applicazione"
+msgstr "Nessuna applicazione in esecuzione"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
