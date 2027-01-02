@@ -1558,7 +1558,7 @@ msgstr "Użyj domyślny"
 
 #: src/bin/e_fm.c:9719 src/modules/fileman/e_mod_config.c:319
 msgid "Grid Icons"
-msgstr "Iconu w siatce"
+msgstr "Ikony w siatce"
 
 #: src/bin/e_fm.c:9727 src/modules/fileman/e_mod_config.c:323
 msgid "Custom Grid Icons"
