@@ -14,14 +14,15 @@
 # Raoul Hecky <raoul.hecky@gmail.com>, 2015.
 # Eliovir <eliovir@gmail.com>, 2013.
 # similar <similar@orange.fr>, 2020, 2021, 2022, 2023, 2024, 2025, 2026.
+# batden <sarmodavit@pm.me>, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: moksha\n"
 "Report-Msgid-Bugs-To: moksha@bodhilinux.com\n"
 "POT-Creation-Date: 2027-01-01 13:37+0100\n"
-"PO-Revision-Date: 2026-10-22 08:51+0200\n"
-"Last-Translator: Philippe Jean Guillaumie <similar@orange.fr>\n"
+"PO-Revision-Date: 2027-01-02 10:17+0100\n"
+"Last-Translator: Philippe Jean Guillaumie <sarmodavit@pm.me>\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -62,7 +63,7 @@ msgid ""
 "<br><br>To contact us please visit:<br><hilight>https://www.bodhilinux.com</"
 "><br><br>"
 msgstr ""
-"<title>Copyright &copy; 2026, par l'équipe de développement de Moksha</"
+"<title>Copyright &copy; 2027, par l'équipe de développement de Moksha</"
 "><br><br>Nous espérons que vous aurez autant de plaisir à utiliser ce "
 "logiciel que nous en avons eu à le concevoir.<br><br>Pour nous contacter, "
 "visitez :<br><hilight>https://www.bodhilinux.com</><br><br>"
@@ -699,7 +700,7 @@ msgstr "Afficher le menu des favoris"
 
 #: src/bin/e_actions.c:3526
 msgid "Show All Applications Menu"
-msgstr "Afficher le menu des applications"
+msgstr "Afficher le menu de toutes les applications"
 
 #: src/bin/e_actions.c:3528
 msgid "Show Clients Menu"
@@ -915,8 +916,8 @@ msgid ""
 "The settings file is too large.<ps/>It should be very small (a few hundred "
 "KB at most)."
 msgstr ""
-"Le fichier de configuration est trop gros.<ps/>Il ne devrait pas dépasser "
-"quelques centaines de ko."
+"Le fichier de configuration est trop volumineux.<ps/>Il ne devrait pas "
+"dépasser quelques centaines de ko."
 
 #: src/bin/e_config.c:196
 msgid "You have I/O errors on the disk.<ps/>Maybe it needs replacing?"
@@ -1387,8 +1388,8 @@ msgstr "%s a été interrompu par le signal numéro %i."
 msgid ""
 "***The remaining output has been truncated. Save the output to view.***\n"
 msgstr ""
-"***Le reste de la sortie a été tronqué. Enregistrez la sortie pour tout voir."
-"***\n"
+"***Le reste de la sortie a été tronqué. Enregistrez la sortie pour tout "
+"voir.***\n"
 
 #: src/bin/e_exec.c:1049 src/bin/e_exec.c:1127 src/bin/e_exec.c:1134
 msgid "Error Logs"
@@ -2179,12 +2180,12 @@ msgstr "Mémoriser ces verrous"
 #: src/bin/e_int_border_menu.c:157
 #, c-format
 msgid "RAM: %s, CPU: --"
-msgstr ""
+msgstr "RAM : %s, CPU : --"
 
 #: src/bin/e_int_border_menu.c:159
 #, c-format
 msgid "RAM: %s, CPU: %.1f %%"
-msgstr ""
+msgstr "RAM : %s, CPU : %.1f %%"
 
 #: src/bin/e_int_border_menu.c:297
 #: src/modules/conf_keybindings/e_int_config_mousebindings.c:334
@@ -2211,7 +2212,7 @@ msgstr "Sans bordure"
 #: src/bin/e_int_border_menu.c:381
 #, c-format
 msgid "RAM: %s, CPU: --            "
-msgstr ""
+msgstr "RAM : %s, CPU : --            "
 
 #: src/bin/e_int_border_menu.c:583 src/bin/e_int_border_prop.c:511
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:211
@@ -2816,7 +2817,7 @@ msgstr "Paramétrage de la barre d'outils"
 
 #: src/bin/e_int_toolbar_config.c:81 src/modules/xkbswitch/e_mod_config.c:337
 msgid "Layout"
-msgstr "Présentation"
+msgstr "Disposition"
 
 #: src/bin/e_intl.c:356
 msgid "Input Method Error"
@@ -3336,7 +3337,7 @@ msgstr "Configuration des périphériques d'entrée"
 #: src/bin/e_main.c:940
 msgid "Moksha cannot set up its grab input handling system.\n"
 msgstr ""
-"Moksha ne parvient pas à initialiser son système de périphériques d'entrée.\n"
+"Moksha ne parvient pas à initialiser son système de capture des entrées.\n"
 
 #: src/bin/e_main.c:947
 msgid "Setup Modules"
@@ -3502,11 +3503,11 @@ msgstr ""
 "profil par défaut choisi par\n"
 "l'utilisateur, ou du simple « default »)\n"
 "\t-good\n"
-"\t\t-Be good.\n"
+"\t\tSois gentil.\n"
 "\t-evil\n"
-"\t\tBe evil.\n"
+"\t\tSois mauvais.\n"
 "\t-psychotic\n"
-"\t\tBe psychotic.\n"
+"\t\tSois psychotique.\n"
 "\t--locked\n"
 "\t\t(Pour démarrer avec le verrouillage du bureau activé, afin que le mot de "
 "passe soit demandé)<ps/>\n"
@@ -5556,7 +5557,7 @@ msgstr "Détection de la paume"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:408
 msgid "Disable while typing"
-msgstr ""
+msgstr "Désactiver pendant la saisie"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
@@ -6098,11 +6099,11 @@ msgstr "Paramétrage du menu"
 
 #: src/modules/conf_menus/e_int_config_menus.c:176
 msgid "Moksha Default"
-msgstr "Moksha (par défaut)"
+msgstr "Moksha (prédéfini)"
 
 #: src/modules/conf_menus/e_int_config_menus.c:184
 msgid "Personal Default"
-msgstr "Personnel (par défaut)"
+msgstr "Personnel (prédéfini)"
 
 #: src/modules/conf_menus/e_int_config_menus.c:259
 msgid "Main Menu"
@@ -6293,7 +6294,7 @@ msgstr "Activer"
 
 #: src/modules/conf_performance/e_int_config_performance.c:36
 msgid "Performance Settings"
-msgstr "Paramétrage des performances"
+msgstr "Paramètres des performances"
 
 #: src/modules/conf_performance/e_int_config_performance.c:107
 msgid "Framerate"
@@ -7377,15 +7378,15 @@ msgstr "Garder les fenêtres dans les limites de l'écran visible"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_display.c:246
 msgid "Allow windows partly out of the visual screen limits"
-msgstr "Autoriser les fenêtres en partie hors de la limite d'affichage"
+msgstr "Autoriser les fenêtres en partie hors limites de l'écran visible"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_display.c:249
 msgid "Allow windows completely out of visual screen limits"
-msgstr "Autoriser les fenêtres entièrement en dehors de la limite d'affichage"
+msgstr "Autoriser les fenêtres entièrement hors limites de l'écran visible"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_display.c:252
 msgid "Screen Limits"
-msgstr "Limites d'affichage"
+msgstr "Limites d'écran"
 
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:56
 msgid "Focus Settings"
@@ -7498,11 +7499,11 @@ msgstr "Cliquer focalise la fenêtre"
 
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:317
 msgid "Refocus last window on desktop switch"
-msgstr "Refocaliser la dernière fenêtre lors d'un changement de bureau"
+msgstr "Restaurer la dernière fenêtre active lors d'un changement de bureau"
 
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:320
 msgid "Focus last focused window on lost focus"
-msgstr "Focaliser la dernière fenêtre focalisée si perte de focus"
+msgstr "Focaliser la dernière fenêtre active si perte de focus"
 
 #: src/modules/conf_window_manipulation/e_int_config_focus.c:330
 msgid "Slide pointer to a new window which is focused"
@@ -7559,7 +7560,7 @@ msgstr "Autoriser la manipulation des fenêtres maximisées"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:234
 msgid "Allow windows above fullscreen window"
-msgstr "Autoriser les fenêtres au-dessus de la fenêtre en plein écran"
+msgstr "Autoriser les fenêtres à couvrir une fenêtre en plein écran"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:237
 msgid "Snap windows to the screen edge"
@@ -7590,7 +7591,7 @@ msgstr "Clavier"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:267
 msgid "Limit resize to useful geometry"
-msgstr "Limiter la géométrie du redimensionnement"
+msgstr "Limiter le redimensionnement à la géométrie utile"
 
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:270
 msgid "Move after resize"
@@ -8251,16 +8252,16 @@ msgid ""
 "<hilight>&lt;return&gt;</hilight>.<br> This page will not show up next time "
 "you run <hilight>everything</hilight>.<br>    <hilight>&lt;Esc&gt;</hilight> "
 "close this Dialog<br>    <hilight>&lt;?&gt;</hilight> show this page<br>    "
-"<hilight>&lt;return&gt;</hilight> run action<br>    <hilight>&lt;"
-"ctrl+return&gt;</hilight> run action and continue<br>    <hilight>&lt;tab&gt;"
-"</hilight> toggle between selectors<br>    <hilight>&lt;ctrl+tab&gt;</"
-"hilight> complete input (depends on plugin)<br>    <hilight>&lt;ctrl+'x'&gt;"
-"</hilight> jump to plugin beginning with 'x'<br>    <hilight>&lt;ctrl+left/"
-"right&gt;</hilight> cycle through plugins<br>    <hilight>&lt;ctrl+up/"
-"down&gt;</hilight> go to first/last item<br>    <hilight>&lt;ctrl+1&gt;</"
-"hilight> toggle view modes (exit this page ;)<br>    <hilight>&lt;ctrl+2&gt;"
-"</hilight> toggle list view modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> "
-"toggle thumb view modes"
+"<hilight>&lt;return&gt;</hilight> run action<br>    "
+"<hilight>&lt;ctrl+return&gt;</hilight> run action and continue<br>    "
+"<hilight>&lt;tab&gt;</hilight> toggle between selectors<br>    "
+"<hilight>&lt;ctrl+tab&gt;</hilight> complete input (depends on "
+"plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> jump to plugin beginning "
+"with 'x'<br>    <hilight>&lt;ctrl+left/right&gt;</hilight> cycle through "
+"plugins<br>    <hilight>&lt;ctrl+up/down&gt;</hilight> go to first/last "
+"item<br>    <hilight>&lt;ctrl+1&gt;</hilight> toggle view modes (exit this "
+"page ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> toggle list view "
+"modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> toggle thumb view modes"
 msgstr ""
 "  L'omnipotence selon <hilight>Omni</hilight>...<br>  Tapez juste les "
 "premières lettres de ce que vous recherchez. <br>  Utilisez les touches "
@@ -8270,18 +8271,18 @@ msgstr ""
 "s'affichera pas lors de la prochaine utilisation d'<hilight>Omni</hilight>."
 "<br>    <hilight>&lt;Échap&gt;</hilight> ferme cette boîte de "
 "dialogue<br>    <hilight>&lt;?&gt;</hilight> affiche cette page<br>    "
-"<hilight>&lt;Entrée&gt;</hilight> exécute une action<br>    <hilight>&lt;"
-"Ctrl+Entrée&gt;</hilight> exécute une action et continue<br>    <hilight>&lt;"
-"tab&gt;</hilight> passe d'un sélecteur à l'autre<br>    <hilight>&lt;"
-"Ctrl+Tabulation&gt;</hilight> complète la saisie (ça dépend du "
+"<hilight>&lt;Entrée&gt;</hilight> exécute une action<br>    "
+"<hilight>&lt;Ctrl+Entrée&gt;</hilight> exécute une action et continue<br>    "
+"<hilight>&lt;tab&gt;</hilight> passe d'un sélecteur à l'autre<br>    "
+"<hilight>&lt;Ctrl+Tabulation&gt;</hilight> complète la saisie (ça dépend du "
 "greffon)<br>    <hilight>&lt;Ctrl+« x »&gt;</hilight> va au greffon "
 "commençant par la lettre « ... »<br>    <hilight>&lt;Ctrl+Flèche gauche / "
-"droite&gt;</hilight> circule parmi les greffons<br>    <hilight>&lt;"
-"ctrl+Flèche haut / bas&gt;</hilight> va au premier / dernier élément<br>    "
-"<hilight>&lt;Ctrl+1&gt;</hilight> commute le mode d'affichage (quitter cette "
-"page ;)<br>    <hilight>&lt;Ctrl+2&gt;</hilight> commute le mode d'affichage "
-"de la liste<br>    <hilight>&lt;Ctrl+3&gt;</hilight> commute le mode "
-"d'affichage des vignettes"
+"droite&gt;</hilight> circule parmi les greffons<br>    "
+"<hilight>&lt;ctrl+Flèche haut / bas&gt;</hilight> va au premier / dernier "
+"élément<br>    <hilight>&lt;Ctrl+1&gt;</hilight> commute le mode d'affichage "
+"(quitter cette page ;)<br>    <hilight>&lt;Ctrl+2&gt;</hilight> commute le "
+"mode d'affichage de la liste<br>    <hilight>&lt;Ctrl+3&gt;</hilight> "
+"commute le mode d'affichage des vignettes"
 
 #: src/modules/everything/evry_view_tabs.c:93
 msgid "Back"
@@ -8708,7 +8709,7 @@ msgstr "Déplacer le pointeur lors de la sélection"
 
 #: src/modules/winlist/e_int_config_winlist.c:230
 msgid "Warp mouse at end"
-msgstr "Déplacer le pointeur à la fin"
+msgstr "Déplacer le pointeur après commutation"
 
 #: src/modules/winlist/e_int_config_winlist.c:234
 msgid "Jump to desk"
@@ -8716,7 +8717,7 @@ msgstr "Basculer vers le bureau"
 
 #: src/modules/winlist/e_int_config_winlist.c:236
 msgid "Move to current desk after switch"
-msgstr "Déplacer vers le bureau actuel après avoir basculé"
+msgstr "Déplacer vers le bureau actuel après commutation"
 
 #: src/modules/winlist/e_int_config_winlist.c:240
 msgid "Selecting"
@@ -8836,7 +8837,7 @@ msgstr "Configurer"
 
 #: src/modules/ibar/e_mod_config.c:137
 msgid "Icon Labels"
-msgstr "Étiquettes des icônes"
+msgstr "Libellés des icônes"
 
 #: src/modules/ibar/e_mod_config.c:138
 msgid "Overlapping Label"
@@ -10171,11 +10172,11 @@ msgstr "Sélection"
 
 #: src/modules/clipboard/e_mod_config.c:195
 msgid " Use Copy (Ctrl-C)"
-msgstr " Utiliser le tampon du presse-papiers"
+msgstr " Utiliser le tampon du presse-papiers (Ctrl+C)"
 
 #: src/modules/clipboard/e_mod_config.c:198
 msgid " Use Primary (Selection)"
-msgstr " Utiliser le tampon primaire"
+msgstr " Utiliser la sélection primaire"
 
 #: src/modules/clipboard/e_mod_config.c:203
 msgid " Synchronize Clipboards"
@@ -10200,11 +10201,11 @@ msgstr " Supprimer les sauts de lignes"
 
 #: src/modules/clipboard/e_mod_config.c:224
 msgid " Keep Images (needs xclip)"
-msgstr ""
+msgstr " Conserver les images (nécessite Xclip)"
 
 #: src/modules/clipboard/e_mod_config.c:226
 msgid " Largest Image (MB)"
-msgstr ""
+msgstr " Image la plus volumineuse (Mo)"
 
 #: src/modules/clipboard/e_mod_config.c:232
 #: src/modules/clipboard/e_mod_main.c:1021
@@ -10463,9 +10464,8 @@ msgid "Volume Mute"
 msgstr "Son coupé"
 
 #: src/modules/mixer/e_mod_main.c:536
-#, fuzzy
 msgid "No applications playing"
-msgstr "Aucune application"
+msgstr "Aucune application en lecture"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
@@ -10529,8 +10529,8 @@ msgstr "Séparateur"
 #~ "File has an unspecified extension.<br>Please use '.jpg' or '.png' "
 #~ "extensions<br>only as other formats are not<br>supported currently."
 #~ msgstr ""
-#~ "L'extension du fichier n'est pas spécifiée.<br>Utilisez « .jpg » ou « ."
-#~ "png »<br>car les autres formats ne sont<br>pas pris en charge."
+#~ "L'extension du fichier n'est pas spécifiée.<br>Utilisez « .jpg » ou "
+#~ "« .png »<br>car les autres formats ne sont<br>pas pris en charge."
 
 #~ msgid "Select screenshot save location"
 #~ msgstr "Sélection de l'emplacement d'enregistrement"
