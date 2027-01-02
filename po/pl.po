@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: moksha 0.4.1.17786\n"
 "Report-Msgid-Bugs-To: moksha@bodhilinux.com\n"
 "POT-Creation-Date: 2027-01-01 13:37+0100\n"
-"PO-Revision-Date: 2026-08-05 16:32+0200\n"
+"PO-Revision-Date: 2027-01-02 14:31+0100\n"
 "Last-Translator: diekrz2\n"
 "Language-Team: none\n"
 "Language: pl\n"
@@ -23,6 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: src/bin/e_about.c:18
 msgid "About Moksha"
@@ -2174,12 +2175,12 @@ msgstr "Zapamiętaj te blokady"
 #: src/bin/e_int_border_menu.c:157
 #, c-format
 msgid "RAM: %s, CPU: --"
-msgstr ""
+msgstr "RAM: %s, CPU: --"
 
 #: src/bin/e_int_border_menu.c:159
 #, c-format
 msgid "RAM: %s, CPU: %.1f %%"
-msgstr ""
+msgstr "RAM: %s, CPU: %.1f %%"
 
 #: src/bin/e_int_border_menu.c:297
 #: src/modules/conf_keybindings/e_int_config_mousebindings.c:334
@@ -2206,7 +2207,7 @@ msgstr "Bez ramki"
 #: src/bin/e_int_border_menu.c:381
 #, c-format
 msgid "RAM: %s, CPU: --            "
-msgstr ""
+msgstr "RAM: %s, CPU: --            "
 
 #: src/bin/e_int_border_menu.c:583 src/bin/e_int_border_prop.c:511
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:211
@@ -8245,34 +8246,35 @@ msgid ""
 "<hilight>&lt;return&gt;</hilight>.<br> This page will not show up next time "
 "you run <hilight>everything</hilight>.<br>    <hilight>&lt;Esc&gt;</hilight> "
 "close this Dialog<br>    <hilight>&lt;?&gt;</hilight> show this page<br>    "
-"<hilight>&lt;return&gt;</hilight> run action<br>    <hilight>&lt;"
-"ctrl+return&gt;</hilight> run action and continue<br>    <hilight>&lt;tab&gt;"
-"</hilight> toggle between selectors<br>    <hilight>&lt;ctrl+tab&gt;</"
-"hilight> complete input (depends on plugin)<br>    <hilight>&lt;ctrl+'x'&gt;"
-"</hilight> jump to plugin beginning with 'x'<br>    <hilight>&lt;ctrl+left/"
-"right&gt;</hilight> cycle through plugins<br>    <hilight>&lt;ctrl+up/"
-"down&gt;</hilight> go to first/last item<br>    <hilight>&lt;ctrl+1&gt;</"
-"hilight> toggle view modes (exit this page ;)<br>    <hilight>&lt;ctrl+2&gt;"
-"</hilight> toggle list view modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> "
-"toggle thumb view modes"
+"<hilight>&lt;return&gt;</hilight> run action<br>    "
+"<hilight>&lt;ctrl+return&gt;</hilight> run action and continue<br>    "
+"<hilight>&lt;tab&gt;</hilight> toggle between selectors<br>    "
+"<hilight>&lt;ctrl+tab&gt;</hilight> complete input (depends on "
+"plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> jump to plugin beginning "
+"with 'x'<br>    <hilight>&lt;ctrl+left/right&gt;</hilight> cycle through "
+"plugins<br>    <hilight>&lt;ctrl+up/down&gt;</hilight> go to first/last "
+"item<br>    <hilight>&lt;ctrl+1&gt;</hilight> toggle view modes (exit this "
+"page ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> toggle list view "
+"modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> toggle thumb view modes"
 msgstr ""
 "  Ok, oto wyjaśnienie <hilight>wszystkiego</hilight>...<br>  Wystarczy "
 "wpisać kilka liter nazwy szukanej rzeczy. <br> Użyj kursora <hilight>&lt;up/"
-"down&gt;</hilight> aby wybrać coś z listy rzeczy.<br >Naciśnij <hilight>&lt;"
-"tab&gt;</hilight> aby wybrać akcję, a następnie naciśnij <hilight>&lt;"
-"return&gt;</hilight>.<br> Ta strona nie pojawi się następnym razem uruchom "
-"<hilight>everything</hilight>.<br>   <hilight>&lt;Esc&gt;</hilight> Zamknij "
-"to okno<br>    <hilight>&lt;?&gt;</hilight> pokaż tę stronę<br>   "
-"<hilight>&lt;return&gt;</hilight> uruchom akcje<br>    <hilight>&lt;"
-"ctrl+return&gt;</hilight> uruchom akcję i kontynuuj<br>    <hilight>&lt;"
-"tab&gt;</hilight> przełączanie między selektorami<br>    <hilight>&lt;"
-"ctrl+tab&gt;</hilight> dokończ input (zależy od wtyczki)<br>    <hilight>&lt;"
-"ctrl+'x'&gt;</hilight> przejdź do wtyczki zaczynającej się na 'x'<br>    "
-"<hilight>&lt;ctrl+left/right&gt;</hilight> przejrzyj wtyczki<br>    "
-"<hilight>&lt;ctrl+up/down&gt;</hilight> znajdź pierwszy/ostatni "
-"element<br>    <hilight>&lt;ctrl+1&gt;</hilight>przełącz widok (wyjdź z tej "
-"strony ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> przełącz tryby widoku "
-"listy<br>    <hilight>&lt;ctrl+3&gt;</hilight> przełącz tryby widoku miniatur"
+"down&gt;</hilight> aby wybrać coś z listy rzeczy.<br >Naciśnij "
+"<hilight>&lt;tab&gt;</hilight> aby wybrać akcję, a następnie naciśnij "
+"<hilight>&lt;return&gt;</hilight>.<br> Ta strona nie pojawi się następnym "
+"razem uruchom <hilight>everything</hilight>.<br>   <hilight>&lt;Esc&gt;</"
+"hilight> Zamknij to okno<br>    <hilight>&lt;?&gt;</hilight> pokaż tę "
+"stronę<br>   <hilight>&lt;return&gt;</hilight> uruchom akcje<br>    "
+"<hilight>&lt;ctrl+return&gt;</hilight> uruchom akcję i kontynuuj<br>    "
+"<hilight>&lt;tab&gt;</hilight> przełączanie między selektorami<br>    "
+"<hilight>&lt;ctrl+tab&gt;</hilight> dokończ input (zależy od wtyczki)<br>    "
+"<hilight>&lt;ctrl+'x'&gt;</hilight> przejdź do wtyczki zaczynającej się na "
+"'x'<br>    <hilight>&lt;ctrl+left/right&gt;</hilight> przejrzyj "
+"wtyczki<br>    <hilight>&lt;ctrl+up/down&gt;</hilight> znajdź pierwszy/"
+"ostatni element<br>    <hilight>&lt;ctrl+1&gt;</hilight>przełącz widok "
+"(wyjdź z tej strony ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> przełącz "
+"tryby widoku listy<br>    <hilight>&lt;ctrl+3&gt;</hilight> przełącz tryby "
+"widoku miniatur"
 
 #: src/modules/everything/evry_view_tabs.c:93
 msgid "Back"
@@ -10175,11 +10177,11 @@ msgstr " Przytnij nowe linie"
 
 #: src/modules/clipboard/e_mod_config.c:224
 msgid " Keep Images (needs xclip)"
-msgstr ""
+msgstr " Zachowaj obrazy (wymaga xclip)"
 
 #: src/modules/clipboard/e_mod_config.c:226
 msgid " Largest Image (MB)"
-msgstr ""
+msgstr " Największy obraz (MB)"
 
 #: src/modules/clipboard/e_mod_config.c:232
 #: src/modules/clipboard/e_mod_main.c:1021
