@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Moksha 0.17\n"
 "Report-Msgid-Bugs-To: moksha@bodhilinux.com\n"
 "POT-Creation-Date: 2027-01-01 13:37+0100\n"
-"PO-Revision-Date: 2026-08-05 22:38+0200\n"
+"PO-Revision-Date: 2027-01-02 14:27+0100\n"
 "Last-Translator: diekrz2\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: src/bin/e_about.c:18
 msgid "About Moksha"
@@ -51,8 +51,8 @@ msgid ""
 msgstr ""
 "<title>Copyright &copy; 2026, del Development Team di Moksha.</><br><br>Ci "
 "auguriamo che vi piacerà usare questo software tanto quanto a noi è piaciuto "
-"scriverlo.<br><br>Per contattarci visitate:<br><hilight>https://www."
-"bodhilinux.com</><br><br>"
+"scriverlo.<br><br>Per contattarci visitate:<br><hilight>https://"
+"www.bodhilinux.com</><br><br>"
 
 #: src/bin/e_about.c:71
 msgid "<title>The Team</><br><br>"
@@ -1561,9 +1561,8 @@ msgid "Grid Icons"
 msgstr "Icone a griglia"
 
 #: src/bin/e_fm.c:9727 src/modules/fileman/e_mod_config.c:323
-#, fuzzy
 msgid "Custom Grid Icons"
-msgstr "Icone personalizzabili"
+msgstr "Icone a griglia personalizzabili"
 
 #: src/bin/e_fm.c:9735 src/modules/fileman/e_mod_config.c:321
 msgid "Custom Icons"
@@ -2175,12 +2174,12 @@ msgstr "Ricorda questi blocchi"
 #: src/bin/e_int_border_menu.c:157
 #, c-format
 msgid "RAM: %s, CPU: --"
-msgstr ""
+msgstr "RAM: %s, CPU: --"
 
 #: src/bin/e_int_border_menu.c:159
 #, c-format
 msgid "RAM: %s, CPU: %.1f %%"
-msgstr ""
+msgstr "RAM: %s, CPU: %.1f %%"
 
 #: src/bin/e_int_border_menu.c:297
 #: src/modules/conf_keybindings/e_int_config_mousebindings.c:334
@@ -2207,7 +2206,7 @@ msgstr "Senza bordo"
 #: src/bin/e_int_border_menu.c:381
 #, c-format
 msgid "RAM: %s, CPU: --            "
-msgstr ""
+msgstr "RAM: %s, CPU: --            "
 
 #: src/bin/e_int_border_menu.c:583 src/bin/e_int_border_prop.c:511
 #: src/modules/conf_window_manipulation/e_int_config_window_geometry.c:211
@@ -5616,7 +5615,7 @@ msgstr "Riconoscimento palmo"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:408
 msgid "Disable while typing"
-msgstr ""
+msgstr "Disattiva durante la digitazione"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
@@ -8314,16 +8313,16 @@ msgid ""
 "<hilight>&lt;return&gt;</hilight>.<br> This page will not show up next time "
 "you run <hilight>everything</hilight>.<br>    <hilight>&lt;Esc&gt;</hilight> "
 "close this Dialog<br>    <hilight>&lt;?&gt;</hilight> show this page<br>    "
-"<hilight>&lt;return&gt;</hilight> run action<br>    <hilight>&lt;"
-"ctrl+return&gt;</hilight> run action and continue<br>    <hilight>&lt;tab&gt;"
-"</hilight> toggle between selectors<br>    <hilight>&lt;ctrl+tab&gt;</"
-"hilight> complete input (depends on plugin)<br>    <hilight>&lt;ctrl+'x'&gt;"
-"</hilight> jump to plugin beginning with 'x'<br>    <hilight>&lt;ctrl+left/"
-"right&gt;</hilight> cycle through plugins<br>    <hilight>&lt;ctrl+up/"
-"down&gt;</hilight> go to first/last item<br>    <hilight>&lt;ctrl+1&gt;</"
-"hilight> toggle view modes (exit this page ;)<br>    <hilight>&lt;ctrl+2&gt;"
-"</hilight> toggle list view modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> "
-"toggle thumb view modes"
+"<hilight>&lt;return&gt;</hilight> run action<br>    "
+"<hilight>&lt;ctrl+return&gt;</hilight> run action and continue<br>    "
+"<hilight>&lt;tab&gt;</hilight> toggle between selectors<br>    "
+"<hilight>&lt;ctrl+tab&gt;</hilight> complete input (depends on "
+"plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> jump to plugin beginning "
+"with 'x'<br>    <hilight>&lt;ctrl+left/right&gt;</hilight> cycle through "
+"plugins<br>    <hilight>&lt;ctrl+up/down&gt;</hilight> go to first/last "
+"item<br>    <hilight>&lt;ctrl+1&gt;</hilight> toggle view modes (exit this "
+"page ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> toggle list view "
+"modes<br>    <hilight>&lt;ctrl+3&gt;</hilight> toggle thumb view modes"
 msgstr ""
 "  Ok, ecco la spiegazione di <hilight>Everything</hilight>...<br>  Digitate "
 "semplicemente alcune lettere di ciò che state<br>  cercando. Usate i tasti "
@@ -8331,17 +8330,18 @@ msgstr ""
 "il tasto <hilight>&lt;tab&gt;</hilight> per selezionare<br>  un'azione, "
 "quindi <hilight>&lt;invio&gt;</hilight>. Questa pagina non<br>  apparirà "
 "alla prossima esecuzione di <hilight>Everything</hilight><br>    "
-"<hilight>&lt;?&gt;</hilight> mostra questa pagina<br>    <hilight>&lt;"
-"invio&gt;</hilight> esegue l'azione<br>    <hilight>&lt;ctrl+invio&gt;</"
-"hilight> esegue l'azione e continua<br>    <hilight>&lt;tab&gt;</hilight> "
-"cambia selettore<br>    <hilight>&lt;ctrl+tab&gt;</hilight> completa l'input "
-"(dipende dal plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> va al plugin "
-"che inizia con 'x'<br>    <hilight>&lt;ctrl+sinistra/destra&gt;</hilight> "
-"cicla tra i plugin<br>    <hilight>&lt;ctrl+su/giù&gt;</hilight> va alla "
-"prima/ultima voce<br>    <hilight>&lt;ctrl+1&gt;</hilight> cambia "
-"visualizzazione (esce da questa pagina ;)<br>    <hilight>&lt;ctrl+2&gt;</"
-"hilight> cambia visualizzazione a elenco<br>    <hilight>&lt;ctrl+3&gt;</"
-"hilight> cambia visualizzazione a miniature"
+"<hilight>&lt;?&gt;</hilight> mostra questa pagina<br>    "
+"<hilight>&lt;invio&gt;</hilight> esegue l'azione<br>    "
+"<hilight>&lt;ctrl+invio&gt;</hilight> esegue l'azione e continua<br>    "
+"<hilight>&lt;tab&gt;</hilight> cambia selettore<br>    "
+"<hilight>&lt;ctrl+tab&gt;</hilight> completa l'input (dipende dal "
+"plugin)<br>    <hilight>&lt;ctrl+'x'&gt;</hilight> va al plugin che inizia "
+"con 'x'<br>    <hilight>&lt;ctrl+sinistra/destra&gt;</hilight> cicla tra i "
+"plugin<br>    <hilight>&lt;ctrl+su/giù&gt;</hilight> va alla prima/ultima "
+"voce<br>    <hilight>&lt;ctrl+1&gt;</hilight> cambia visualizzazione (esce "
+"da questa pagina ;)<br>    <hilight>&lt;ctrl+2&gt;</hilight> cambia "
+"visualizzazione a elenco<br>    <hilight>&lt;ctrl+3&gt;</hilight> cambia "
+"visualizzazione a miniature"
 
 #: src/modules/everything/evry_view_tabs.c:93
 msgid "Back"
@@ -10260,11 +10260,11 @@ msgstr " Taglia le nuove righe"
 
 #: src/modules/clipboard/e_mod_config.c:224
 msgid " Keep Images (needs xclip)"
-msgstr ""
+msgstr " Mantieni le Immagini (necessita xclip)"
 
 #: src/modules/clipboard/e_mod_config.c:226
 msgid " Largest Image (MB)"
-msgstr ""
+msgstr " Immagine più grande (MB)"
 
 #: src/modules/clipboard/e_mod_config.c:232
 #: src/modules/clipboard/e_mod_main.c:1021
@@ -10523,9 +10523,8 @@ msgid "Volume Mute"
 msgstr "Volume disattivato"
 
 #: src/modules/mixer/e_mod_main.c:536
-#, fuzzy
 msgid "No applications playing"
-msgstr "Nessuna applicazione"
+msgstr "Nessuna applicazione in esecuzione"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
