@@ -23,7 +23,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.6\n"
 
 #: src/bin/e_about.c:18
 msgid "About Moksha"
@@ -1558,12 +1557,11 @@ msgstr "Użyj domyślny"
 
 #: src/bin/e_fm.c:9719 src/modules/fileman/e_mod_config.c:319
 msgid "Grid Icons"
-msgstr "Siatka"
+msgstr "Iconu w siatce"
 
 #: src/bin/e_fm.c:9727 src/modules/fileman/e_mod_config.c:323
-#, fuzzy
 msgid "Custom Grid Icons"
-msgstr "Własne ikony"
+msgstr "Własne ikony w siatce"
 
 #: src/bin/e_fm.c:9735 src/modules/fileman/e_mod_config.c:321
 msgid "Custom Icons"
@@ -5550,7 +5548,7 @@ msgstr "Wykrywanie dłoni"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:408
 msgid "Disable while typing"
-msgstr ""
+msgstr "Wyłącz podczas pisania"
 
 #: src/modules/conf_interaction/e_int_config_mouse.c:414
 msgid "Scrolling"
@@ -10439,9 +10437,8 @@ msgid "Volume Mute"
 msgstr "Wyciszenie głośności"
 
 #: src/modules/mixer/e_mod_main.c:536
-#, fuzzy
 msgid "No applications playing"
-msgstr "Brak aplikacji"
+msgstr "Brak odtwarzanej aplikacji"
 
 #: src/modules/separator/e_mod_main.c:122
 msgid "Separator"
